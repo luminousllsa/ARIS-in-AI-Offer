@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Linear Sparse Attention Tutorial En</title>
+<title>Linear / Sparse Attention Interview Cheat Sheet</title>
 
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs/tutorials/linear_sparse_attention_tutorial_en.md">
 <meta name="aris:source-sha256" content="b2ca3a16be8c8d3efed8383c8629c771bb1f21b2c14a9fbb605d4ac664c68bb4">
-<meta name="aris:generated-at" content="2026-07-31 02:58 UTC">
+<meta name="aris:generated-at" content="2026-09-16 06:00 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -106,6 +106,34 @@ header.hero {
   padding-bottom: 24px;
   margin-bottom: 32px;
 }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
 header.hero .eyebrow {
   font-family: inherit;
   color: var(--ink-muted);
@@ -305,6 +333,8 @@ footer.aris-footer {
 footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
 
 @media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
@@ -318,6 +348,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   h2 { font-size: 20px; }
 }
 @media print {
+  header.top { display: none; }
   nav.toc { display: none; }
   .layout { grid-template-columns: 1fr; padding: 0; }
   body { background: white; }
@@ -522,6 +553,10 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </style>
 </head>
 <body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
 <div class="layout">
 
 <nav class="toc">
@@ -609,14 +644,14 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 
 <main>
 <header class="hero">
-  
-  <h1>Linear Sparse Attention Tutorial En</h1>
-  
+  <div class="eyebrow">Interview Prep · Linear / Sparse Attention</div>
+  <h1>Linear / Sparse Attention Interview Cheat Sheet</h1>
+  <p class="subtitle">Linear attention / SSM / Mamba / Mamba-2 SSD / DeltaNet / sparse attention (NSA·MoBA·Lightning) / KV cache / hybrid architectures + derivations + from-scratch PyTorch + 25 interview questions (L1 essentials · L2 advanced · L3 top-tier lab)</p>
   
   <div class="meta">
     <span><strong>Source:</strong> <code>docs/tutorials/linear_sparse_attention_tutorial_en.md</code></span>
     <span><strong>SHA256:</strong> <code>b2ca3a16be8c</code></span>
-    <span><strong>Rendered:</strong> 2026-07-31 02:58 UTC</span>
+    <span><strong>Rendered:</strong> 2026-09-16 06:00 UTC</span>
     
   </div>
 </header>
@@ -972,7 +1007,7 @@ if __name__ == &quot;__main__&quot;:
 <p>Reporting only a single option without trading off; or ignoring key constraints like "sparse doesn't save KV memory" and "a hybrid still has some linear KV."</p>
 </details>
 <h2 id="a-appendix-sanity-check">§A Appendix: sanity check</h2>
-<p>This tutorial's code (§6's <code>linear_attn_recurrent</code> / <code>linear_attn_chunkwise</code>, plus the delta-rule and block-sparse snippets below) should satisfy the following key invariants. The full runnable script is at <a href="code/linear_sparse_attention.py"><code>code/linear_sparse_attention.py</code></a> (pure PyTorch, a few seconds on CPU, 6 asserts) — <strong>the real run output is attached at the end of this section</strong>.</p>
+<p>This tutorial's code (§6's <code>linear_attn_recurrent</code> / <code>linear_attn_chunkwise</code>, plus the delta-rule and block-sparse snippets below) should satisfy the following key invariants. The full runnable script is at <a href="../code/linear_sparse_attention.py.html"><code>code/linear_sparse_attention.py</code></a> (pure PyTorch, a few seconds on CPU, 6 asserts) — <strong>the real run output is attached at the end of this section</strong>.</p>
 <ol><li><strong>chunkwise == recurrent (the core equivalence)</strong>: the output of <code>linear_attn_chunkwise(Q,K,V,C)</code> should match <code>linear_attn_recurrent(Q,K,V)</code> within floating-point error (<code>atol≈1e-5</code>) for any valid chunk size $C$ (e.g. 1/4/7/the full length $L$). This verifies that "intra-chunk quadratic + inter-chunk recurrence" really is equivalent to the token-by-token recurrence — the cornerstone of chunkwise correctness.</li><li><strong>chunk-size invariance</strong>: sweeping $C$ from 1 to $L$, the output is unchanged (only the computation path changes). $C=1$ degenerates to the pure recurrence, $C=L$ degenerates to single-block quadratic attention, and any $C$ in between should match.</li><li><strong>linear attention state shape</strong>: the recurrent state $S$ is always an $\mathbb{R}^{d_k\times d_v}$ matrix (in this demo $d_k=d_v=d$), independent of sequence length $L$; one decode step only updates/reads this fixed-size matrix.</li><li><strong>the delta rule degenerates to additive linear attention</strong>: in the delta-rule recurrence $S_t=S_{t-1}(I-\beta k_tk_t^\top)+\beta v_tk_t^\top$, if you <strong>drop the rewrite term</strong> (i.e. replace $(I-\beta k_tk_t^\top)$ with $I$) and set $\beta=1$, you fall back to ordinary linear attention $S_t=S_{t-1}+v_tk_t^\top$. This verifies that "the delta rule's soul is precisely that $(I-\beta kk^\top)$ projection term" — pull it out, and DeltaNet collapses back to §2's additive linear attention.</li><li><strong>block-sparse mask behavior</strong>: the top-k block-sparse mask below should satisfy — each query row keeps exactly $k$ key blocks (the rest $-\infty$), masked columns have weight 0 after softmax, and each row's weights sum to 1 (normalized within the selected blocks).</li></ol>
 <p>Below are two illustrative code snippets, the minimal delta-rule recurrence and the block-sparse top-k mask (runnable on CPU, with shape comments):</p>
 <pre><code class="language-python">import torch
@@ -1057,10 +1092,11 @@ all linear / sparse attention sanity checks passed ✓</code></pre>
 <ul><li><strong>Linear Attention / Transformers are RNNs</strong> — Katharopoulos et al., <em>Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention</em>, arXiv 2006.16236 (2020), ICML 2020.</li><li><strong>Performer (FAVOR+)</strong> — Choromanski et al., <em>Rethinking Attention with Performers</em>, arXiv 2009.14794 (2020), ICLR 2021.</li><li><strong>RetNet</strong> — Sun et al., <em>Retentive Network: A Successor to Transformer for Large Language Models</em>, arXiv 2307.08621 (2023).</li><li><strong>GLA (Gated Linear Attention)</strong> — Yang et al., <em>Gated Linear Attention Transformers with Hardware-Efficient Training</em>, arXiv 2312.06635 (2023), ICML 2024.</li><li><strong>Mamba</strong> — Gu &amp; Dao, <em>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</em>, arXiv 2312.00752 (2023), COLM 2024.</li><li><strong>Mamba-2 / SSD</strong> — Dao &amp; Gu, <em>Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality</em>, arXiv 2405.21060 (2024), ICML 2024.</li><li><strong>DeltaNet</strong> — Yang et al., <em>Parallelizing Linear Transformers with the Delta Rule over Sequence Length</em>, arXiv 2406.06484 (2024), NeurIPS 2024.</li><li><strong>Gated DeltaNet</strong> — Yang et al., <em>Gated Delta Networks: Improving Mamba2 with Delta Rule</em>, arXiv 2412.06464 (2024), ICLR 2025.</li><li><strong>NSA (Native Sparse Attention)</strong> — Yuan et al. (DeepSeek), <em>Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention</em>, arXiv 2502.11089 (2025).</li><li><strong>MoBA (Mixture of Block Attention)</strong> — Lu et al. (Moonshot AI), <em>MoBA: Mixture of Block Attention for Long-Context LLMs</em>, arXiv 2502.13189 (2025).</li><li><strong>Lightning Attention / MiniMax-01</strong> — MiniMax, <em>MiniMax-01: Scaling Foundation Models with Lightning Attention</em>, arXiv 2501.08313 (2025).</li><li><strong>Jamba</strong> — Lieber et al., <em>Jamba: A Hybrid Transformer-Mamba Language Model</em>, arXiv 2403.19887 (2024).</li><li><strong>Hymba</strong> — Dong et al., <em>Hymba: A Hybrid-head Architecture for Small Language Models</em>, arXiv 2411.13676 (2024).</li><li><strong>Kimi-Linear</strong> — Kimi Team, <em>Kimi Linear: An Expressive, Efficient Attention Architecture</em>, arXiv 2510.26692 (2025).</li><li><strong>HiPPO</strong> — Gu et al., <em>HiPPO: Recurrent Memory with Optimal Polynomial Projections</em>, arXiv 2008.07669 (2020), NeurIPS 2020.</li><li><strong>S4</strong> — Gu et al., <em>Efficiently Modeling Long Sequences with Structured State Spaces</em>, arXiv 2111.00396 (2021), ICLR 2022.</li><li><strong>DeepSeek-V3.2 / DSA</strong> — DeepSeek-AI, <em>DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</em>, arXiv 2512.02556 (2025) — the technical report itself covers the DeepSeek Sparse Attention (DSA, lightning indexer) mechanism, not just a model card.</li><li><strong>Zamba</strong> — Glorioso et al., <em>Zamba: A Compact 7B SSM Hybrid Model</em>, arXiv 2405.16712 (2024).</li><li><strong>Qwen3-Next</strong> — Qwen Team, <em>Qwen3-Next</em> (Gated DeltaNet + gated full attention hybrid), 2025 (technical blog / model report; no standalone arXiv paper).</li><li><strong>Longformer</strong> — Beltagy et al., <em>Longformer: The Long-Document Transformer</em>, arXiv 2004.05150 (2020).</li><li><strong>BigBird</strong> — Zaheer et al., <em>Big Bird: Transformers for Longer Sequences</em>, arXiv 2007.14062 (2020), NeurIPS 2020.</li></ul>
 
 <footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs/tutorials/linear_sparse_attention_tutorial_en.md</code> ·
   SHA256 <code>b2ca3a16be8c</code> ·
-  generated at 2026-07-31 02:58 UTC.
+  generated at 2026-09-16 06:00 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>

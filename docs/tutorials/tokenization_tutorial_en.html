@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tokenization Tutorial En</title>
+<title>Tokenization Interview Cheat Sheet</title>
 
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs/tutorials/tokenization_tutorial_en.md">
 <meta name="aris:source-sha256" content="f8210dfad8c055ea7d796c73af8f7768d0fd28f65ab94bddeab4a9e22b9f6c7b">
-<meta name="aris:generated-at" content="2026-07-31 02:58 UTC">
+<meta name="aris:generated-at" content="2026-09-16 06:00 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -106,6 +106,34 @@ header.hero {
   padding-bottom: 24px;
   margin-bottom: 32px;
 }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
 header.hero .eyebrow {
   font-family: inherit;
   color: var(--ink-muted);
@@ -305,6 +333,8 @@ footer.aris-footer {
 footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
 
 @media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
@@ -318,6 +348,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   h2 { font-size: 20px; }
 }
 @media print {
+  header.top { display: none; }
   nav.toc { display: none; }
   .layout { grid-template-columns: 1fr; padding: 0; }
   body { background: white; }
@@ -522,6 +553,10 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </style>
 </head>
 <body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
 <div class="layout">
 
 <nav class="toc">
@@ -592,14 +627,14 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 
 <main>
 <header class="hero">
-  
-  <h1>Tokenization Tutorial En</h1>
-  
+  <div class="eyebrow">Interview Prep · Tokenization</div>
+  <h1>Tokenization Interview Cheat Sheet</h1>
+  <p class="subtitle">BPE·WordPiece·Unigram(SentencePiece) / byte-level BPE and byte fallback / vocabulary size·multilingual fertility·vocabulary extension / production pitfalls (prefix instability·special token injection·glitch token·offset mapping) / tokenizer-free (ByT5·MegaByte·BLT) + derivations + from-scratch pure Python + 25 interview questions (L1 essentials · L2 advanced · L3 top-tier lab)</p>
   
   <div class="meta">
     <span><strong>Source:</strong> <code>docs/tutorials/tokenization_tutorial_en.md</code></span>
     <span><strong>SHA256:</strong> <code>f8210dfad8c0</code></span>
-    <span><strong>Rendered:</strong> 2026-07-31 02:58 UTC</span>
+    <span><strong>Rendered:</strong> 2026-09-16 06:00 UTC</span>
     
   </div>
 </header>
@@ -742,7 +777,7 @@ decode: IDs → concatenate token strings → (byte restore / ▁→space) → t
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Input granularity</th><th>Chunking mechanism</th><th>Primarily for</th><th>One-line limitation</th></tr></thead><tbody><tr><td>ByT5</td><td>UTF-8 byte</td><td>none (full byte sequence)</td><td>seq2seq understanding+generation</td><td>long sequences, slow</td></tr><tr><td>MegaByte</td><td>byte</td><td><strong>fixed</strong> patches</td><td>autoregressive generation</td><td>patch boundaries ignore content</td></tr><tr><td>BLT</td><td>byte</td><td><strong>entropy-driven dynamic</strong> patches</td><td>autoregressive generation</td><td>needs an extra entropy model; young ecosystem</td></tr><tr><td>CANINE (Clark et al., 2021, arXiv 2103.06874)</td><td>Unicode code point</td><td>hash embedding + downsampling</td><td><strong>understanding-task</strong> encoder</td><td>not an autoregressive byte LM — don't conflate</td></tr></tbody></table></div>
 <div class="callout callout-info"><div class="callout-title">Tip</div><p><strong>"Tokenizer-free has solved scaling" is still an overstatement</strong> Hierarchical byte models genuinely mitigate long-sequence cost and show competitive scaling curves, but training efficiency, inference-engine support, cache granularity (what does a prefix cache key on?), and mature deployment tooling remain real obstacles. The safe interview stance: <strong>bullish on the direction, honest about the engineering gap</strong> — and able to explain the essential difference between BLT's entropy patching and MegaByte's fixed patches.</p></div>
 <h2 id="7-from-scratch-implementation-pure-python-stdlib">§7 From-Scratch Implementation (pure Python stdlib)</h2>
-<p>The full runnable script is <a href="code/tokenization.py"><code>code/tokenization.py</code></a> (pure stdlib, no torch, all 8 demos [D01]–[D08] in about a second on CPU). Keep two teaching simplifications in mind: the script's toy BPE is <strong>codepoint-level</strong> (initial symbols = Unicode characters, no pre-tokenization; real GPT-2 regex-chunks first, byte-maps within chunks, then runs BPE — see §3.1; [D01] demos that byte-proxy layer separately); and the two Unigram DPs use linear-space probabilities to match the §2.3 worked table — production implementations should switch to <strong>log space</strong> against underflow. Two more toy scopes: the toy BPE does not freeze a base alphabet (unseen characters simply become base tokens; real implementations either byte-fallback or emit <code>&lt;unk&gt;</code>); and [D05]'s <code>byte_fallback()</code> demos the byte representation and its restoration per se (it splits into bytes unconditionally), whereas real SentencePiece falls back only on spans that normal pieces cannot cover. The body shows only the four core demos' key code; WordPiece whole-word <code>[UNK]</code> ([D03]), NFKC vs byte fallback ([D05]), prefix instability ([D06]), and the vocab-extension regression test ([D08]) live as short test functions in the same script and are not reprinted.</p>
+<p>The full runnable script is <a href="../code/tokenization.py.html"><code>code/tokenization.py</code></a> (pure stdlib, no torch, all 8 demos [D01]–[D08] in about a second on CPU). Keep two teaching simplifications in mind: the script's toy BPE is <strong>codepoint-level</strong> (initial symbols = Unicode characters, no pre-tokenization; real GPT-2 regex-chunks first, byte-maps within chunks, then runs BPE — see §3.1; [D01] demos that byte-proxy layer separately); and the two Unigram DPs use linear-space probabilities to match the §2.3 worked table — production implementations should switch to <strong>log space</strong> against underflow. Two more toy scopes: the toy BPE does not freeze a base alphabet (unseen characters simply become base tokens; real implementations either byte-fallback or emit <code>&lt;unk&gt;</code>); and [D05]'s <code>byte_fallback()</code> demos the byte representation and its restoration per se (it splits into bytes unconditionally), whereas real SentencePiece falls back only on spans that normal pieces cannot cover. The body shows only the four core demos' key code; WordPiece whole-word <code>[UNK]</code> ([D03]), NFKC vs byte fallback ([D05]), prefix instability ([D06]), and the vocab-extension regression test ([D08]) live as short test functions in the same script and are not reprinted.</p>
 <p><strong>[D01] The GPT-2-style 256-byte reversible mapping</strong> (§3.1's proxy alphabet, incl. <code>0x20 → Ġ</code>):</p>
 <pre><code class="language-python">def bytes_to_unicode():
     &quot;&quot;&quot;Printable bytes keep their own char; the other 68 bytes shift to chr(256+n) — a 256↔256 bijection.&quot;&quot;&quot;
@@ -1003,7 +1038,7 @@ assert bpb_a == bpb_b == 4.0 / (8 * math.log(2))             # yet BPB is identi
 <p>Answering only "filter special strings from user input" — not knowing the behavior is decided by tokenizer API configuration, and that training-side mask errors are just as fatal.</p>
 </details>
 <h2 id="a-appendix-sanity-check">§A Appendix: sanity check</h2>
-<p>The from-scratch implementations in this tutorial must satisfy the following key invariants (pure Python stdlib, no third-party dependencies, seconds on CPU; script at <a href="code/tokenization.py"><code>code/tokenization.py</code></a>):</p>
+<p>The from-scratch implementations in this tutorial must satisfy the following key invariants (pure Python stdlib, no third-party dependencies, seconds on CPU; script at <a href="../code/tokenization.py.html"><code>code/tokenization.py</code></a>):</p>
 <ol><li><strong>[D01] The 256-byte bijection</strong>: <code>bytes_to_unicode</code> maps exactly 256 in, 256 out (injective → reversible), 188 printable bytes as themselves and 68 shifted bytes ascending into the U+0100 range (<code>0x00→U+0100</code>, <code>0x0A→Ċ</code>, <code>0x20→Ġ</code>); a string containing space/newline/CJK/emoji/control chars round-trips strictly through UTF-8 → proxy alphabet → inverse map → UTF-8.</li><li><strong>[D02] BPE training-vs-encoding semantics</strong>: on corpus <code>{&quot;abab&quot;×3, &quot;abac&quot;×1}</code> the first merge must be <code>(a,b)</code> (count 7); <code>decode(encode(x))==x</code>, deterministic encoding, token count $\leq$ byte count; the rank-conflict case <code>encode(&quot;abc&quot;)==[&quot;ab&quot;,&quot;c&quot;]</code> flips to <code>[&quot;a&quot;,&quot;bc&quot;]</code> when the ranks are reversed (encoding follows frozen ranks only, no runtime re-picking); <code>&quot;aaa&quot;</code> merges left-to-right non-overlapping into <code>[&quot;aa&quot;,&quot;a&quot;]</code>.</li><li><strong>[D03] WordPiece whole-word failure</strong>: with <code>{a, ##b, ##bc}</code>, <code>abc → [a, ##bc]</code>; removing <code>##bc</code> gives <code>abc → [[UNK]]</code> (not <code>[a, ##b, [UNK]]</code>); with <code>{a, ab, ##bc}</code>, greedy picks <code>ab</code>, dead-ends → whole-word <code>[UNK]</code> (greedy does not backtrack, even though <code>a</code>+<code>##bc</code> would have worked).</li><li><strong>[D04] Unigram's two DPs</strong>: Viterbi gives <code>[&quot;ab&quot;,&quot;ab&quot;]</code> (0.16); the forward all-segmentation marginal $=0.22350625$ (independently hand-verified) and $\geq$ the best-path probability.</li><li><strong>[D05] Coverage ≠ fidelity</strong>: NFKC rewrites <code>Ａ①</code> into <code>A1</code> (lossy, irreversible); byte fallback splits <code>龘</code> into <code>&lt;0xE9&gt;&lt;0xBE&gt;&lt;0x98&gt;</code> and restores it exactly.</li><li><strong>[D06] Prefix instability</strong>: under merge table <code>[a+b, ab+c]</code>, <code>encode(&quot;ab&quot;)=[&quot;ab&quot;]</code> is not a token-prefix of <code>encode(&quot;abc&quot;)=[&quot;abc&quot;]</code>.</li><li><strong>[D07] Metric conventions</strong>: the byte tokenizer's fertility is always 1 token/byte; on the mixed Chinese/English corpus toy-BPE $\lt$ char $\lt$ byte (micro-average); with the same text at NLL=4.0 nats and 8 bytes, loss/token is 2.0 vs 1.0 while BPB is identical.</li><li><strong>[D08] Vocab-extension regression</strong>: old IDs / old test-set encodings / special behavior all unchanged; the new embedding row = the per-dimension mean of the semantic-proxy text's old-segmentation rows; the tied input embedding and LM head remain the same parameter object.</li></ol>
 <p>The <strong>real output</strong> of <code>python3 code/tokenization.py</code>:</p>
 <pre><code class="language-text">[D01] bytes_to_unicode: 256/256 bijective, 0x20 -&gt; &#x27;Ġ&#x27;, roundtrip &#x27; A\n中文🙂\x00&#x27; OK  PASS
@@ -1020,10 +1055,11 @@ all tokenization sanity checks passed ✓</code></pre>
 <ul><li><strong>BPE (compression origin)</strong> — Gage, <em>A New Algorithm for Data Compression</em>, C Users Journal (1994) (<strong>no arXiv id</strong>).</li><li><strong>BPE for NMT</strong> — Sennrich, Haddow &amp; Birch, <em>Neural Machine Translation of Rare Words with Subword Units</em>, arXiv 1508.07909 (2015), ACL 2016.</li><li><strong>WordPiece (origin)</strong> — Schuster &amp; Nakajima, <em>Japanese and Korean Voice Search</em>, ICASSP 2012 (<strong>no arXiv id</strong>).</li><li><strong>GNMT (WordPiece at scale)</strong> — Wu et al., <em>Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation</em>, arXiv 1609.08144 (2016).</li><li><strong>BERT</strong> — Devlin, Chang, Lee &amp; Toutanova, <em>BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</em>, arXiv 1810.04805 (2018), NAACL 2019.</li><li><strong>Unigram LM / subword regularization</strong> — Kudo, <em>Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates</em>, arXiv 1804.10959 (2018), ACL 2018.</li><li><strong>SentencePiece</strong> — Kudo &amp; Richardson, <em>SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing</em>, arXiv 1808.06226 (2018), EMNLP 2018 (System Demonstrations).</li><li><strong>T5 (SentencePiece-Unigram user)</strong> — Raffel et al., <em>Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer</em>, arXiv 1910.10683 (2019), JMLR 2020.</li><li><strong>ALBERT (SentencePiece-Unigram user)</strong> — Lan et al., <em>ALBERT: A Lite BERT for Self-supervised Learning of Language Representations</em>, arXiv 1909.11942 (2019), ICLR 2020.</li><li><strong>BPE-dropout</strong> — Provilkov, Emelianenko &amp; Voita, <em>BPE-Dropout: Simple and Effective Subword Regularization</em>, arXiv 1910.13267 (2019), ACL 2020.</li><li><strong>GPT-2 (byte-level BPE)</strong> — Radford et al., <em>Language Models are Unsupervised Multitask Learners</em>, OpenAI technical report (2019) (<strong>no arXiv id</strong>).</li><li><strong>tiktoken</strong> — OpenAI, https://github.com/openai/tiktoken (BPE implementation library, cl100k_base / o200k_base encodings; <strong>no paper</strong>).</li><li><strong>Llama 2</strong> — Touvron et al., <em>Llama 2: Open Foundation and Fine-Tuned Chat Models</em>, arXiv 2307.09288 (2023).</li><li><strong>Llama 3</strong> — Grattafiori et al. (Meta), <em>The Llama 3 Herd of Models</em>, arXiv 2407.21783 (2024).</li><li><strong>Qwen2</strong> — Yang et al. (Qwen Team), <em>Qwen2 Technical Report</em>, arXiv 2407.10671 (2024).</li><li><strong>Gemma</strong> — Gemma Team (Google DeepMind), <em>Gemma: Open Models Based on Gemini Research and Technology</em>, arXiv 2403.08295 (2024).</li><li><strong>ByT5</strong> — Xue et al., <em>ByT5: Towards a token-free future with pre-trained byte-to-byte models</em>, arXiv 2105.13626 (2021), TACL 2022.</li><li><strong>MegaByte</strong> — Yu et al. (Meta), <em>MEGABYTE: Predicting Million-byte Sequences with Multiscale Transformers</em>, arXiv 2305.07185 (2023), NeurIPS 2023.</li><li><strong>BLT</strong> — Pagnoni et al. (Meta), <em>Byte Latent Transformer: Patches Scale Better Than Tokens</em>, arXiv 2412.09871 (2024).</li><li><strong>CANINE</strong> — Clark, Garrette, Turc &amp; Wieting, <em>CANINE: Pre-training an Efficient Tokenization-Free Encoder for Language Representation</em>, arXiv 2103.06874 (2021), TACL 2022.</li><li><strong>Speculative decoding</strong> — Leviathan, Kalman &amp; Matias, <em>Fast Inference from Transformers via Speculative Decoding</em>, arXiv 2211.17192 (2022), ICML 2023.</li><li><strong>Speculative sampling</strong> — Chen et al. (DeepMind), <em>Accelerating Large Language Model Decoding with Speculative Sampling</em>, arXiv 2302.01318 (2023).</li><li><strong>SolidGoldMagikarp (glitch tokens)</strong> — Rumbelow &amp; Watkins, <em>SolidGoldMagikarp (plus, prompt generation)</em>, LessWrong blog post (2023) (<strong>no arXiv id</strong>; cited as a blog post).</li></ul>
 
 <footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs/tutorials/tokenization_tutorial_en.md</code> ·
   SHA256 <code>f8210dfad8c0</code> ·
-  generated at 2026-07-31 02:58 UTC.
+  generated at 2026-09-16 06:00 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>

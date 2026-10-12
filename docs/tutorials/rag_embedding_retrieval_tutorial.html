@@ -8,7 +8,7 @@
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs/tutorials/rag_embedding_retrieval_tutorial.md">
 <meta name="aris:source-sha256" content="503e40435df4b1f2ad180a16d34431b2f2bc7555e49ee6889c1c7cdd752015b8">
-<meta name="aris:generated-at" content="2026-07-31 02:58 UTC">
+<meta name="aris:generated-at" content="2026-09-16 06:00 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -106,6 +106,34 @@ header.hero {
   padding-bottom: 24px;
   margin-bottom: 32px;
 }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
 header.hero .eyebrow {
   font-family: inherit;
   color: var(--ink-muted);
@@ -305,6 +333,8 @@ footer.aris-footer {
 footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
 
 @media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
@@ -318,6 +348,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   h2 { font-size: 20px; }
 }
 @media print {
+  header.top { display: none; }
   nav.toc { display: none; }
   .layout { grid-template-columns: 1fr; padding: 0; }
   body { background: white; }
@@ -522,6 +553,10 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </style>
 </head>
 <body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
 <div class="layout">
 
 <nav class="toc">
@@ -595,7 +630,7 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
   <div class="meta">
     <span><strong>Source:</strong> <code>docs/tutorials/rag_embedding_retrieval_tutorial.md</code></span>
     <span><strong>SHA256:</strong> <code>503e40435df4</code></span>
-    <span><strong>Rendered:</strong> 2026-07-31 02:58 UTC</span>
+    <span><strong>Rendered:</strong> 2026-09-16 06:00 UTC</span>
     
   </div>
 </header>
@@ -935,7 +970,7 @@ def mini_rag(query, corpus, encoder, top_recall=10, top_final=3):
 <h2 id="a-附录sanity-check">§A 附录：sanity check</h2>
 <p><code>info_nce_in_batch</code> 与 mini-RAG 的关键不变量（可写脚本验证）：</p>
 <ul><li><strong>对角线即正例</strong>：相似度矩阵 $qd^\top$ 的对角线应是每行最大（训练后），<code>cross_entropy(logits, arange(B))</code> 收敛即对齐。</li><li><strong>归一化</strong>：编码输出 $\lVert\mathbf{q}\rVert\approx1$，点积落在 $[-1,1]$。</li><li><strong>温度方向</strong>：固定 logits、调小 $\tau$，softmax 概率应更集中（熵更低）。</li><li><strong>RRF 单调</strong>：某文档在任一检索器名次提前，其 RRF 分数不应下降。</li><li><strong>混合召回尽量保留关键命中（工程目标，非严格不变量）</strong>：BM25 命中的精确实体片段，混合结果里<em>通常</em>应保留（纯稠密可能漏）；但 RRF 只保证候选池是两路排名的并集，重排后能否留在截断的 top-k 内取决于其他文档在两路的排名与常数 $k$，并不严格保证——工程上常需对精确/实体匹配加 lexical quota 或直接置顶来兜底。</li></ul>
-<p>下面是 <a href="code/rag_embedding.py"><code>code/rag_embedding.py</code></a> 在 <strong>PyTorch 2.10 / CPU</strong> 上的<strong>真实运行</strong>输出（每行带 <code>assert</code>，全过才打印汇总）：</p>
+<p>下面是 <a href="../code/rag_embedding.py.html"><code>code/rag_embedding.py</code></a> 在 <strong>PyTorch 2.10 / CPU</strong> 上的<strong>真实运行</strong>输出（每行带 <code>assert</code>，全过才打印汇总）：</p>
 <pre><code>[a] in-batch InfoNCE: argmax==idx, loss aligned 0.0000 &lt; shuffled 22.9564  OK
 [b] DualEncoder ||v|| = 1.0000 (~1), max|dot| = 1.0000 (&lt;=1)  OK
 [c] entropy(tau=0.05) = 0.0000 &lt; entropy(tau=0.5) = 1.2945  OK
@@ -947,18 +982,19 @@ all RAG / embedding sanity checks passed ✓</code></pre>
 <p>其中 [a] 对齐时 InfoNCE loss≈0、把正例打乱后骤升到 ~23，证明损失确实在「对齐」上响应（不只是构造了对角阵）；[c] 同一组 logits 下 $\tau=0.05$ 的 softmax 熵（≈0）远低于 $\tau=0.5$（≈1.29），验证小温度更锐；[f] 含罕见实体 <code>Zephyrnaut9000</code> 的片段被 <strong>BM25 排到第 1</strong>、混合（RRF）结果 top-2 保留，演示混合召回对精确实体的稳健（§5.3；注：此 toy 例里稠密恰好也召回了它，真实场景罕见实体/序列号稠密更易漏）。</p>
 <hr />
 <h2 id="runnable-code">📜 Runnable Code</h2>
-<p>本 tutorial 的嵌入 / 检索核心在 <a href="code/rag_embedding.py"><code>docs/tutorials/code/rag_embedding.py</code></a> 有最小可跑版本：</p>
-<ul><li><a href="code/rag_embedding.py"><code>rag_embedding.py</code></a> — <code>DualEncoder</code>（L2 归一化双塔）+ <code>info_nce_in_batch</code> / <code>info_nce_with_hard</code>（in-batch + 难负例对比损失）+ <code>bm25_scores</code> / <code>rrf</code> / 混合召回，含 6 个 <code>assert</code> sanity check（对角线即正例 / 归一化 / 温度锐度 / with-hard 形状 / RRF 单调 / 混合保留实体块）。</li></ul>
+<p>本 tutorial 的嵌入 / 检索核心在 <a href="../code/rag_embedding.py.html"><code>docs/tutorials/code/rag_embedding.py</code></a> 有最小可跑版本：</p>
+<ul><li><a href="../code/rag_embedding.py.html"><code>rag_embedding.py</code></a> — <code>DualEncoder</code>（L2 归一化双塔）+ <code>info_nce_in_batch</code> / <code>info_nce_with_hard</code>（in-batch + 难负例对比损失）+ <code>bm25_scores</code> / <code>rrf</code> / 混合召回，含 6 个 <code>assert</code> sanity check（对角线即正例 / 归一化 / 温度锐度 / with-hard 形状 / RRF 单调 / 混合保留实体块）。</li></ul>
 <p>纯 PyTorch，CPU 几秒跑完、无需 GPU：<code>python docs/tutorials/code/rag_embedding.py</code>。上方 §A 的输出即该脚本的真实运行结果。</p>
 <hr />
 <h2 id="参考文献">📚 参考文献</h2>
 <ul><li><strong>RAG</strong> — Lewis et al., <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>, arXiv 2005.11401 (2020), NeurIPS 2020.</li><li><strong>DPR</strong> — Karpukhin et al., <em>Dense Passage Retrieval for Open-Domain Question Answering</em>, arXiv 2004.04906 (2020), EMNLP 2020.</li><li><strong>InfoNCE / CPC</strong> — van den Oord et al., <em>Representation Learning with Contrastive Predictive Coding</em>, arXiv 1807.03748 (2018).</li><li><strong>SimCSE</strong> — Gao et al., <em>SimCSE: Simple Contrastive Learning of Sentence Embeddings</em>, arXiv 2104.08821 (2021), EMNLP 2021.</li><li><strong>ColBERT</strong> — Khattab &amp; Zaharia, <em>ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT</em>, arXiv 2004.12832 (2020), SIGIR 2020.</li><li><strong>Matryoshka Representation Learning</strong> — Kusupati et al., arXiv 2205.13147 (2022), NeurIPS 2022.</li><li><strong>BGE-M3</strong> — Chen et al., <em>BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation</em>, arXiv 2402.03216 (2024).</li><li><strong>HyDE</strong> — Gao et al., <em>Precise Zero-Shot Dense Retrieval without Relevance Labels</em>, arXiv 2212.10496 (2022), ACL 2023.</li><li><strong>Self-RAG</strong> — Asai et al., <em>Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</em>, arXiv 2310.11511 (2023), ICLR 2024.</li><li><strong>CRAG</strong> — Yan et al., <em>Corrective Retrieval Augmented Generation</em>, arXiv 2401.15884 (2024).</li><li><strong>GraphRAG</strong> — Edge et al., <em>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</em>, arXiv 2404.16130 (2024).</li><li><strong>RAGAS</strong> — Es et al., <em>RAGAS: Automated Evaluation of Retrieval Augmented Generation</em>, arXiv 2309.15217 (2023).</li><li><strong>RRF</strong> — Cormack et al., <em>Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods</em>, SIGIR 2009.</li><li><strong>HNSW</strong> — Malkov &amp; Yashunin, <em>Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</em>, arXiv 1603.09320 (2016), IEEE TPAMI 2020.</li><li><strong>Lost in the Middle</strong> — Liu et al., <em>Lost in the Middle: How Language Models Use Long Contexts</em>, arXiv 2307.03172 (2023), TACL 2024.</li><li><strong>BM25</strong> — Robertson &amp; Zaragoza, <em>The Probabilistic Relevance Framework: BM25 and Beyond</em>, Foundations and Trends in IR (2009).</li><li><strong>SPLADE</strong> — Formal et al., <em>SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking</em>, arXiv 2107.05720 (2021), SIGIR 2021.</li><li><strong>ColBERTv2</strong> — Santhanam et al., <em>ColBERTv2: Efficient and Effective Retrieval via Lightweight Late Interaction</em>, arXiv 2112.01488 (2021), NAACL 2022.</li><li><strong>PLAID</strong> — Santhanam et al., <em>PLAID: An Efficient Engine for Late Interaction Retrieval</em>, arXiv 2205.09707 (2022), CIKM 2022.</li><li><strong>Contextual Retrieval</strong> — Anthropic, <em>Introducing Contextual Retrieval</em> (engineering blog, 2024).</li><li><strong>Late Chunking</strong> — Günther et al., <em>Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</em>, arXiv 2409.04701 (2024).</li><li><strong>BEIR</strong> — Thakur et al., <em>BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models</em>, arXiv 2104.08663 (2021), NeurIPS 2021 D&amp;B.</li><li><strong>MTEB</strong> — Muennighoff et al., <em>MTEB: Massive Text Embedding Benchmark</em>, arXiv 2210.07316 (2022), EACL 2023.</li></ul>
 
 <footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs/tutorials/rag_embedding_retrieval_tutorial.md</code> ·
   SHA256 <code>503e40435df4</code> ·
-  generated at 2026-07-31 02:58 UTC.
+  generated at 2026-09-16 06:00 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>

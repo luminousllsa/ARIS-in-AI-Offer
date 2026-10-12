@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rag Embedding Retrieval Tutorial En</title>
+<title>RAG + Text Embeddings Interview Cheat Sheet</title>
 
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs/tutorials/rag_embedding_retrieval_tutorial_en.md">
 <meta name="aris:source-sha256" content="0a2f735bd41483393909e65a77e36f9bf9e6e2c68b1bde854507950b0ca598ba">
-<meta name="aris:generated-at" content="2026-07-31 02:58 UTC">
+<meta name="aris:generated-at" content="2026-09-16 06:00 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -106,6 +106,34 @@ header.hero {
   padding-bottom: 24px;
   margin-bottom: 32px;
 }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
 header.hero .eyebrow {
   font-family: inherit;
   color: var(--ink-muted);
@@ -305,6 +333,8 @@ footer.aris-footer {
 footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
 
 @media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
@@ -318,6 +348,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   h2 { font-size: 20px; }
 }
 @media print {
+  header.top { display: none; }
   nav.toc { display: none; }
   .layout { grid-template-columns: 1fr; padding: 0; }
   body { background: white; }
@@ -522,6 +553,10 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </style>
 </head>
 <body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
 <div class="layout">
 
 <nav class="toc">
@@ -588,14 +623,14 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 
 <main>
 <header class="hero">
-  
-  <h1>Rag Embedding Retrieval Tutorial En</h1>
-  
+  <div class="eyebrow">Interview Prep · RAG + Embedding / Retrieval</div>
+  <h1>RAG + Text Embeddings Interview Cheat Sheet</h1>
+  <p class="subtitle">retrieval-augmented generation + text embedding/reranking · InfoNCE / hard negatives / Matryoshka / BM25 / RRF / ColBERT / GraphRAG + derivations + from-scratch PyTorch + 25 interview questions (L1 essentials · L2 advanced · L3 top-tier lab)</p>
   
   <div class="meta">
     <span><strong>Source:</strong> <code>docs/tutorials/rag_embedding_retrieval_tutorial_en.md</code></span>
     <span><strong>SHA256:</strong> <code>0a2f735bd414</code></span>
-    <span><strong>Rendered:</strong> 2026-07-31 02:58 UTC</span>
+    <span><strong>Rendered:</strong> 2026-09-16 06:00 UTC</span>
     
   </div>
 </header>
@@ -935,7 +970,7 @@ def mini_rag(query, corpus, encoder, top_recall=10, top_final=3):
 <h2 id="a-appendix-sanity-check">§A Appendix: sanity check</h2>
 <p>Key invariants of <code>info_nce_in_batch</code> and mini-RAG (verifiable with a script):</p>
 <ul><li><strong>Diagonal is the positive</strong>: the diagonal of the similarity matrix $qd^\top$ should be each row's max (after training); <code>cross_entropy(logits, arange(B))</code> converging means alignment.</li><li><strong>Normalization</strong>: encoder output $\lVert\mathbf{q}\rVert\approx1$, dot product in $[-1,1]$.</li><li><strong>Temperature direction</strong>: with fixed logits, lowering $\tau$ makes the softmax probabilities more concentrated (lower entropy).</li><li><strong>RRF monotone</strong>: if a document moves earlier in any retriever's rank, its RRF score should not drop.</li><li><strong>Hybrid recall tends to keep exact hits (engineering goal, not a strict invariant)</strong>: a precise-entity passage that BM25 hits <em>usually</em> survives into the hybrid result (pure dense may miss it) — but RRF only guarantees the candidate pool is the union of the two rankings; whether a hit stays inside the truncated top-k after fusion depends on how other documents rank across both retrievers and on the constant $k$, so it's not strictly guaranteed. In practice, exact/entity matches often need a lexical quota or explicit pinning as a backstop.</li></ul>
-<p>Below is the <strong>real run</strong> output of <a href="code/rag_embedding.py"><code>code/rag_embedding.py</code></a> on <strong>PyTorch 2.10 / CPU</strong> (each line has an <code>assert</code>; the summary prints only if all pass):</p>
+<p>Below is the <strong>real run</strong> output of <a href="../code/rag_embedding.py.html"><code>code/rag_embedding.py</code></a> on <strong>PyTorch 2.10 / CPU</strong> (each line has an <code>assert</code>; the summary prints only if all pass):</p>
 <pre><code>[a] in-batch InfoNCE: argmax==idx, loss aligned 0.0000 &lt; shuffled 22.9564  OK
 [b] DualEncoder ||v|| = 1.0000 (~1), max|dot| = 1.0000 (&lt;=1)  OK
 [c] entropy(tau=0.05) = 0.0000 &lt; entropy(tau=0.5) = 1.2945  OK
@@ -947,18 +982,19 @@ all RAG / embedding sanity checks passed ✓</code></pre>
 <p>Here [a] shows the InfoNCE loss is ≈0 when aligned and jumps to ~23 when the positives are shuffled, proving the loss really responds to "alignment" (not just that a diagonal matrix was constructed); [c] under the same logits the softmax entropy at $\tau=0.05$ (≈0) is far below that at $\tau=0.5$ (≈1.29), verifying a smaller temperature is sharper; [f] the passage with the rare entity <code>Zephyrnaut9000</code> is <strong>ranked #1 by BM25</strong> and kept in the hybrid (RRF) top-2, demonstrating hybrid recall's robustness to exact entities (§5.3; note: in this toy case dense happens to recall it too — in real scenarios dense more easily misses rare entities / serial numbers).</p>
 <hr />
 <h2 id="runnable-code">📜 Runnable Code</h2>
-<p>The embedding / retrieval core of this tutorial has a minimal runnable version at <a href="code/rag_embedding.py"><code>docs/tutorials/code/rag_embedding.py</code></a>:</p>
-<ul><li><a href="code/rag_embedding.py"><code>rag_embedding.py</code></a> — <code>DualEncoder</code> (L2-normalized bi-encoder) + <code>info_nce_in_batch</code> / <code>info_nce_with_hard</code> (in-batch + hard-negative contrastive loss) + <code>bm25_scores</code> / <code>rrf</code> / hybrid recall, with 6 <code>assert</code> sanity checks (diagonal-is-positive / normalization / temperature sharpness / with-hard shape / RRF monotone / hybrid keeps the entity chunk).</li></ul>
+<p>The embedding / retrieval core of this tutorial has a minimal runnable version at <a href="../code/rag_embedding.py.html"><code>docs/tutorials/code/rag_embedding.py</code></a>:</p>
+<ul><li><a href="../code/rag_embedding.py.html"><code>rag_embedding.py</code></a> — <code>DualEncoder</code> (L2-normalized bi-encoder) + <code>info_nce_in_batch</code> / <code>info_nce_with_hard</code> (in-batch + hard-negative contrastive loss) + <code>bm25_scores</code> / <code>rrf</code> / hybrid recall, with 6 <code>assert</code> sanity checks (diagonal-is-positive / normalization / temperature sharpness / with-hard shape / RRF monotone / hybrid keeps the entity chunk).</li></ul>
 <p>Pure PyTorch, runs on CPU in seconds with no GPU: <code>python docs/tutorials/code/rag_embedding.py</code>. The §A output above is this script's real run result.</p>
 <hr />
 <h2 id="references">📚 References</h2>
 <ul><li><strong>RAG</strong> — Lewis et al., <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>, arXiv 2005.11401 (2020), NeurIPS 2020.</li><li><strong>DPR</strong> — Karpukhin et al., <em>Dense Passage Retrieval for Open-Domain Question Answering</em>, arXiv 2004.04906 (2020), EMNLP 2020.</li><li><strong>InfoNCE / CPC</strong> — van den Oord et al., <em>Representation Learning with Contrastive Predictive Coding</em>, arXiv 1807.03748 (2018).</li><li><strong>SimCSE</strong> — Gao et al., <em>SimCSE: Simple Contrastive Learning of Sentence Embeddings</em>, arXiv 2104.08821 (2021), EMNLP 2021.</li><li><strong>ColBERT</strong> — Khattab &amp; Zaharia, <em>ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT</em>, arXiv 2004.12832 (2020), SIGIR 2020.</li><li><strong>Matryoshka Representation Learning</strong> — Kusupati et al., arXiv 2205.13147 (2022), NeurIPS 2022.</li><li><strong>BGE-M3</strong> — Chen et al., <em>BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation</em>, arXiv 2402.03216 (2024).</li><li><strong>HyDE</strong> — Gao et al., <em>Precise Zero-Shot Dense Retrieval without Relevance Labels</em>, arXiv 2212.10496 (2022), ACL 2023.</li><li><strong>Self-RAG</strong> — Asai et al., <em>Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</em>, arXiv 2310.11511 (2023), ICLR 2024.</li><li><strong>CRAG</strong> — Yan et al., <em>Corrective Retrieval Augmented Generation</em>, arXiv 2401.15884 (2024).</li><li><strong>GraphRAG</strong> — Edge et al., <em>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</em>, arXiv 2404.16130 (2024).</li><li><strong>RAGAS</strong> — Es et al., <em>RAGAS: Automated Evaluation of Retrieval Augmented Generation</em>, arXiv 2309.15217 (2023).</li><li><strong>RRF</strong> — Cormack et al., <em>Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods</em>, SIGIR 2009.</li><li><strong>HNSW</strong> — Malkov &amp; Yashunin, <em>Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs</em>, arXiv 1603.09320 (2016), IEEE TPAMI 2020.</li><li><strong>Lost in the Middle</strong> — Liu et al., <em>Lost in the Middle: How Language Models Use Long Contexts</em>, arXiv 2307.03172 (2023), TACL 2024.</li><li><strong>BM25</strong> — Robertson &amp; Zaragoza, <em>The Probabilistic Relevance Framework: BM25 and Beyond</em>, Foundations and Trends in IR (2009).</li><li><strong>SPLADE</strong> — Formal et al., <em>SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking</em>, arXiv 2107.05720 (2021), SIGIR 2021.</li><li><strong>ColBERTv2</strong> — Santhanam et al., <em>ColBERTv2: Efficient and Effective Retrieval via Lightweight Late Interaction</em>, arXiv 2112.01488 (2021), NAACL 2022.</li><li><strong>PLAID</strong> — Santhanam et al., <em>PLAID: An Efficient Engine for Late Interaction Retrieval</em>, arXiv 2205.09707 (2022), CIKM 2022.</li><li><strong>Contextual Retrieval</strong> — Anthropic, <em>Introducing Contextual Retrieval</em> (engineering blog, 2024).</li><li><strong>Late Chunking</strong> — Günther et al., <em>Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</em>, arXiv 2409.04701 (2024).</li><li><strong>BEIR</strong> — Thakur et al., <em>BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models</em>, arXiv 2104.08663 (2021), NeurIPS 2021 D&amp;B.</li><li><strong>MTEB</strong> — Muennighoff et al., <em>MTEB: Massive Text Embedding Benchmark</em>, arXiv 2210.07316 (2022), EACL 2023.</li></ul>
 
 <footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs/tutorials/rag_embedding_retrieval_tutorial_en.md</code> ·
   SHA256 <code>0a2f735bd414</code> ·
-  generated at 2026-07-31 02:58 UTC.
+  generated at 2026-09-16 06:00 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>

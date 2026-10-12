@@ -8,9 +8,11 @@
 >
 > 📖 **English version (default)**: [README.md](README.md)
 
-**📚 按方向直达** —— 33 篇 first-party cheat sheet，7 大方向 + 1 个社区贡献方向：
+> 📱 **一个链接看全部：**[**easyaioffer.github.io**](https://easyaioffer.github.io)（短地址，站点本体是 [wanshuiyin.github.io/ARIS-in-AI-Offer](https://wanshuiyin.github.io/ARIS-in-AI-Offer/)）—— 全部教程一页收齐，可搜索、中/EN 切换、深色模式、本机记「已读」。存到手机里刷。
 
-[🧠 General / 基础](#-general--基础) · [🎯 Post-Training & Reasoning](#-post-training--reasoning) · [🏛️ LLM Architecture & Systems](#-llm-architecture--systems) · [🌊 Generative Models — 理论 & Tokenizers](#-generative-models--理论--tokenizers) · [🎨 Generation Systems（图像 / 视频 / 3D / Diffusion 后训练）](#-generation-systems--图像--视频--3d--diffusion-后训练) · [👁️ Multimodal](#-multimodal) · [🤖 Agents](#-agents) · [🦾 Embodied AI / 具身智能](#-embodied-ai--具身智能)
+**📚 按方向直达** —— 35 篇 first-party cheat sheet，8 大方向，外加 1 份社区贡献题库：
+
+[🧠 General / 基础](#-general--基础) · [🎯 Post-Training & Reasoning](#-post-training--reasoning) · [🏛️ LLM Architecture & Systems](#-llm-architecture--systems) · [🌊 Generative Models — 理论 & Tokenizers](#-generative-models--理论--tokenizers) · [🎨 Generation Systems（图像 / 视频 / 3D / Diffusion 后训练）](#-generation-systems--图像--视频--3d--diffusion-后训练) · [👁️ Multimodal](#-multimodal) · [🤖 Agents](#-agents) · [🦾 Embodied AI & World Models / 具身与世界模型](#-embodied-ai--world-models--具身与世界模型)
 
 或浏览完整 [📚 教程清单 ↓](#-教程清单) · 跳到 [🌐 ARIS-Homepage ↓](#-aris-homepage--fact-checked-学术主页生成器)。
 
@@ -66,13 +68,15 @@
 
 ## 📢 最新动态
 
+- **2026-09-11** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🌍 **第 35 篇 World Models + 3D 生成、量化两篇的 2025–26 刷新** —— 来自群里的反馈（「3D 和 WM 有点少/老」「quant 主流用 PTQ 和 QAT」）。**World Models** 是新篇，刻意做了筛选——只收有影响力、有代表性、大组出品、优先开源权重的工作，入选标准写在文里，著名但未入选的逐条给理由：latent dynamics（RSSM → Dreamer v1–4、MuZero、TD-MPC2）· JEPA（I-/V-JEPA、V-JEPA 2/2.1、DINO-WM）· 生成式与交互式（Genie → Genie 3、GameNGen、Cosmos 1→3、Matrix-Game 3.0、Atlas）· 具身三条路 · 评测与定义之争。**3D** 补上 feed-forward 重建（DUSt3R → VGGT → MapAnything / DA3，含置信度损失推导）、feed-forward 3DGS、原生 mesh 生成（MeshGPT → Meshtron，token 预算）、按 latent 表示轴重写的 TRELLIS.2 / Hunyuan3D 2.x、部件级与 sim-ready 资产；五道重复的 L3 题换掉。**量化** §10 围绕 QAT 重写：PACT/LSQ 推导、ParetoQ、Gemma 3/4 官方 QAT 权重、Apple 端侧 2 bpw、DeepSeek FP8 / NVFP4 / MXFP8 训练配方——以及 2026 年的 PTQ-vs-QAT 取舍，成本给出处不给断言。全部双语；新增可运行 [`code/world_models_toy.py`](docs/tutorials/code/world_models_toy.py)（RSSM balanced-KL 不动点、JEPA 捷径、gridworld LAM，断言对解析解）。文献调研 fan-out 给 Opus 5、每个 arXiv ID 逐一 fetch 核实；稿子由 gpt-6-astra xhigh 各审 2–3 轮。[`world_models_tutorial.html`](docs/tutorials/world_models_tutorial.html)。
+- **2026-09-10** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🎯 **第 34 篇：现代 Diffusion 后训练 —— Flow-GRPO · DGPO · DiffusionNFT** —— 2025 年 flow-matching 文生图的三种在线 RL 方法，按唯一的分岔点组织：reward 怎么进梯度——保边缘 SDE 上的逐步策略梯度、组级 DPO 的 $\log Z$ 抵消、前向过程上的反射双支回归。Flow-GRPO 从 Diffusion Post-Training 那篇迁出，顺手修正了 reverse SDE 的符号和闭式 KL。**双语**，附可运行脚本（[`code/diffusion_online_rl.py`](docs/tutorials/code/diffusion_online_rl.py)——保边缘、NFT 更新方向、DGPO 权重平衡三个解析核验）和 25 高频题。起草前先过设计审（64 条护栏），再三轮复审，全程 gpt-6-astra xhigh。[`modern_diffusion_post_training_tutorial.html`](docs/tutorials/modern_diffusion_post_training_tutorial.html)。
+<details>
+<summary>📋 更早的更新（22 条）</summary>
+
 - **2026-07-31** — ![QUALITY](https://img.shields.io/badge/QUALITY-2ea44f?style=flat-square) ✂️ **#30-33 四篇"面试可扫读性"专项重构 + 全库表格滚动修复** —— 响应读者反馈"内容全但快速扫读抓不到重点":Transformer Block 把具体 block 组装+数据流+可运行代码从垫底 §7 提前为 §1(先给答案后讲道理);四篇统一去冗余——主句先出结论、限定后置、同一 caveat 只留唯一归宿(inference 可见正文 -33.5%,transformer_block -17.2%,eval -17.4%),事实结论零改动;量化筛查确认老 29 篇健康无需动。渲染器修复宽表格溢出,67 个 HTML 全量重渲染;EN 四篇重翻+保真审。Gate PASS。([#37](https://github.com/wanshuiyin/ARIS-in-AI-Offer/pull/37) · [28e4fb9](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/28e4fb9))
 - **2026-07-22** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧱 **第 30-33 篇上线：Transformer Block · LLM Evaluation & Benchmarking · LLM Pretraining Pipeline · LLM Inference & Serving Stack** —— 一次补全四个地基/系统主题:残差拓扑与 MQA/GQA/MLA 设计轴、pass@k 无偏估计与 LLM-as-judge、Kaplan vs Chinchilla 与 corpus factory 数据流水线、请求状态机与 PagedAttention/KV 生命周期,各配 25-30 高频题。四篇首次把跨模型设计审前置到起草之前(每篇 90-105 条护栏),起草后再过 3-5 批 GPT-5.6-sol 独立审;3 处真 bug 被多批审核各自独立发现(Bradley-Terry separation 判定、best-of-n KV 公式等)。均**双语**+可跑脚本+gate PASS。([#36](https://github.com/wanshuiyin/ARIS-in-AI-Offer/pull/36) · [74644cf](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/74644cf))
 - **2026-07-13** — ![QUALITY](https://img.shields.io/badge/QUALITY-2ea44f?style=flat-square) 🔍 **扩散生成簇重扫收尾 —— 8 篇教程、66 处修复，全集 28 篇正式全部纳入 GPT-5.6-sol** —— 补齐上一轮（07-12）暂缓的扩散/生成媒体簇。同一套两阶段流水线（GPT-5.6-sol 找错 → 独立 Claude 对抗验证）：67 条候选 → 66 处落地，2 条 REFUTED 保留原文；含 iCT / FSQ / LFQ / DDPO 等 5 处真实代码 bug，以及"conditional path 直线"≠"marginal ODE 轨迹直线"这类高频概念混淆。Gate PASS。（[#32](https://github.com/wanshuiyin/ARIS-in-AI-Offer/pull/32) · [bfae8f1](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/bfae8f1)）
 - **2026-07-12** — ![QUALITY](https://img.shields.io/badge/QUALITY-2ea44f?style=flat-square) 🔍 **全集重扫 —— 20 篇教程、236 处修复，跨模型审升级到 GPT-5.6-sol** —— 审稿模型从 GPT-5.5 升级后对训练基础 / attention / RLHF / 推理系统 / PEFT / agent / RAG·VLM 共 20 篇重审。同一套两阶段流水线：240 条候选 → 236 处落地，4 条 REFUTED 保留原文；含 5 处真实代码 bug、StarPO 缩写用论文原文定案。Gate PASS。（[#31](https://github.com/wanshuiyin/ARIS-in-AI-Offer/pull/31) · [59636aa](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/59636aa)）
-<details>
-<summary>📋 更早的更新（18 条）</summary>
-
 - **2026-07-11** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🔤 **第 29 篇 Tokenization / 分词器 cheat sheet 上线** —— 补分词这个全集默认已知的地基：BPE / WordPiece / Unigram（训练 ≠ 编码陷阱）· byte-level vs byte fallback · 词表五量易混淆项 · tokenizer-free 前沿。**双语**，含可跑脚本（[`code/tokenization.py`](docs/tutorials/code/tokenization.py) —— 精确复现 GPT-2 `bytes_to_unicode`、Unigram 双 DP 手算核对，纯标准库真机验证）和 25 高频题。首次把跨模型审前置到设计阶段（81 条护栏起草前置 + 5 批审 + ultra 终审，双向纠错）。[`tokenization_tutorial.html`](docs/tutorials/tokenization_tutorial.html)。
 - **2026-06-29** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) ⚙️ **第 28 篇 优化器 & LR Schedule cheat sheet 上线** —— 补优化器 / 调度训练机理这个洞：**SGD·Momentum·Nesterov** · **AdaGrad→RMSProp→Adam**（自适应谱系）· **Adam 偏差修正**（不修正首步是 ~3.16× **偏大**不是偏小——方向陷阱）· **AdamW 解耦权重衰减**（Adam 的 L2 ≠ weight decay）· **前沿**（Muon / Lion / Shampoo / SOAP / Adafactor / LAMB / Sophia）· **LR 调度**（warmup / cosine / Noam / WSD / one-cycle）· 权重衰减 + LR-batch 缩放 + no-decay 组 · 梯度裁剪 + LLM 超参（β₂=0.95）。**双语**（中文 + EN），含可跑脚本（[`code/optimizer_lr_schedule.py`](docs/tutorials/code/optimizer_lr_schedule.py) —— SGD/Adam/AdamW from-scratch vs `torch.optim`、可执行的 **AdamW≠Adam+L2** 证明、bias-correction 方向、cosine-warmup，真机验证）和 25 高频题。[`optimizer_lr_schedule_tutorial.html`](docs/tutorials/optimizer_lr_schedule_tutorial.html)。
 - **2026-06-19** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🧱 **第 27 篇 归一化 / 残差 / 初始化 cheat sheet 上线** —— 补 foundational 训练机理这个洞：**BatchNorm / LayerNorm / RMSNorm / GroupNorm** · **Pre-vs-Post-LN**（Xiong 梯度论证——Post-LN 为何需 warmup）· **DeepNorm / Sandwich / QK-Norm** · **残差连接 + 缩放**（LayerScale / ReZero / GPT-2 的 1/√(2N)）· **Xavier vs Kaiming**（ReLU 的因子 2，且守恒的量是二阶矩 E[y²] 而非 Var）· **μP**（宽度不变超参迁移）· **Fixup / NFNets / DyT**（归一化-free）· 以及 **covariate-shift 辨析**（Santurkar）。**双语**（中文 + EN），含可跑脚本（[`code/normalization.py`](docs/tutorials/code/normalization.py) —— from-scratch LN/RMSNorm vs `torch` + Pre/Post-LN 梯度 + Kaiming 二阶矩 + GPT-2 残差缩放，真机验证）和 25 高频题。跨模型审抓到 Pre/Post-LN 梯度 demo 的一个真方法学混淆（输出归一化假象），改用对 loss 稳健的顶/底梯度比。[`normalization_init_tutorial.html`](docs/tutorials/normalization_init_tutorial.html)。
@@ -87,7 +91,7 @@
 - **2026-05-28** — ![POLISH](https://img.shields.io/badge/POLISH-blue?style=flat-square) ⚡ **`render-html` P0 polish + 23 个 tutorial 全量 regenerate** —— academic 模板加了 7 个交互特性：print degradation 修复（PDF 导出不再丢 `<details>` 内容）、TOC 侧栏 scrollspy（当前 section 跟随滚动高亮）、figure lightbox（原生 `<dialog>` + focus trap + Esc）、长代码自动折叠（`<pre>` ≥30 行包成 `<details class="code-card">`，可用 ` ```python {collapsed}` / `{open}` fence flag 单块 override）、论文引用 popover（新增 `[[key]]` MD 语法 + `--papers <papers.json>` sidecar）、eyebrow 风格清理（marketing 大写 → 正文衬线灰）、`--blog-mode` 基础设施（opt-in `aris-blog` body class）。XSS 加固：`json_for_script()` 把 `<` / `>` / `&` / U+2028 等 escape 成 `\\uXXXX`，paper title 含 `</script>` 不会 break out。23 对双语 tutorial（共 46 个 HTML）全量 regenerate 吃到新模板，源 MD 没动。Codex GPT-5.5 xhigh 4 轮审（设计 ×2 → 代码 ×1 → spot-check ×1）。试试：滚动 [`attention_tutorial.html`](docs/tutorials/attention_tutorial.html) 看左侧 TOC 跟随高亮（[b79c57d](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/b79c57d)、[8793f40](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/8793f40)）。
 - **2026-05-26** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🐍 **5 个可跑的 PyTorch 教学脚本** —— [`docs/tutorials/code/`](docs/tutorials/code/) 是仓库第一批 runnable-code 贡献：[`mha.py`](docs/tutorials/code/mha.py)（MHA + causal mask）、[`axial_attention.py`](docs/tutorials/code/axial_attention.py)（H/W axial + 复杂度表）、[`flow_matching.py`](docs/tutorials/code/flow_matching.py)（2D moons 上的 Rectified Flow）、[`mmdit_block.py`](docs/tutorials/code/mmdit_block.py)（双流 MMDiT block）、[`toy_mmdit_t2i_pipeline.py`](docs/tutorials/code/toy_mmdit_t2i_pipeline.py)（端到端 toy T2I pipeline）。纯 PyTorch，CPU 几秒到几十秒跑完，每个脚本自带 `assert` sanity check（shape 对齐、必要时跟 `nn.MultiheadAttention` 数值校准）。配合 [`attention_tutorial.md`](docs/tutorials/attention_tutorial.md) / [`flow_matching_tutorial.md`](docs/tutorials/flow_matching_tutorial.md) / [`image_generation_systems_tutorial.md`](docs/tutorials/image_generation_systems_tutorial.md) 阅读（[f63f468](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/f63f468)）。
 - **2026-05-24** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🐙 **ARIS-Homepage v1.1：`--from-repos`** — 用户选定 `owner/repo` 列表通过 `gh` CLI 抓快照，调用方 LLM agent 把 repo 时间线 merge 进主页 News + `featured_projects[].github`。默认拒绝 private repo。Closes [#2](https://github.com/wanshuiyin/ARIS-in-AI-Offer/issues/2) by [@Yafei-Liu99](https://github.com/Yafei-Liu99)（[cdcf9a2](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/cdcf9a2)）。
-- **2026-05-23** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🌐 **ARIS-Homepage v1 上线** — CV → fact-checked 学术主页（DBLP / arXiv 审 venue/年份/作者，错的硬阻断 ship）。单文件 HTML；Codex / Gemini review 可选。Live demo：[wanshuiyin.github.io](https://wanshuiyin.github.io/)。Skill：[`skills/homepage-generator/SKILL.md`](skills/homepage-generator/SKILL.md)（[b818c1d](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/b818c1d)）。
+- **2026-05-23** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🌐 **ARIS-Homepage v1 上线** — CV → fact-checked 学术主页（DBLP 审 venue/年份，错的硬阻断 ship）。单文件 HTML；Codex / Gemini review 可选。Live demo：[wanshuiyin.github.io](https://wanshuiyin.github.io/)。Skill：[`skills/homepage-generator/SKILL.md`](skills/homepage-generator/SKILL.md)（[b818c1d](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/b818c1d)）。
 - **2026-05-22** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 🦾 **社区贡献 feature：具身智能高频面试题库** by [@WinstonJQ](https://github.com/WinstonJQ) —— 413 题 8 卷（VLA / 模仿学习 / RL / 世界模型 / 工程落地 / 腿足控制 / 3D 感知 / 系统设计），外部托管，从 Tutorial Index 新增的 "🦾 Embodied AI" 分类里链接过去（[b1ebb6f](https://github.com/wanshuiyin/ARIS-in-AI-Offer/commit/b1ebb6f)）。
 - **2026-05** — ![NEW](https://img.shields.io/badge/NEW-red?style=flat-square) 📚 **4 篇新双语 cheat sheet**：KL Divergence in RLHF（k1/k2/k3 · placement gradient bias）、LLM On-Policy Distillation（MiniLLM / GKD / Qwen3 / Tinker）、Diffusion Post-Training（DDPO / DPOK / DRaFT / AlignProp / Diffusion-DPO / Flow-GRPO）、Diffusion / Flow Distillation（CM / iCT / sCM / CTM / LCM / DMD/DMD2 / ADD/LADD）。总数：**23 篇 first-party cheat sheet**。
 - **2026-05** — ![DOCS](https://img.shields.io/badge/DOCS-blue?style=flat-square) 📖 **README 重构** —— 预览图 banner、ARIS 战绩前置（badges + 10K-star credibility paragraph）、与 [ARIS 主仓](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)共享微信群二维码。
@@ -140,7 +144,7 @@
 | **Long Context (RoPE / YaRN / NTK / MLA / StreamingLLM)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/long_context_rope_yarn_mla_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/long_context_rope_yarn_mla_tutorial_en.html) | [MD](docs/tutorials/long_context_rope_yarn_mla_tutorial.md) |
 | **线性 / 稀疏注意力 (Linear Attn / SSM·Mamba / Mamba-2·SSD / DeltaNet / NSA·MoBA / 混合架构)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/linear_sparse_attention_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/linear_sparse_attention_tutorial_en.html) | [MD](docs/tutorials/linear_sparse_attention_tutorial.md) |
 | **KV Cache + Speculative Decoding (Medusa / EAGLE / MLA)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/kv_cache_speculative_decoding_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/kv_cache_speculative_decoding_tutorial_en.html) | [MD](docs/tutorials/kv_cache_speculative_decoding_tutorial.md) |
-| **Quantization (GPTQ / AWQ / FP8 / NVFP4 / SmoothQuant)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/quantization_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/quantization_tutorial_en.html) | [MD](docs/tutorials/quantization_tutorial.md) |
+| **Quantization (GPTQ / AWQ / SmoothQuant / FlatQuant · FP8 / NVFP4 · QAT: LSQ / ParetoQ / Gemma-QAT · FP4 训练)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/quantization_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/quantization_tutorial_en.html) | [MD](docs/tutorials/quantization_tutorial.md) |
 | **Distributed Training (DDP / FSDP2 / ZeRO / TP / PP / EP / SP)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/distributed_training_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/distributed_training_tutorial_en.html) | [MD](docs/tutorials/distributed_training_tutorial.md) |
 | **LLM Pretraining Pipeline（Kaplan vs Chinchilla scaling law · corpus factory 数据流水线 · document packing/loss masking · checkpoint resume）** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/llm_pretraining_pipeline_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/llm_pretraining_pipeline_tutorial_en.html) | [MD](docs/tutorials/llm_pretraining_pipeline_tutorial.md) |
 | **LLM Inference & Serving Stack（请求状态机 · 采样算子精确定义 · PagedAttention/KV 生命周期 · continuous batching/chunked prefill · disaggregation）** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/llm_inference_serving_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/llm_inference_serving_tutorial_en.html) | [MD](docs/tutorials/llm_inference_serving_tutorial.md) |
@@ -159,8 +163,9 @@
 |---|---|---|---|
 | **Image Gen Systems (LDM / SD / SDXL / SD3 / FLUX / ControlNet)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/image_generation_systems_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/image_generation_systems_tutorial_en.html) | [MD](docs/tutorials/image_generation_systems_tutorial.md) |
 | **Video Gen (Sora / Hunyuan-Video / Kling / Wan / Movie Gen)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/video_generation_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/video_generation_tutorial_en.html) | [MD](docs/tutorials/video_generation_tutorial.md) |
-| **3D Gen (NeRF / Instant-NGP / 3DGS / SDS / Trellis)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/3d_generation_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/3d_generation_tutorial_en.html) | [MD](docs/tutorials/3d_generation_tutorial.md) |
-| **Diffusion Post-Training (DDPO / DPOK / DRaFT / AlignProp / Diffusion-DPO / Flow-GRPO)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/diffusion_post_training_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/diffusion_post_training_tutorial_en.html) | [MD](docs/tutorials/diffusion_post_training_tutorial.md) |
+| **3D Gen (NeRF / Instant-NGP / 3DGS / SDS · DUSt3R→VGGT feed-forward · 原生 mesh · TRELLIS / Hunyuan3D 2.x · 部件级 / sim-ready)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/3d_generation_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/3d_generation_tutorial_en.html) | [MD](docs/tutorials/3d_generation_tutorial.md) |
+| **Diffusion Post-Training (DDPO / DPOK / DRaFT / AlignProp / Diffusion-DPO)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/diffusion_post_training_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/diffusion_post_training_tutorial_en.html) | [MD](docs/tutorials/diffusion_post_training_tutorial.md) |
+| **Modern Diffusion Post-Training (Flow-GRPO / DGPO / DiffusionNFT)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/modern_diffusion_post_training_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/modern_diffusion_post_training_tutorial_en.html) | [MD](docs/tutorials/modern_diffusion_post_training_tutorial.md) |
 | **Diffusion / Flow Distillation (CM / iCT / sCM / CTM / LCM / DMD/DMD2 / ADD/LADD)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/diffusion_distillation_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/diffusion_distillation_tutorial_en.html) | [MD](docs/tutorials/diffusion_distillation_tutorial.md) |
 
 ### 👁️ Multimodal
@@ -181,7 +186,11 @@
 
 > 🎉 **23 篇 cheat sheet 全部就位**（2026-05），每篇都有中文 + 英文双语版本，覆盖 General / Post-Training / Architecture / Generative / Multimodal / Agents / Diffusion 后训练 七大类。本轮新增 4 篇：KL Divergence in RLHF、LLM On-Policy Distillation、Diffusion Post-Training、Diffusion Distillation。后续 Flow-OPD / Audio Gen / 更新 SOTA 等会逐步加 —— **PR 欢迎**（详见 [CONTRIBUTING](CONTRIBUTING.md)）。
 
-### 🦾 Embodied AI / 具身智能
+### 🦾 Embodied AI & World Models / 具身与世界模型
+
+| Topic | HTML 中文 | HTML EN | MD |
+|---|---|---|---|
+| **World Models / 世界模型 (Dreamer / MuZero / TD-MPC2 · JEPA / V-JEPA 2 · Genie / GameNGen / Cosmos 3 / Matrix-Game / Atlas · 具身三条路 · 评测)** | [📄 中](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/world_models_tutorial.html) | [📄 EN](https://wanshuiyin.github.io/ARIS-in-AI-Offer/tutorials/world_models_tutorial_en.html) | [MD](docs/tutorials/world_models_tutorial.md) |
 
 > 🌟 **社区贡献** by [@WinstonJQ](https://github.com/WinstonJQ) —— 这是社区独立维护的一份题库，托管在他自己的仓库，慷慨开源给大家。如果对你秋招有帮助，请去 ⭐ 一下原仓库，给作者一点鼓励 🙏
 
@@ -210,20 +219,24 @@
 
 > **唯一一个发布前 fact-check 你 CV 的个人主页生成器。**
 
-本仓库新增的 skill：`/homepage-generator` 把你的 CV（`.docx` / `.pdf` / `.txt`）变成一个 polished 单文件学术主页。跨模型 fact-check 对 DBLP / arXiv 审核——错 venue / 错年份 / 错作者 / 编造奖项都硬阻断 ship，除非你显式 override。
+本仓库新增的 skill：`/homepage-generator` 把你的 CV（`.docx` / `.pdf` / `.txt`）变成一个 polished 单文件学术主页。每次 render 都会跑一遍 DBLP 核对（除非加 `--no-audit`）——venue 或年份对不上、声称了 Best Paper / Spotlight / Oral / Outstanding 却没填指向论文的链接，都会硬阻断，除非你改对或显式 override。（不核对作者名单。）
 
 **Live demo**：[wanshuiyin.github.io](https://wanshuiyin.github.io/) —— 这就是用这个 skill 跑 CV + 维护者之前 manual 主页（作 editorial reference）生成的。预览 strip 在 README 顶部。
 
 ### 快速开始
 
+`aris-homepage` 不是一个可执行命令 —— 本仓库不提供任何安装器，直接调脚本。路径是相对当前目录的，`cd` 之后会变：
+
 ```bash
-aris-homepage init --from-cv ./cv.pdf --out ./site
+python tools/aris_homepage.py init --from-cv ./cv.pdf --out ./site
 cd ./site
 # 调用方 agent 读 .aris-homepage/EXTRACTION_HANDOFF.md，填 extraction.json
-aris-homepage finalize
+python ../tools/aris_homepage.py finalize
 $EDITOR profile.yml             # 调整编辑选择
-aris-homepage render --persona theory-minimal
+python ../tools/aris_homepage.py render --persona theory-minimal
 ```
+
+> 🪟 **Windows 用户**：上面的路径分隔符换成 `\`，另外还有几个 Windows 独有的坑 —— `python3` 空壳别名、`.py` 文件关联静默、`pdftotext` 中文路径、SSL 证书库。零基础完整走一遍见 [`WINDOWS.md`](skills/homepage-generator/WINDOWS.md)（[English](skills/homepage-generator/WINDOWS_en.md)）。
 
 输出：`index.html` + `audit-report.md`。HTML 扔 GitHub Pages、S3、学校 `~user/public_html/`、邮箱附件都行——零 build server。**最小运行时只要 Python + 调用方 LLM agent**；Codex MCP 可选（增强 adversarial 跨模型 review），Gemini 可选（多模态视觉 critique）。
 
@@ -268,9 +281,9 @@ aris-homepage render --persona theory-minimal
               ▼               ▼               ▼
         ┌──────────┐    ┌──────────┐    ┌──────────────┐
         │ Layer-1  │    │ Layer-2  │    │ Layer-2      │
-        │ DBLP /   │    │ Codex MCP│    │ Gemini       │
-        │ arXiv    │    │ 对抗 rev │    │ 视觉 critique│
-        │ 事实审   │    │（可选）  │    │（可选）      │
+        │ DBLP     │    │ Codex MCP│    │ Gemini       │
+        │ 事实审   │    │ 对抗 rev │    │ 视觉 critique│
+        │          │    │（可选）  │    │（可选）      │
         │（默认）  │    │          │    │              │
         └─────┬────┘    └──────────┘    └──────────────┘
               │
@@ -282,13 +295,13 @@ aris-homepage render --persona theory-minimal
         └──────────────┘
 
    典型流程（7 步，~5 分钟）：
-     1. aris-homepage init --from-cv ./cv.pdf --out ./site
+     1. python tools/aris_homepage.py init --from-cv ./cv.pdf --out ./site
      2.（调用方 agent）读 .aris-homepage/EXTRACTION_HANDOFF.md
         → 填 .aris-homepage/extraction.json
-     3. aris-homepage finalize
+     3. cd ./site && python ../tools/aris_homepage.py finalize
      4. $EDITOR profile.yml publications.bib bio.md news.md
-     5. aris-homepage check --strict        # 只做 fact-check
-     6. aris-homepage render --persona theory-minimal
+     5. python ../tools/aris_homepage.py check --strict   # 只做 fact-check
+     6. python ../tools/aris_homepage.py render --persona theory-minimal
      7. 看 audit-report.md；修了 → 重 render 或 --override-all
 
    最小运行时：Python + 调用方 LLM agent

@@ -8,7 +8,7 @@
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs/tutorials/normalization_init_tutorial.md">
 <meta name="aris:source-sha256" content="0e158f6f31513f901613914c449fb6e7639a80b63adccf8a695ea7ca9b8b3d0c">
-<meta name="aris:generated-at" content="2026-07-31 02:58 UTC">
+<meta name="aris:generated-at" content="2026-09-16 06:00 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -106,6 +106,34 @@ header.hero {
   padding-bottom: 24px;
   margin-bottom: 32px;
 }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
 header.hero .eyebrow {
   font-family: inherit;
   color: var(--ink-muted);
@@ -305,6 +333,8 @@ footer.aris-footer {
 footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
 
 @media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
@@ -318,6 +348,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   h2 { font-size: 20px; }
 }
 @media print {
+  header.top { display: none; }
   nav.toc { display: none; }
   .layout { grid-template-columns: 1fr; padding: 0; }
   body { background: white; }
@@ -522,6 +553,10 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </style>
 </head>
 <body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
 <div class="layout">
 
 <nav class="toc">
@@ -627,7 +662,7 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
   <div class="meta">
     <span><strong>Source:</strong> <code>docs/tutorials/normalization_init_tutorial.md</code></span>
     <span><strong>SHA256:</strong> <code>0e158f6f3151</code></span>
-    <span><strong>Rendered:</strong> 2026-07-31 02:58 UTC</span>
+    <span><strong>Rendered:</strong> 2026-09-16 06:00 UTC</span>
     
   </div>
 </header>
@@ -941,7 +976,7 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 <p>只报单一技巧；或忽略 final LN / 残差缩放 / 深度感知 init 的组合拳与"恒等起步"这条主线。</p>
 </details>
 <h2 id="a-附录sanity-check">§A 附录：sanity check</h2>
-<p>本 tutorial 的代码在 <a href="code/normalization.py"><code>docs/tutorials/code/normalization.py</code></a> 有最小可跑版本（纯 PyTorch、CPU 几秒、6 个 <code>assert</code>，覆盖 [a]–[f]）。它应满足以下关键不变量：</p>
+<p>本 tutorial 的代码在 <a href="../code/normalization.py.html"><code>docs/tutorials/code/normalization.py</code></a> 有最小可跑版本（纯 PyTorch、CPU 几秒、6 个 <code>assert</code>，覆盖 [a]–[f]）。它应满足以下关键不变量：</p>
 <ol><li><strong>[a] LayerNorm 自实现 == <code>nn.LayerNorm</code></strong>：用总体方差（<code>unbiased=False</code>，除以 $d$）、$\epsilon$ 放根号内，仿射后应与 PyTorch 在浮点误差内逐元素相等（<code>atol≈1e-5</code>）。</li><li><strong>[b] RMSNorm 自实现 == <code>nn.RMSNorm</code>，且 RMSNorm 对平移不变性与 LN 不同</strong>：给输入整体加常数 $c$，<strong>LayerNorm 输出几乎不变</strong>（它减均值 → re-centering 不变），而 <strong>RMSNorm 输出会变</strong>（它只 re-scale、不减均值）——这正是 §4 "RMSNorm 没有 re-centering" 的可执行验证。</li><li><strong>[c] BatchNorm train$\ne$eval</strong>：train 模式用 batch 统计（输出每特征近似零均值）并把 running mean 从 0 推离；切到 eval 用 running stats，对同一输入输出明显不同——验证 §2.2 的双路径。</li><li><strong>[d] Post-LN 把参数梯度堆在顶层（top-heavy），Pre-LN 则堆在底层（bottom-heavy）</strong>：搭一摞 48 层同构残差块（末尾接一个 linear head——避免 loss 直接作用在 Post-LN 的归一化输出上产生"梯度被压成 0"的假象），一次 forward+backward，量每个块 Linear 权重梯度的<strong>顶/底比值</strong>（last/first）。Pre-LN $\approx0.40$——即底层梯度约为顶层的 $1/0.40=2.5\times$；用对称失衡度量 $\max(r,1/r)$ 看，这个偏斜幅度（2.5）其实和 Post-LN 的 2.35 相当、甚至略大，<strong>关键差异是偏斜方向相反</strong>（Pre-LN 偏底、Post-LN 堆顶）。这印证的是 §5.2 Xiong et al. 的渐进论断——随深度 $L$ 增长，Post-LN 顶层梯度保持 $\Theta(d\sqrt{\ln d})$ 不随 $L$ 衰减，Pre-LN 各层尺度则整体按 $1/\sqrt L$ 收缩，是渐进意义上更良态，而不是"这一次固定深度实验里比值接近 1"。<strong>用顶/底比值而非绝对梯度，因为它能部分消除 loss 选择 / 输出归一化的混淆</strong>（这是个隐蔽的实验设计坑）。</li><li><strong>[e] Kaiming 保二阶矩、Xavier-for-ReLU 衰减</strong>：单位二阶矩输入（$\mathbb{E}[x^2]=1$）过 <code>Linear+ReLU</code>，量 <strong>post-ReLU 的二阶矩 $\mathbb{E}[y^2]$</strong>（喂给下一层的信号能量，也是 He 推导真正传播的量）：Kaiming（$\sqrt{2/n_\text{in}}$）后 $\mathbb{E}[y^2]\approx1$（守恒），Xavier-for-ReLU（$\sqrt{1/n_\text{in}}$）后 $\approx0.5$（每层砍半 → 深了消失）——验证 §8.3 的因子 2。注意测的是 $\mathbb{E}[y^2]$ 而非 $\text{Var}(y)$：ReLU 使输出均值非零，故 $\text{Var}(y)=1-1/\pi\approx0.68$，而逐层守恒 / 传播的量是二阶矩 $\mathbb{E}[y^2]$。</li><li><strong>[f] GPT-2 残差缩放 $1/\sqrt{2N}$ 把残差流方差界住</strong>：模拟 $N$ 层 transformer、每层往残差流写两次（共 $2N$ 次）$O(1)$ 更新，不缩放则方差随写入次数<strong>线性增长</strong>，乘 $1/\sqrt{2N}$ 后方差<strong>有界</strong>——验证 §8.4。</li></ol>
 <p>下面是几段示意代码（CPU 可跑、Chinese 注释、与上面脚本逻辑一致）。</p>
 <p><strong>(a) LayerNorm + RMSNorm 从零实现，并与 PyTorch 对齐：</strong></p>
@@ -1034,10 +1069,11 @@ all normalization / residual / init sanity checks passed ✓</code></pre>
 <ul><li><strong>BatchNorm</strong> — Ioffe &amp; Szegedy, <em>Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</em>, arXiv 1502.03167 (2015), ICML 2015.</li><li><strong>LayerNorm</strong> — Ba, Kiros &amp; Hinton, <em>Layer Normalization</em>, arXiv 1607.06450 (2016).</li><li><strong>RMSNorm</strong> — Zhang &amp; Sennrich, <em>Root Mean Square Layer Normalization</em>, arXiv 1910.07467 (2019), NeurIPS 2019.</li><li><strong>How Does BN Help Optimization (covariate-shift debunk)</strong> — Santurkar et al., <em>How Does Batch Normalization Help Optimization?</em>, arXiv 1805.11604 (2018), NeurIPS 2018.</li><li><strong>Pre-LN vs Post-LN (gradient argument)</strong> — Xiong et al., <em>On Layer Normalization in the Transformer Architecture</em>, arXiv 2002.04745 (2020), ICML 2020.</li><li><strong>DeepNorm / DeepNet</strong> — Wang et al., <em>DeepNet: Scaling Transformers to 1,000 Layers</em>, arXiv 2203.00555 (2022).</li><li><strong>Kaiming init</strong> — He et al., <em>Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification</em>, arXiv 1502.01852 (2015), ICCV 2015.</li><li><strong>Xavier / Glorot init</strong> — Glorot &amp; Bengio, <em>Understanding the difficulty of training deep feedforward neural networks</em>, AISTATS 2010（PMLR proceedings，<strong>无 arXiv id</strong>，待引用核查）.</li><li><strong>ResNet (residual learning)</strong> — He et al., <em>Deep Residual Learning for Image Recognition</em>, arXiv 1512.03385 (2015), CVPR 2016.</li><li><strong>Residuals as ensembles</strong> — Veit et al., <em>Residual Networks Behave Like Ensembles of Relatively Shallow Networks</em>, arXiv 1605.06431 (2016), NeurIPS 2016.</li><li><strong>Fixup</strong> — Zhang et al., <em>Fixup Initialization: Residual Learning Without Normalization</em>, arXiv 1901.09321 (2019), ICLR 2019.</li><li><strong>ReZero</strong> — Bachlechner et al., <em>ReZero is All You Need: Fast Convergence at Large Depth</em>, arXiv 2003.04887 (2020), UAI 2021.</li><li><strong>LayerScale / CaiT</strong> — Touvron et al., <em>Going deeper with Image Transformers</em>, arXiv 2103.17239 (2021), ICCV 2021.</li><li><strong>SkipInit</strong> — De &amp; Smith, <em>Batch Normalization Biases Residual Blocks Towards the Identity Function in Deep Networks</em>, arXiv 2002.10444 (2020), NeurIPS 2020.</li><li><strong>μP / μTransfer</strong> — Yang et al., <em>Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer</em>, arXiv 2203.03466 (2022), NeurIPS 2021.</li><li><strong>NFNets (normalizer-free)</strong> — Brock et al., <em>High-Performance Large-Scale Image Recognition Without Normalization</em>, arXiv 2102.06171 (2021), ICML 2021.</li><li><strong>GroupNorm</strong> — Wu &amp; He, <em>Group Normalization</em>, arXiv 1803.08494 (2018), ECCV 2018.</li><li><strong>WeightNorm</strong> — Salimans &amp; Kingma, <em>Weight Normalization: A Simple Reparameterization to Accelerate Training of Deep Neural Networks</em>, arXiv 1602.07868 (2016), NeurIPS 2016.</li><li><strong>QK-Norm</strong> — Henry et al., <em>Query-Key Normalization for Transformers</em>, arXiv 2010.04245 (2020), EMNLP 2020 Findings.</li><li><strong>DyT (Dynamic Tanh)</strong> — Zhu et al., <em>Transformers without Normalization</em>, 2025（CVPR 2025；arXiv 2503.10622，<strong>arXiv id 以引用核查为准</strong>）.</li><li><strong>T-Fixup</strong> — Huang et al., <em>Improving Transformer Optimization Through Better Initialization</em>, ICML 2020（PMLR proceedings；无广泛使用的独立 arXiv id，按会议出处引用）.</li><li><strong>GPT-2 (residual-projection $1/\sqrt{2N}$ init)</strong> — Radford et al., <em>Language Models are Unsupervised Multitask Learners</em>, OpenAI 技术报告 (2019)（<strong>无 arXiv id</strong>）.</li></ul>
 
 <footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs/tutorials/normalization_init_tutorial.md</code> ·
   SHA256 <code>0e158f6f3151</code> ·
-  generated at 2026-07-31 02:58 UTC.
+  generated at 2026-09-16 06:00 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>
