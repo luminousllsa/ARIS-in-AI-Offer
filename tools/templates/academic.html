@@ -74,9 +74,8 @@ nav.toc h3 {
   color: var(--ink-muted);
   font-weight: 600;
 }
-nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
-nav.toc ol li { margin: 5px 0; counter-increment: toc; }
-nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc ol { list-style: none; padding: 0; margin: 0; }
+nav.toc ol li { margin: 5px 0; }
 nav.toc a {
   color: var(--ink-soft);
   text-decoration: none;
@@ -86,7 +85,7 @@ nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
 nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
 nav.toc ul li::before { content: "→ "; color: var(--border); }
 
-main { min-width: 0; }
+main { min-width: 0; overflow-wrap: anywhere; }
 
 header.hero {
   border-bottom: 3px double var(--primary);
@@ -188,6 +187,8 @@ p { margin: 10px 0; }
 ul, ol { padding-left: 22px; margin: 10px 0; }
 ul li, ol li { margin: 4px 0; }
 ul li::marker { color: var(--primary); }
+.task-list-item { list-style: none; }
+.task-marker { color: var(--primary); font-family: sans-serif; }
 
 strong { color: var(--accent); font-weight: 600; }
 em { color: var(--ink-soft); }
@@ -308,7 +309,13 @@ details[open] summary { border-bottom: 1px solid var(--border-soft); }
 details > :not(summary) { padding: 10px 14px; }
 details p:first-of-type { margin-top: 8px; }
 
-mjx-container[display="true"] { margin: 12px 0 !important; }
+mjx-container[display="true"] {
+  margin: 12px 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}
 
 footer.aris-footer {
   margin-top: 60px;
@@ -325,7 +332,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
-    max-height: none;
+    max-height: 240px;
     border-right: none;
     border-bottom: 1px solid var(--border-soft);
     padding-right: 0;
@@ -554,7 +561,7 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 <main>
 <header class="hero">
   {{EYEBROW_BLOCK}}
-  <h1>{{TITLE}}</h1>
+  <h1{{TITLE_ANCHOR_ATTR}}>{{TITLE}}</h1>
   {{SUBTITLE_BLOCK}}
   {{BYLINE_BLOCK}}
   <div class="meta">

@@ -52,6 +52,9 @@ def _ph(idx: int) -> str:
 _RE_CODE_INLINE = re.compile(r"`([^`\n]+)`")
 _RE_MATH_DISPLAY = re.compile(r"\$\$([^\n][\s\S]*?)\$\$")
 _RE_MATH_INLINE = re.compile(r"(?<!\\)\$([^\$\n]+?)\$")
+_RE_MATH_PAREN = re.compile(r"(?<!\\)\\\(([^\n]*?)\\\)")
+_RE_MATH_BRACKET = re.compile(r"(?<!\\)\\\[([\s\S]*?)\\\]")
+_RE_ESCAPED_PUNCT = re.compile(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])")
 _RE_IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)")
 _RE_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)")
 _RE_BOLD = re.compile(r"\*\*([^\*\n]+)\*\*")
@@ -160,6 +163,12 @@ def render_inline(text: str) -> str:
         stash.append(replacement)
         return _ph(idx)
 
+    def unstash(value: str) -> str:
+        return re.sub(
+            rf"{_PH_OPEN}(\d+){_PH_CLOSE}",
+            lambda m: stash[int(m.group(1))], value,
+        )
+
     # 1a. Inline code -- escape inner content fully.
     def _code_sub(m: re.Match[str]) -> str:
         return store(f"<code>{html_lib.escape(m.group(1))}</code>")
@@ -182,6 +191,26 @@ def render_inline(text: str) -> str:
         return store(f"${body}$")
 
     text = _RE_MATH_INLINE.sub(_mi_sub, text)
+
+    # MathJax also accepts \(...\) / \[...\]. Protect their bodies from
+    # Markdown emphasis and HTML parsing just like dollar-delimited math.
+    def _paren_sub(m: re.Match[str]) -> str:
+        body = html_lib.escape(m.group(1), quote=False)
+        return store(r"\(" + body + r"\)")
+
+    def _bracket_sub(m: re.Match[str]) -> str:
+        body = html_lib.escape(m.group(1), quote=False)
+        return store(r"\[" + body + r"\]")
+
+    text = _RE_MATH_PAREN.sub(_paren_sub, text)
+    text = _RE_MATH_BRACKET.sub(_bracket_sub, text)
+
+    # Markdown backslash escapes are literal punctuation, not visible
+    # backslashes. Stash them so e.g. \* does not become emphasis and \<
+    # cannot become an HTML tag. Code and math have already been protected.
+    text = _RE_ESCAPED_PUNCT.sub(
+        lambda m: store(html_lib.escape(m.group(1), quote=True)), text
+    )
 
     # 1d. Wikilink paper refs [[key]] or [[key|display]] — stash as a clickable
     # span with data-ref="key". The template JS wires up the popover from
@@ -212,9 +241,9 @@ def render_inline(text: str) -> str:
 
     # 3. Apply markdown emphasis & links.
     def _img_sub(m: re.Match[str]) -> str:
-        alt = html_lib.escape(m.group(1), quote=True)
-        src = html_lib.escape(_safe_url(m.group(2)), quote=True)
-        title = m.group(3)
+        alt = html_lib.escape(html_lib.unescape(unstash(m.group(1))), quote=True)
+        src = html_lib.escape(_safe_url(html_lib.unescape(unstash(m.group(2)))), quote=True)
+        title = html_lib.unescape(unstash(m.group(3))) if m.group(3) else None
         title_attr = f' title="{html_lib.escape(title, quote=True)}"' if title else ""
         return f'<img src="{src}" alt="{alt}"{title_attr} />'
 
@@ -222,9 +251,12 @@ def render_inline(text: str) -> str:
 
     def _link_sub(m: re.Match[str]) -> str:
         label = m.group(1)  # inner label can still contain code placeholders; ok.
-        target = _LINK_MAP.get(m.group(2), m.group(2))
+        # Resolve escaped punctuation before checking the URL scheme, so
+        # javascript\: cannot evade validation through a placeholder.
+        target_raw = html_lib.unescape(unstash(m.group(2)))
+        target = _LINK_MAP.get(target_raw, target_raw)
         href = html_lib.escape(_safe_url(target), quote=True)
-        title = m.group(3)
+        title = html_lib.unescape(unstash(m.group(3))) if m.group(3) else None
         title_attr = f' title="{html_lib.escape(title, quote=True)}"' if title else ""
         return f'<a href="{href}"{title_attr}>{label}</a>'
 
@@ -578,14 +610,26 @@ def render_list(ordered: bool, items: list[str]) -> str:
     tag = "ol" if ordered else "ul"
     out = [f"<{tag}>"]
     for item in items:
+        # Preserve Markdown task state as a read-only marker. Do not create
+        # an editable checkbox whose state would vanish on the next render.
+        task = re.match(r"^\[([ xX])\]\s+", item) if not ordered else None
+        marker = ""
+        item_attr = ""
+        if task:
+            checked = task.group(1).lower() == "x"
+            label = "已完成" if checked else "未完成"
+            symbol = "☑" if checked else "☐"
+            marker = f'<span class="task-marker" role="img" aria-label="{label}">{symbol}</span> '
+            item_attr = ' class="task-list-item"'
+            item = item[task.end():]
         # Nested lists are possible — parse the item body as blocks.
         item_blocks = parse_blocks(item.split("\n"))
         # Common case: single paragraph — emit inline directly.
         if len(item_blocks) == 1 and item_blocks[0]["type"] == "paragraph":
-            out.append(f"<li>{render_inline(item_blocks[0]['text'])}</li>")
+            out.append(f"<li{item_attr}>{marker}{render_inline(item_blocks[0]['text'])}</li>")
         else:
             inner, _ = _render_blocks(item_blocks, collect_toc=False)
-            out.append(f"<li>{inner}</li>")
+            out.append(f"<li{item_attr}>{marker}{inner}</li>")
     out.append(f"</{tag}>")
     return "".join(out)
 
@@ -926,7 +970,6 @@ def main(argv: list[str] | None = None) -> int:
     _LINK_MAP.update(_code_link_map(input_path))
 
     blocks = parse_blocks(md_source.split("\n"))
-    body_html, toc = _render_blocks(blocks, collect_toc=not args.no_toc)
 
     # Title autodetection.
     title = args.title
@@ -938,6 +981,20 @@ def main(argv: list[str] | None = None) -> int:
                 break
         if not title:
             title = input_path.stem.replace("_", " ").replace("-", " ").title()
+
+    # The hero already shows the document title. Keep a distinct source H1
+    # when a custom title differs, but avoid printing an identical H1 twice.
+    body_blocks = blocks
+    title_anchor_attr = ""
+    used_ids = {}
+    if args.template == "academic" and blocks and blocks[0].get("type") == "heading" and blocks[0].get("level") == 1:
+        if blocks[0]["text"] == title:
+            body_blocks = blocks[1:]
+            # Keep existing links to the original source H1 working.
+            title_id = _slugify(blocks[0]["text"])
+            title_anchor_attr = f' id="{html_lib.escape(title_id, quote=True)}"'
+            used_ids[title_id] = 1
+    body_html, toc = _render_blocks(body_blocks, collect_toc=not args.no_toc, used_ids=used_ids)
 
     # Append sidecar JSON if requested.
     extra_html_blocks: list[str] = []
@@ -991,6 +1048,7 @@ def main(argv: list[str] | None = None) -> int:
     vars_ = {
         "LANG": html_lib.escape(args.lang, quote=True),
         "TITLE": html_lib.escape(title),
+        "TITLE_ANCHOR_ATTR": title_anchor_attr,
         "SUBTITLE_BLOCK": subtitle_block,
         "EYEBROW_BLOCK": eyebrow_block,
         "BYLINE_BLOCK": byline_block,

@@ -7,8 +7,8 @@
 
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="STUDY_DIRECTORY_CN.md">
-<meta name="aris:source-sha256" content="77a3283d34848cc2a7fa7bcf9bcfbd6ecf011d9a29f3b106d4409d92d91d00ff">
-<meta name="aris:generated-at" content="2026-08-16 17:03 UTC">
+<meta name="aris:source-sha256" content="cc5d4ddc51d680768981eb3f7346a836765ab6b95f50f4e97c4f84b52fcd9899">
+<meta name="aris:generated-at" content="2026-10-12 06:46 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -87,9 +87,8 @@ nav.toc h3 {
   color: var(--ink-muted);
   font-weight: 600;
 }
-nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
-nav.toc ol li { margin: 5px 0; counter-increment: toc; }
-nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc ol { list-style: none; padding: 0; margin: 0; }
+nav.toc ol li { margin: 5px 0; }
 nav.toc a {
   color: var(--ink-soft);
   text-decoration: none;
@@ -99,13 +98,41 @@ nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
 nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
 nav.toc ul li::before { content: "→ "; color: var(--border); }
 
-main { min-width: 0; }
+main { min-width: 0; overflow-wrap: anywhere; }
 
 header.hero {
   border-bottom: 3px double var(--primary);
   padding-bottom: 24px;
   margin-bottom: 32px;
 }
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
 header.hero .eyebrow {
   font-family: inherit;
   color: var(--ink-muted);
@@ -173,6 +200,8 @@ p { margin: 10px 0; }
 ul, ol { padding-left: 22px; margin: 10px 0; }
 ul li, ol li { margin: 4px 0; }
 ul li::marker { color: var(--primary); }
+.task-list-item { list-style: none; }
+.task-marker { color: var(--primary); font-family: sans-serif; }
 
 strong { color: var(--accent); font-weight: 600; }
 em { color: var(--ink-soft); }
@@ -293,7 +322,13 @@ details[open] summary { border-bottom: 1px solid var(--border-soft); }
 details > :not(summary) { padding: 10px 14px; }
 details p:first-of-type { margin-top: 8px; }
 
-mjx-container[display="true"] { margin: 12px 0 !important; }
+mjx-container[display="true"] {
+  margin: 12px 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}
 
 footer.aris-footer {
   margin-top: 60px;
@@ -305,10 +340,12 @@ footer.aris-footer {
 footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
 
 @media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
   .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
   nav.toc {
     position: static;
-    max-height: none;
+    max-height: 240px;
     border-right: none;
     border-bottom: 1px solid var(--border-soft);
     padding-right: 0;
@@ -318,6 +355,7 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
   h2 { font-size: 20px; }
 }
 @media print {
+  header.top { display: none; }
   nav.toc { display: none; }
   .layout { grid-template-columns: 1fr; padding: 0; }
   body { background: white; }
@@ -522,6 +560,10 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </style>
 </head>
 <body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
 <div class="layout">
 
 <nav class="toc">
@@ -551,7 +593,7 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 </li>
 <li><a href="#6-agent-方向">6. Agent 方向</a>
 </li>
-<li><a href="#7-具身智能补充">7. 具身智能补充</a>
+<li><a href="#7-世界模型与具身智能">7. 世界模型与具身智能</a>
 </li>
 <li><a href="#8-可运行代码练习">8. 可运行代码练习</a>
 </li>
@@ -564,6 +606,8 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 <li><a href="#路线-c多模态--vlm">路线 C：多模态 / VLM</a></li>
 <li><a href="#路线-d生成模型">路线 D：生成模型</a></li>
 <li><a href="#路线-eagent">路线 E：Agent</a></li>
+<li><a href="#路线-f世界模型--具身智能">路线 F：世界模型 / 具身智能</a></li>
+<li><a href="#面试冲刺时的组合">面试冲刺时的组合</a></li>
 </ul>
 </li>
 <li><a href="#11-后续我们如何一起学">11. 后续我们如何一起学</a>
@@ -574,21 +618,21 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 <main>
 <header class="hero">
   <div class="eyebrow">Study Roadmap · ARIS in AI Offer</div>
-  <h1>ARIS AI 秋招学习目录</h1>
-  <p class="subtitle">33 篇专题教程与 4 篇项目、面试专项资料的统一学习入口</p>
+  <h1 id="aris-ai-秋招学习目录">ARIS AI 秋招学习目录</h1>
+  <p class="subtitle">35 篇双语专题、5 篇项目与面试专项资料、18 个代码练习的学习路线</p>
   
   <div class="meta">
     <span><strong>Source:</strong> <code>STUDY_DIRECTORY_CN.md</code></span>
-    <span><strong>SHA256:</strong> <code>77a3283d3484</code></span>
-    <span><strong>Rendered:</strong> 2026-08-16 17:03 UTC</span>
+    <span><strong>SHA256:</strong> <code>cc5d4ddc51d6</code></span>
+    <span><strong>Rendered:</strong> 2026-10-12 06:46 UTC</span>
     
   </div>
 </header>
 
-<h1 id="aris-ai-秋招学习目录">ARIS AI 秋招学习目录</h1>
-<p>这份目录不是按文件名罗列，而是按“先打地基，再形成专项能力，最后面试输出”的依赖关系组织。仓库当前的主体是 <strong>33 篇中英文成对的专题教程</strong>，并补充 <strong>4 篇中文项目与面试专项资料</strong>；每篇通常包含 TL;DR、公式与直觉、实现或工程细节、对比与易错点，以及分级面试题（L1 / L2 / L3）。同名 <code>_en</code> 文件是英文版，<code>.review.json</code> 是审阅记录，不需要重复学习。本目录中的教程链接统一指向 <code>.html</code> 渲染版（点开即为网页），同名 <code>.md</code> 为 Markdown 源文件。</p>
+<p>这份目录按“先打地基，再形成专项能力，最后面试输出”的依赖关系组织。<strong>截至 2026-10-12，本地仓库包含 35 篇中英文成对的专题教程、5 篇中文项目与面试专项资料，以及 18 个教学 Python 脚本。</strong> 专题教程通常包含 TL;DR、公式与直觉、实现或工程细节、对比与易错点，以及分级面试题（L1 / L2 / L3）。同名 <code>_en</code> 文件是英文版，<code>.review.json</code> 是审阅记录，不需要重复学习。本目录中的教程链接统一指向 <code>.html</code> 渲染版（点开即为网页），同名 <code>.md</code> 为 Markdown 源文件。</p>
+<p>本次同步新增的重点是 <strong>Modern Diffusion Post-Training</strong> 和 <strong>World Models</strong>，分别接在 Flow Matching / 传统扩散后训练，以及 VLM / Agent / RL 基础之后。量化、3D 生成和图像生成教程也有更新，已学过时可优先回看 QAT、前馈重建与经典 DiT 的实现部分。</p>
 <h2 id="专项资料入口">专项资料入口</h2>
-<ol><li><a href="docs/tutorials/douyinvl_tutorial.html">DouyinVL 项目指南</a> — 从开源基座到抖音域 VLM，覆盖数据、CPT、后训练、Caption、稳定性排障与面试表达。</li><li><a href="docs/tutorials/resume_interview_knowledge_map.html">鞠少波秋招简历知识地图</a> — 按“是什么、为什么、怎么做、如何验证、局限、个人贡献”系统拆解简历技术点。</li><li><a href="docs/tutorials/open_llm_tech_reports_tutorial.html">最新开源 LLM 技术报告教程</a> — 跟踪近期代表性开源模型的架构、训练与工程要点。</li><li><a href="docs/tutorials/leetcode_hot_100_tutorial.html">LeetCode HOT 100 一天速记</a> — Python 高频算法题型的短时复习清单。</li></ol>
+<ol><li><a href="docs/tutorials/douyinvl_tutorial.html">DouyinVL 项目指南</a> — 从开源基座到抖音域 VLM，覆盖数据、CPT、后训练、Caption、稳定性排障与面试表达。</li><li><a href="docs/tutorials/cpt_auto_mixing_curriculum_tutorial.html">CPT 数据自动配比与课程学习</a> — 基于 278 个多模态数据源，拆解 L0–L5 分桶、桶间重配、逐 token 调度、消融实验与质量门禁。</li><li><a href="docs/tutorials/resume_interview_knowledge_map.html">鞠少波秋招简历知识地图</a> — 按“是什么、为什么、怎么做、如何验证、局限、个人贡献”系统拆解简历技术点。</li><li><a href="docs/tutorials/open_llm_tech_reports_tutorial.html">最新开源 LLM 技术报告教程</a> — 跟踪近期代表性开源模型的架构、训练与工程要点。</li><li><a href="docs/tutorials/leetcode_hot_100_tutorial.html">LeetCode HOT 100 一天速记</a> — 15 个母模板、100 题思路与 Python 代码、常用公式，以及最后一小时的 24 题默写清单。</li></ol>
 <h2 id="0-怎么使用这套资料">0. 怎么使用这套资料</h2>
 <p>每篇建议用三遍：</p>
 <ol><li><strong>建立地图</strong>：先读 <code>§0 TL;DR</code> 和对比表，能用 3 句话说清“解决什么问题、核心方法、代价是什么”。</li><li><strong>吃透机制</strong>：精读公式、数据流和代码；亲手推一次关键公式，运行对应教学脚本。</li><li><strong>面试输出</strong>：先口答 L1，再做 L2；L3 用来准备研究岗追问。答案遵循“结论 → 原理 → 取舍 → 工程例子”。</li></ol>
@@ -599,13 +643,13 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 <p>完成这一阶段后，应能完整叙述：原始文本如何变成 token，token 如何经过 Transformer 训练，训练为何稳定，以及模型如何被可信地评估。</p>
 <h2 id="2-llm-训练与对齐方向">2. LLM 训练与对齐方向</h2>
 <p>前置：完成主干必修，尤其是优化器、预训练和评估。</p>
-<ol><li><a href="docs/tutorials/lora_peft_tutorial.html">LoRA / PEFT</a> — LoRA/QLoRA/DoRA/rsLoRA，参数效率与 merge。</li><li><a href="docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.html">RLHF / DPO / GRPO / PPO</a> — 奖励模型、策略优化、偏好优化及工程取舍。</li><li><a href="docs/tutorials/kl_divergence_rlhf_tutorial.html">KL Divergence in RLHF</a> — KL 估计量、放置位置与梯度偏差；用于补强 RLHF 数学细节。</li><li><a href="docs/tutorials/reasoning_models_tutorial.html">Reasoning Models</a> — o1/R1、test-time compute、PRM、推理训练与验证。</li><li><a href="docs/tutorials/llm_opd_tutorial.html">LLM On-Policy Distillation</a> — MiniLLM、GKD、on-policy 数据分布与蒸馏。</li></ol>
+<ol><li><a href="docs/tutorials/cpt_auto_mixing_curriculum_tutorial.html">CPT 数据自动配比与课程学习</a> — 278 个异构数据源如何压缩成 L0–L5 六维控制面，并自动展开为逐 token 权重 schedule。</li><li><a href="docs/tutorials/lora_peft_tutorial.html">LoRA / PEFT</a> — LoRA/QLoRA/DoRA/rsLoRA，参数效率与 merge。</li><li><a href="docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.html">RLHF / DPO / GRPO / PPO</a> — 奖励模型、策略优化、偏好优化及工程取舍。</li><li><a href="docs/tutorials/kl_divergence_rlhf_tutorial.html">KL Divergence in RLHF</a> — KL 估计量、放置位置与梯度偏差；用于补强 RLHF 数学细节。</li><li><a href="docs/tutorials/reasoning_models_tutorial.html">Reasoning Models</a> — o1/R1、test-time compute、PRM、推理训练与验证。</li><li><a href="docs/tutorials/llm_opd_tutorial.html">LLM On-Policy Distillation</a> — MiniLLM、GKD、on-policy 数据分布与蒸馏。</li></ol>
 <p>核心面试链路：<code>SFT → reward/preference data → RM 或直接偏好目标 → policy update → KL/稳定性约束 → offline/online evaluation</code>。</p>
 <h2 id="3-llm-架构长上下文与训练系统方向">3. LLM 架构、长上下文与训练系统方向</h2>
 <h3 id="31-架构与上下文">3.1 架构与上下文</h3>
 <ol><li><a href="docs/tutorials/moe_tutorial.html">MoE</a> — routing、负载均衡、容量、专家并行与稀疏计算。</li><li><a href="docs/tutorials/long_context_rope_yarn_mla_tutorial.html">Long Context</a> — RoPE、NTK、YaRN、MLA、StreamingLLM。</li><li><a href="docs/tutorials/linear_sparse_attention_tutorial.html">线性 / 稀疏注意力</a> — linear attention、Mamba/SSD、DeltaNet、NSA/MoBA。</li></ol>
 <h3 id="32-分布式训练与推理部署">3.2 分布式训练与推理部署</h3>
-<ol><li><a href="docs/tutorials/distributed_training_tutorial.html">Distributed Training</a> — DDP/FSDP/ZeRO、TP/PP/EP/SP 及通信代价。</li><li><a href="docs/tutorials/quantization_tutorial.html">Quantization</a> — GPTQ、AWQ、SmoothQuant、FP8/NVFP4 与精度权衡。</li><li><a href="docs/tutorials/kv_cache_speculative_decoding_tutorial.html">KV Cache + Speculative Decoding</a> — KV 显存、MQA/GQA/MLA、Medusa/EAGLE。</li><li><a href="docs/tutorials/llm_inference_serving_tutorial.html">LLM Inference &amp; Serving Stack</a> — 请求状态机、PagedAttention、continuous batching、chunked prefill、PD 分离。</li></ol>
+<ol><li><a href="docs/tutorials/distributed_training_tutorial.html">Distributed Training</a> — DDP/FSDP/ZeRO、TP/PP/EP/SP 及通信代价。</li><li><a href="docs/tutorials/quantization_tutorial.html">Quantization</a> — PTQ / QAT、GPTQ、AWQ、SmoothQuant、PACT / LSQ、FP8/NVFP4 与精度、训练成本的权衡。</li><li><a href="docs/tutorials/kv_cache_speculative_decoding_tutorial.html">KV Cache + Speculative Decoding</a> — KV 显存、MQA/GQA/MLA、Medusa/EAGLE。</li><li><a href="docs/tutorials/llm_inference_serving_tutorial.html">LLM Inference &amp; Serving Stack</a> — 请求状态机、PagedAttention、continuous batching、chunked prefill、PD 分离。</li></ol>
 <p>这一方向要能做两类计算：训练显存/通信量估算，以及推理阶段 KV cache、prefill/decode 吞吐和延迟估算。</p>
 <h2 id="4-多模态与检索方向">4. 多模态与检索方向</h2>
 <ol><li>先复习 <a href="docs/tutorials/attention_tutorial.html">Attention</a> 与主干 Transformer。</li><li><a href="docs/tutorials/vlm_multimodal_tutorial.html">VLM / Multimodal</a> — ViT、CLIP/SigLIP、LLaVA、Q-Former、M-RoPE、视频 VLM 与训练 pipeline。</li><li><a href="docs/tutorials/rag_embedding_retrieval_tutorial.html">RAG + Embedding / Retrieval</a> — 双塔、InfoNCE、难负例、BM25/HNSW/RRF、ColBERT、GraphRAG。</li><li>需要生成能力时，再接第 5 节的 VAE、Diffusion 与图像/视频生成系统。</li></ol>
@@ -614,41 +658,51 @@ body.aris-blog .aris-focus-toggle { display: inline-block; }
 <h3 id="51-数学与表示基础">5.1 数学与表示基础</h3>
 <ol><li><a href="docs/tutorials/vae_vqvae_vqgan_tutorial.html">VAE / VQ-VAE / VQ-GAN / FSQ</a> — 连续/离散 latent、ELBO、codebook、tokenizer。</li><li><a href="docs/tutorials/diffusion_foundations_tutorial.html">Diffusion Foundations</a> — DDPM、score、DDIM、EDM、CFG。</li><li><a href="docs/tutorials/flow_matching_tutorial.html">Flow Matching</a> — vector field、概率路径、ODE 与采样。</li></ol>
 <h3 id="52-系统与专项">5.2 系统与专项</h3>
-<ol><li><a href="docs/tutorials/image_generation_systems_tutorial.html">Image Generation Systems</a> — LDM、SD/SDXL、DiT、SD3/FLUX、ControlNet 与图像编辑。</li><li><a href="docs/tutorials/video_generation_tutorial.html">Video Generation</a> — 时空建模、视频 DiT、Sora/Hunyuan/Kling/Wan/Movie Gen。</li><li><a href="docs/tutorials/3d_generation_tutorial.html">3D Generation</a> — NeRF、Instant-NGP、3DGS、SDS、Trellis。</li><li><a href="docs/tutorials/diffusion_post_training_tutorial.html">Diffusion Post-Training</a> — DDPO/DPOK、DRaFT/AlignProp、Diffusion-DPO、Flow-GRPO。</li><li><a href="docs/tutorials/diffusion_distillation_tutorial.html">Diffusion / Flow Distillation</a> — CM/iCT/sCM/CTM、LCM、DMD/DMD2、ADD/LADD。</li></ol>
+<ol><li><a href="docs/tutorials/image_generation_systems_tutorial.html">Image Generation Systems</a> — LDM、SD/SDXL、经典 DiT 的 adaLN-Zero、SD3/FLUX、ControlNet 与图像编辑。</li><li><a href="docs/tutorials/video_generation_tutorial.html">Video Generation</a> — 时空建模、视频 DiT、Sora/Hunyuan/Kling/Wan/Movie Gen。</li><li><a href="docs/tutorials/3d_generation_tutorial.html">3D Generation</a> — NeRF、3DGS、SDS、DUSt3R / VGGT 等前馈重建、原生 mesh 与 TRELLIS / Hunyuan3D 的表示路线。</li><li><a href="docs/tutorials/diffusion_post_training_tutorial.html">Diffusion Post-Training</a> — DDPO/DPOK、DRaFT/AlignProp、Diffusion-DPO；先理解轨迹策略梯度、可微奖励与离线偏好优化的差别。</li><li><a href="docs/tutorials/modern_diffusion_post_training_tutorial.html">Modern Diffusion Post-Training</a> — Flow-GRPO、DGPO、DiffusionNFT；重点比较奖励如何进入梯度，以及 rollout 是否需要 SDE、训练是否重新加噪。</li><li><a href="docs/tutorials/diffusion_distillation_tutorial.html">Diffusion / Flow Distillation</a> — CM/iCT/sCM/CTM、LCM、DMD/DMD2、ADD/LADD。</li></ol>
+<p>学习现代扩散后训练前，先完成 Flow Matching 和 RLHF/GRPO。验收时应能画出三种方法各自的“采样 → 打分 → 构造训练数据 → 更新参数”链路，并解释 policy、old、ref 的角色。</p>
 <p>推荐叙述主线：<code>像素/视频 → latent tokenizer → 噪声或概率路径 → 去噪器/向量场架构 → sampler → 条件控制 → 后训练 → 蒸馏与部署</code>。</p>
 <h2 id="6-agent-方向">6. Agent 方向</h2>
 <p>前置：RAG、评估和 RLHF/GRPO；如果面向 coding agent，还需理解推理 serving。</p>
 <ol><li><a href="docs/tutorials/agent_foundations_tutorial.html">Agent Foundations</a> — ReAct、planning、tool use、MCP/A2A、memory、computer use。</li><li><a href="docs/tutorials/rag_embedding_retrieval_tutorial.html">RAG + Embedding / Retrieval</a> — agent 的知识获取与检索地基。</li><li><a href="docs/tutorials/agentic_rl_tutorial.html">Agentic RL</a> — tool-use 轨迹、环境反馈、GRPO 与训练难点。</li><li><a href="docs/tutorials/multi_agent_long_horizon_tutorial.html">Multi-Agent &amp; Long-Horizon</a> — 协作、debate、memory、长程规划与信用分配。</li><li><a href="docs/tutorials/self_evolving_agents_tutorial.html">Self-Evolving Agents</a> — skill/memory 演化、反思、自动课程与安全边界。</li></ol>
 <p>面试时应把“模型能力”和“系统能力”分开：模型负责决策与生成，agent runtime 负责状态、工具、权限、重试、预算、观测和评估。</p>
-<h2 id="7-具身智能补充">7. 具身智能补充</h2>
-<p>仓库本体没有具身智能教程，README 收录了社区维护的外部资源：<strong>具身智能高频面试题库，413 题、8 卷</strong>，覆盖 VLA、模仿学习、RL、世界模型、腿足控制、3D 感知、工程落地、算法与系统设计。适合在完成 VLM、Agent、RLHF 基础之后，作为独立专项题库使用。</p>
+<h2 id="7-世界模型与具身智能">7. 世界模型与具身智能</h2>
+<p>前置：VLM、Agent Foundations 与 RL 基础；读生成式世界模型前补上视频生成与 Flow Matching。</p>
+<ol><li><a href="docs/tutorials/world_models_tutorial.html">World Models</a> — 按三条技术谱系学习：RSSM / Dreamer / MuZero / TD-MPC2 的潜状态动态与决策；JEPA / V-JEPA 的表征预测；Genie / GameNGen / Cosmos 的生成式交互模拟。</li><li>回看 <a href="docs/tutorials/video_generation_tutorial.html">Video Generation</a> 与 <a href="docs/tutorials/3d_generation_tutorial.html">3D Generation</a>，理解未来观测、动作接口和空间表示的关系。</li><li>README 还收录了社区维护的外部资源：<strong>具身智能高频面试题库，413 题、8 卷</strong>，覆盖 VLA、模仿学习、RL、世界模型、腿足控制、3D 感知、工程落地、算法与系统设计。作为独立专项题库使用。</li></ol>
+<p>核心验收：能说清“预测什么 → 如何接入动作 → 如何用于规划或策略学习 → 如何评估长程一致性与决策收益”。同时能解释 RSSM 的 prior / posterior、KL balancing 的停梯度，以及 JEPA 的常数表征退化解；视频画质不能替代决策能力的评估。</p>
 <h2 id="8-可运行代码练习">8. 可运行代码练习</h2>
-<p>代码位于 <a href="docs/tutorials/code/README.md"><code>docs/tutorials/code/</code></a>，共 15 个 Python 脚本。建议至少完成下面 10 个核心练习：</p>
-<div class="table-wrap"><table><thead><tr><th>顺序</th><th>脚本</th><th>要验证的能力</th></tr></thead><tbody><tr><td>1</td><td><code>tokenization.py</code></td><td>BPE/Unigram/byte 映射不是只会调用 tokenizer</td></tr><tr><td>2</td><td><code>mha.py</code></td><td>手写 MHA、causal mask，并与 PyTorch 对齐</td></tr><tr><td>3</td><td><code>transformer_block.py</code></td><td>组装完整 block，理解每一步 shape 与残差流</td></tr><tr><td>4</td><td><code>normalization.py</code></td><td>LN/RMSNorm、Pre/Post-LN 梯度与初始化</td></tr><tr><td>5</td><td><code>optimizer_lr_schedule.py</code></td><td>AdamW 与 Adam+L2 区别、bias correction、warmup</td></tr><tr><td>6</td><td><code>pretraining_pipeline.py</code></td><td>数据 packing、loss mask 与预训练数据流</td></tr><tr><td>7</td><td><code>llm_eval_metrics.py</code></td><td>pass@k、judge/排序类评估指标</td></tr><tr><td>8</td><td><code>lora.py</code></td><td>LoRA 初始化、缩放、merge/unmerge 与 DoRA</td></tr><tr><td>9</td><td><code>rag_embedding.py</code></td><td>双塔 InfoNCE、BM25 与 RRF 混合检索</td></tr><tr><td>10</td><td><code>inference_serving.py</code></td><td>推理请求、batching 与 serving 关键状态</td></tr></tbody></table></div>
-<p>专项脚本还有：<code>axial_attention.py</code>、<code>linear_sparse_attention.py</code>、<code>flow_matching.py</code>、<code>mmdit_block.py</code>、<code>toy_mmdit_t2i_pipeline.py</code>。</p>
+<p>代码位于 <code>docs/tutorials/code/</code>，共 <strong>18 个 Python 脚本</strong>；下面的链接打开仓库内的 HTML 代码阅读页，运行时使用同名 <code>.py</code> 源文件。建议先完成 10 个核心练习：</p>
+<div class="table-wrap"><table><thead><tr><th>顺序</th><th>脚本</th><th>要验证的能力</th></tr></thead><tbody><tr><td>1</td><td><a href="docs/code/tokenization.py.html">tokenization.py</a></td><td>BPE/Unigram/byte 映射不是只会调用 tokenizer</td></tr><tr><td>2</td><td><a href="docs/code/mha.py.html">mha.py</a></td><td>手写 MHA、causal mask，并与 PyTorch 对齐</td></tr><tr><td>3</td><td><a href="docs/code/transformer_block.py.html">transformer_block.py</a></td><td>组装完整 block，理解每一步 shape 与残差流</td></tr><tr><td>4</td><td><a href="docs/code/normalization.py.html">normalization.py</a></td><td>LN/RMSNorm、Pre/Post-LN 梯度与初始化</td></tr><tr><td>5</td><td><a href="docs/code/optimizer_lr_schedule.py.html">optimizer_lr_schedule.py</a></td><td>AdamW 与 Adam+L2 区别、bias correction、warmup</td></tr><tr><td>6</td><td><a href="docs/code/pretraining_pipeline.py.html">pretraining_pipeline.py</a></td><td>数据 packing、loss mask 与预训练数据流</td></tr><tr><td>7</td><td><a href="docs/code/llm_eval_metrics.py.html">llm_eval_metrics.py</a></td><td>pass@k、judge/排序类评估指标</td></tr><tr><td>8</td><td><a href="docs/code/lora.py.html">lora.py</a></td><td>LoRA 初始化、缩放、merge/unmerge 与 DoRA</td></tr><tr><td>9</td><td><a href="docs/code/rag_embedding.py.html">rag_embedding.py</a></td><td>双塔 InfoNCE、BM25 与 RRF 混合检索</td></tr><tr><td>10</td><td><a href="docs/code/inference_serving.py.html">inference_serving.py</a></td><td>推理请求、batching 与 serving 关键状态</td></tr></tbody></table></div>
+<p>专项练习按方向选择：</p>
+<div class="table-wrap"><table><thead><tr><th>方向</th><th>脚本</th><th>要验证的能力</th></tr></thead><tbody><tr><td>注意力与长上下文</td><td><a href="docs/code/axial_attention.py.html">axial_attention.py</a>、<a href="docs/code/linear_sparse_attention.py.html">linear_sparse_attention.py</a></td><td>轴向 / 线性 / 稀疏注意力的数据流与计算量</td></tr><tr><td>Flow Matching</td><td><a href="docs/code/flow_matching.py.html">flow_matching.py</a></td><td>概率路径、速度目标与 ODE 采样</td></tr><tr><td>图像生成</td><td><a href="docs/code/dit.py.html">dit.py</a>、<a href="docs/code/mmdit_block.py.html">mmdit_block.py</a>、<a href="docs/code/toy_mmdit_t2i_pipeline.py.html">toy_mmdit_t2i_pipeline.py</a></td><td>单流 / 双流 DiT、adaLN-Zero、零初始化与端到端 CFG</td></tr><tr><td>现代扩散后训练</td><td><a href="docs/code/diffusion_online_rl.py.html">diffusion_online_rl.py</a></td><td>SDE 保边缘、NFT 更新方向、DGPO 权重平衡</td></tr><tr><td>世界模型</td><td><a href="docs/code/world_models_toy.py.html">world_models_toy.py</a></td><td>RSSM balanced KL、JEPA 捷径、潜动作恢复</td></tr></tbody></table></div>
+<p>代码练习的验收顺序：先写出输入 / 输出 shape，再预测断言或数值结果，最后运行并解释差异。Toy 脚本验证机制，不等同于完整模型的训练效果。</p>
 <h2 id="9-专题博客拓展阅读不作为第一轮必修">9. 专题博客：拓展阅读，不作为第一轮必修</h2>
 <ol><li><a href="docs/blogs/cosmos3_mot_guide.html">NVIDIA Cosmos 3：MoT 架构深度导读</a> — omnimodal world model 与 Mixture-of-Transformers。</li><li><a href="docs/blogs/continuous_dlm_representation_perspective.html">Continuous DLM：表征视角</a> — 连续扩散语言模型与 Flow-Matching 家族。</li><li><a href="docs/blogs/diffusion_representation_manifold.html">扩散 × 表征 × 流形</a> — SSL、REPA、RAE、JiT、V-JEPA2 等表征路线。</li></ol>
 <h2 id="10-推荐学习路线">10. 推荐学习路线</h2>
 <h3 id="路线-allm-算法--post-training">路线 A：LLM 算法 / Post-Training</h3>
-<p>主干 1–7 → LoRA → RLHF/DPO/GRPO/PPO → KL → Reasoning → OPD → 评估复盘。</p>
+<p>主干 1–7 → CPT 数据自动配比与课程学习 → LoRA → RLHF/DPO/GRPO/PPO → KL → Reasoning → OPD → 评估复盘。</p>
 <h3 id="路线-bllm-系统--infra">路线 B：LLM 系统 / Infra</h3>
-<p>主干 1–6 → MoE → Distributed Training → Long Context → Quantization → KV Cache/Speculative Decoding → Inference Serving。</p>
+<p>主干 1–6 → CPT 数据自动配比与课程学习 → MoE → Distributed Training → Long Context → Quantization → KV Cache/Speculative Decoding → Inference Serving。</p>
 <h3 id="路线-c多模态--vlm">路线 C：多模态 / VLM</h3>
 <p>主干中的 Tokenization、Attention、Transformer、评估 → VLM → RAG → VAE/VQ → Diffusion Foundations → Image/Video Systems。</p>
 <h3 id="路线-d生成模型">路线 D：生成模型</h3>
-<p>主干中的 Attention、Transformer、归一化、优化器 → VAE/VQ → Diffusion → Flow Matching → Image Systems → Video/3D → Post-Training → Distillation。</p>
+<p>主干中的 Attention、Transformer、归一化、优化器 → VAE/VQ → Diffusion → Flow Matching → Image Systems（配合 DiT 代码）→ Video/3D → 传统 Post-Training → Modern Diffusion Post-Training → Distillation。现代后训练部分额外补 RLHF/GRPO。</p>
 <h3 id="路线-eagent">路线 E：Agent</h3>
 <p>主干中的 Transformer、评估 → RAG → Agent Foundations → RLHF/GRPO → Agentic RL → Multi-Agent → Self-Evolving Agents。</p>
+<h3 id="路线-f世界模型--具身智能">路线 F：世界模型 / 具身智能</h3>
+<p>主干中的 Attention、Transformer、优化器、评估 → VLM → Agent Foundations + RL 基础 → World Models 的 RSSM / JEPA → Video Generation + Flow Matching → 生成式世界模型 → toy 代码验证 → 具身智能题库。</p>
+<h3 id="面试冲刺时的组合">面试冲刺时的组合</h3>
+<p>每天并行保留一段算法练习：先复述 LeetCode 母模板，再选对应题型默写；临近面试时用最后 24 题验收。技术主线完成后，用“简历知识地图”把原理接到自己的项目、实验口径和贡献边界上，避免只记方法名。</p>
 <h2 id="11-后续我们如何一起学">11. 后续我们如何一起学</h2>
 <p>你可以直接用下面几种指令让我进入不同学习模式：</p>
 <ul><li><code>从 Attention 开始带我学，先讲 §0–§2，然后考我。</code></li><li><code>模拟面试官，随机问 Transformer Block 的 L1，不要先给答案。</code></li><li><code>检查我对 DPO 的回答，按正确性、完整性、表达和追问风险评分。</code></li><li><code>把 VLM 这一篇压缩成一页复习卡。</code></li><li><code>结合我的项目经历，帮我准备这道题的项目化回答。</code></li><li><code>给我制定 14 天 LLM Post-Training 学习计划，每天 2 小时。</code></li></ul>
 <p>默认学习闭环是：<strong>讲解 → 手推/代码 → 口述 → 追问 → 错题回访</strong>。后续可根据目标岗位、时间和已有基础，把本目录裁剪成个人路线。</p>
 
 <footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>STUDY_DIRECTORY_CN.md</code> ·
-  SHA256 <code>77a3283d3484</code> ·
-  generated at 2026-08-16 17:03 UTC.
+  SHA256 <code>cc5d4ddc51d6</code> ·
+  generated at 2026-10-12 06:46 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>

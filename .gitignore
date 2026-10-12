@@ -20,3 +20,7 @@ Thumbs.db
 .aris-homepage/
 *.bak-*
 work/
+
+# Local workflow traces and generated render review records
+.aris/traces/
+*.review.json

@@ -505,7 +505,7 @@
     "eyebrow": "Study Roadmap · ARIS in AI Offer",
     "lang": "zh-CN",
     "md": "STUDY_DIRECTORY_CN.md",
-    "subtitle": "33 篇专题教程与 4 篇项目、面试专项资料的统一学习入口",
+    "subtitle": "35 篇双语专题、5 篇项目与面试专项资料、18 个代码练习的学习路线",
     "title": "ARIS AI 秋招学习目录"
   },
   "docs/tutorials/douyinvl_tutorial.html": {
@@ -526,7 +526,7 @@
     "eyebrow": "Interview Prep · Algorithms",
     "lang": "zh-CN",
     "md": "docs/tutorials/leetcode_hot_100_tutorial.md",
-    "subtitle": "LeetCode HOT 100 Python 高频题型一天速记清单",
-    "title": "LeetCode HOT 100 一天速记"
+    "subtitle": "15 个母模板 · 常用公式 · 100 题思路与代码 · 24 题闭卷默写",
+    "title": "LeetCode HOT 100：一天速记清单（Python）"
   }
 }
