@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Infra 系统学习路线与实战拆解指南</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="ai_infra_ascend_vllm_guide.md">
+<meta name="aris:source-sha256" content="0f744077436b7b38cab672c2e1a860396c119cb4c2cbade15780a8208706b722">
+<meta name="aris:generated-at" content="2026-12-22 17:40 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; }
+nav.toc ol li { margin: 5px 0; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; overflow-wrap: anywhere; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 32px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+header.top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.top a:hover { border-color: var(--primary); color: var(--primary); }
+header.top a small { color: var(--ink-muted); font-size: 12px; }
+html:lang(en) .l-cn { display: none; }
+html:not(:lang(en)) .l-en { display: none; }
+header.hero .eyebrow {
+  font-family: inherit;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+.task-list-item { list-style: none; }
+.task-marker { color: var(--primary); font-family: sans-serif; }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table-wrap table {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] {
+  margin: 12px 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  header.top { padding: 10px 16px 0; }
+  header.top a small { display: none; }
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: 240px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  header.top { display: none; }
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+  #cite-pop, dialog.lightbox { display: none !important; }
+}
+
+/* --- P0 polish: TOC scrollspy active state ---------------------------- */
+nav.toc a.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* --- P0 polish: Long-code auto-collapse ------------------------------- */
+details.code-card {
+  margin: 14px 0;
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 4px;
+}
+details.code-card > summary {
+  cursor: pointer;
+  padding: 8px 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  list-style: none;
+  user-select: none;
+}
+details.code-card > summary::-webkit-details-marker { display: none; }
+details.code-card > summary::before { content: none; }
+details.code-card > pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-left: none;
+  border-radius: 0;
+}
+@media print {
+  details.code-card { border: 1px solid #ccc; background: white; }
+  details.code-card > summary { display: none !important; }
+  details.code-card > pre { border: 1px solid #ddd; border-radius: 4px; background: white; }
+}
+
+/* --- P0 polish: Paper popover ([[ref]] popups) ------------------------ */
+[data-ref] {
+  color: var(--primary);
+  border-bottom: 1px dotted var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+[data-ref]:hover { background: rgba(26, 74, 140, 0.08); }
+#cite-pop {
+  position: fixed;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  line-height: 1.5;
+  z-index: 1000;
+}
+#cite-pop[hidden] { display: none; }
+#cite-pop .cp-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+  padding-right: 24px;
+}
+#cite-pop .cp-meta {
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+#cite-pop .cp-key {
+  color: var(--accent);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+#cite-pop .cp-link {
+  display: inline-block;
+  color: var(--primary);
+  font-weight: 500;
+}
+#cite-pop .cp-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+/* --- P0 polish: Figure lightbox (native <dialog>) --------------------- */
+dialog.lightbox {
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.92);
+  width: 96vw;
+  height: 96vh;
+  max-width: 96vw;
+  max-height: 96vh;
+}
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
+dialog.lightbox .lb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  position: relative;
+}
+dialog.lightbox img {
+  max-width: 90vw;
+  max-height: 84vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+dialog.lightbox figcaption {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  text-align: center;
+  max-width: 700px;
+}
+dialog.lightbox .lb-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* --- P0 polish: blog/talk mode active-H2 highlight (opt-in) ----------- */
+body.aris-blog h2 { scroll-margin-top: 24px; }
+body.aris-blog h2.aris-active-h2 {
+  background: linear-gradient(to right, rgba(26, 74, 140, 0.06), transparent);
+  border-radius: 4px;
+  padding-left: 12px;
+  margin-left: -12px;
+}
+
+/* --- Focus-dim reading mode (B1) + floating toggle (B2) + ↑/↓ nav (B4) -----
+   Blog opt-in. Everything is scoped under body.aris-blog(.aris-focus-dim) so
+   the 46 non-blog tutorials are completely unaffected (no .aris-blog → button
+   hidden, dim rule never matches). While ON, dims every <main> child except
+   the current section and the intro (header.hero stays bright). F7's io2 is
+   paused while ON; the scroll listener is bound only while ON. */
+body.aris-blog.aris-focus-dim main > *:not(.aris-in-focus) {
+  opacity: 0.28;
+  transition: opacity 0.25s ease;
+}
+body.aris-blog.aris-focus-dim main > .aris-in-focus { opacity: 1; }
+.aris-focus-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1100;
+  display: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 6px 13px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+body.aris-blog .aris-focus-toggle { display: inline-block; }
+.aris-focus-toggle:hover { color: var(--primary); }
+.aris-focus-toggle.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.aris-focus-hint {
+  position: fixed;
+  bottom: 18px;
+  right: 16px;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.aris-focus-hint.show { opacity: 1; }
+@media print {
+  .aris-focus-toggle, .aris-focus-hint { display: none !important; }
+  body.aris-focus-dim main > * { opacity: 1 !important; }
+}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a href="https://easyaioffer.github.io/"><span class="l-cn">⌂ 全部教程</span><span class="l-en">⌂ All tutorials</span><small>easyaioffer.github.io</small></a>
+  <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer">⭐ Star</a>
+</header>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#一权威学习资料地图按优先级精选">一、权威学习资料地图（按优先级精选）</a>
+<ul>
+<li><a href="#11-全球-ai-infra-四大基石资料通用底层能力">1.1 全球 AI Infra 四大基石资料（通用底层能力）</a></li>
+<li><a href="#12-必读核心系统论文面试常考原论文细节">1.2 必读核心系统论文（面试常考原论文细节）</a></li>
+<li><a href="#13-华为昇腾专项权威资料面试差异化杀手锏">1.3 华为昇腾专项权威资料（面试差异化杀手锏）</a></li>
+<li><a href="#14-联动你当前本地仓库的已有教程">1.4 联动你当前本地仓库的已有教程</a></li>
+</ul>
+</li>
+<li><a href="#二ai-infra-知识体系全景与华为昇腾核心基础">二、AI Infra 知识体系全景与华为昇腾核心基础</a>
+<ul>
+<li><a href="#21-ai-infra-五层技术栈架构图">2.1 AI Infra 五层技术栈架构图</a></li>
+<li><a href="#22-nvidia-vs-华为昇腾全栈精确对照表面试必背">2.2 NVIDIA vs 华为昇腾全栈精确对照表（面试必背）</a></li>
+<li><a href="#23-三大底层硬核基础不懂这三条infra-优化都是猜盲盒">2.3 三大底层硬核基础（不懂这三条，Infra 优化都是猜盲盒）</a></li>
+</ul>
+</li>
+<li><a href="#三实战案例一大规模分布式训练逐步拆解">三、实战案例一：大规模分布式训练逐步拆解</a>
+<ul>
+<li><a href="#step-1先算显存账本为什么单卡绝对装不下">Step 1：先算显存账本——为什么单卡绝对装不下？</a></li>
+<li><a href="#step-2数据并行ddp-zero-123fsdp先切掉静态显存冗余">Step 2：数据并行（DDP）→ ZeRO-1/2/3（FSDP）——先切掉静态显存冗余</a></li>
+<li><a href="#step-3机内切宽度tp张量并行-sp序列并行">Step 3：机内切宽度——TP（张量并行）+ SP（序列并行）</a></li>
+<li><a href="#step-4跨机切深度pp流水线并行与气泡消除演进史">Step 4：跨机切深度——PP（流水线并行）与气泡消除演进史</a></li>
+<li><a href="#step-5面向前沿模型cp长上下文并行与-ep专家并行">Step 5：面向前沿模型——CP（长上下文并行）与 EP（专家并行）</a></li>
+<li><a href="#step-6昇腾-mindspeed-集群训练的实战诊断与调优清单">Step 6：昇腾 MindSpeed 集群训练的实战诊断与调优清单</a></li>
+</ul>
+</li>
+<li><a href="#四实战案例二vllm-推理引擎技术全景深度拆解">四、实战案例二：vLLM 推理引擎技术全景深度拆解</a>
+<ul>
+<li><a href="#41-宏观全景vllm-v1-多进程执行架构">4.1 宏观全景：vLLM V1 多进程执行架构</a></li>
+<li><a href="#42-核心技术-1pagedattention-与-blocktable彻底消灭-kv-显存碎片">4.2 核心技术 1：PagedAttention 与 BlockTable（彻底消灭 KV 显存碎片）</a></li>
+<li><a href="#43-核心技术-2continuous-batching-与-1d-ragged-tensor-拍平">4.3 核心技术 2：Continuous Batching 与 1D Ragged Tensor 拍平</a></li>
+<li><a href="#44-核心技术-3chunked-prefill--v1-统一-token-budget-调度器">4.4 核心技术 3：Chunked Prefill + V1 统一 Token-Budget 调度器</a></li>
+<li><a href="#45-核心技术-4automatic-prefix-cachingapc-自动前缀缓存">4.5 核心技术 4：Automatic Prefix Caching（APC 自动前缀缓存）</a></li>
+<li><a href="#46-核心技术-5消灭-pythonlaunch-瓶颈torchcompile--piecewise-cuda-graph昇腾-aclgraph">4.6 核心技术 5：消灭 Python/Launch 瓶颈——`torch.compile` + Piecewise CUDA Graph（昇腾 ACLGraph）</a></li>
+<li><a href="#47-核心技术-6quantization-与-speculative-decoding硬刚显存带宽墙">4.7 核心技术 6：Quantization 与 Speculative Decoding（硬刚显存带宽墙）</a></li>
+<li><a href="#48-核心技术-7从单机到超节点pd-分离vllm-ascend-与-cloudmatrix384">4.8 核心技术 7：从单机到超节点——PD 分离、`vllm-ascend` 与 CloudMatrix384</a></li>
+</ul>
+</li>
+<li><a href="#五4-周学习与华为昇腾面试冲刺路线">五、4 周学习与华为昇腾面试冲刺路线</a>
+<ul>
+<li><a href="#周计划理论--源码--手算三线并进">周计划（理论 + 源码 + 手算三线并进）</a></li>
+<li><a href="#华为昇腾-ai-infra-高频面试连环追问清单自检验收">华为昇腾 AI Infra 高频面试“连环追问”清单（自检验收）</a></li>
+</ul>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Interview Prep · AI Infra &amp; Ascend / vLLM</div>
+  <h1 id="ai-infra-系统学习路线与实战拆解指南面向华为昇腾-infra-面试">AI Infra 系统学习路线与实战拆解指南（面向华为昇腾 Infra 面试）</h1>
+  <p class="subtitle">Roofline · NVIDIA vs 昇腾全栈对照 · 5D 分布式训练与 MindSpeed · vLLM V1 / vllm-ascend / CloudMatrix384 拆解与 4 周冲刺</p>
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>ai_infra_ascend_vllm_guide.md</code></span>
+    <span><strong>SHA256:</strong> <code>0f744077436b</code></span>
+    <span><strong>Rendered:</strong> 2026-12-22 17:40 UTC</span>
+    
+  </div>
+</header>
+
+<blockquote><p>[!NOTE] 本文档是一份面向 <strong>AI Infra（特别是华为昇腾生态岗位）</strong> 的端到端系统化学习手册，涵盖：</p>
+<ol><li><strong>权威学习资料地图</strong>（全球顶配公开资料 + 华为昇腾官方体系 + 你本地仓库已有教程联动）</li><li><strong>AI Infra 知识全景与昇腾软硬件栈对照</strong>（第一性原理 + NVIDIA vs 昇腾映射）</li><li><strong>实战案例一：大模型分布式训练逐步拆解</strong>（从单卡 OOM 到 5D 并行 + 流水线演进 + MindSpeed 落地）</li><li><strong>实战案例二：vLLM 推理引擎技术全景深度拆解</strong>（核心机制 + V1 架构重构 + <code>vllm-ascend</code> / CloudMatrix384 适配）</li><li><strong>4 周面试冲刺路线与昇腾高频连环追问题库</strong></li></ol></blockquote>
+<hr />
+<h2 id="一权威学习资料地图按优先级精选">一、权威学习资料地图（按优先级精选）</h2>
+<p>学习 AI Infra 最怕看碎片化二手博客。下面精选的是行业公认的<strong>一手圣经级资料</strong>与<strong>华为昇腾核心技术资料</strong>。</p>
+<h3 id="11-全球-ai-infra-四大基石资料通用底层能力">1.1 全球 AI Infra 四大基石资料（通用底层能力）</h3>
+<div class="table-wrap"><table><thead><tr><th>资料名称</th><th>作者 / 来源</th><th>核心价值</th><th>推荐阅读方式</th></tr></thead><tbody><tr><td><strong>《How to Scale Your Model》</strong> (<a href="https://jax-ml.github.io/scaling-book/">jax-ml.github.io/scaling-book</a>)</td><td>Google DeepMind</td><td><strong>全网最硬核的 AI 系统第一性原理教材</strong>。从 Roofline、芯片互连拓扑、集合通信时间公式，一路推到 Transformer 训练与推理的精确计算/显存/通信建模。</td><td>精读 Part 1–7（Roofline、通信、Sharding、Inference），亲手算里面的例题</td></tr><tr><td><strong>《The Ultra-Scale Playbook》</strong> (<a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">Hugging Face Space</a>)</td><td>Hugging Face</td><td><strong>大模型 5D 并行工程圣经</strong>。把 DP/ZeRO/FSDP、TP/SP、PP、CP、EP、Kernel Fusion 和计算通信 Overlap 的权衡讲得极其通透，配大量实测数据和可视化图。</td><td>结合分布式训练章节精读，重点看各种并行组合的显存与通信开销对比</td></tr><tr><td><strong>Stanford CS336: Language Modeling from Scratch</strong> (<a href="https://stanford-cs336.github.io/">stanford-cs336.github.io</a>)</td><td>Stanford</td><td><strong>偏“手写实现”的 LLM 系统课</strong>。要求从零实现 Transformer、Triton FlashAttention、DDP/ZeRO、内存分析与 Scaling Laws。</td><td>重点看 Systems / Kernels / Parallelism 相关 Lecture 与 Assignment 2</td></tr><tr><td><strong>CMU 10-414 / 714: Deep Learning Systems</strong> (<a href="https://dlsyscourse.org/">dlsyscourse.org</a>)</td><td>陈天奇 / Zico Kolter</td><td><strong>深度学习框架与编译器底层内功</strong>。从零构建类 PyTorch 框架（Needle），吃透自动微分、计算图、内存布局（Stride）与硬件加速后端。</td><td>补齐“框架与编译层”短板时选修</td></tr></tbody></table></div>
+<h3 id="12-必读核心系统论文面试常考原论文细节">1.2 必读核心系统论文（面试常考原论文细节）</h3>
+<ul><li><strong>训练并行</strong>：Megatron-LM（<a href="https://arxiv.org/abs/1909.08053">1909.08053</a> TP / <a href="https://arxiv.org/abs/2104.04473">2104.04473</a> Interleaved PP / <a href="https://arxiv.org/abs/2205.05198">2205.05198</a> SP）、ZeRO（<a href="https://arxiv.org/abs/1910.02054">1910.02054</a>）、PyTorch FSDP（<a href="https://arxiv.org/abs/2304.11277">2304.11277</a>）、Zero-Bubble PP（<a href="https://arxiv.org/abs/2401.10241">2401.10241</a>）、DeepSeek-V3 技术报告（<a href="https://arxiv.org/abs/2412.19437">2412.19437</a> — DualPipe / FP8 / MLA / EP 工程细节）。</li><li><strong>算子与显存</strong>：FlashAttention 1/2/3（Tiling、Online Softmax、SRAM 访存优化）。</li><li><strong>推理服务</strong>：Orca（OSDI 2022，Continuous Batching 鼻祖）、vLLM / PagedAttention（SOSP 2023，<a href="https://arxiv.org/abs/2309.06180">2309.06180</a>）、Sarathi-Serve（Chunked Prefill）、DistServe / Splitwise（PD 分离）。</li></ul>
+<h3 id="13-华为昇腾专项权威资料面试差异化杀手锏">1.3 华为昇腾专项权威资料（面试差异化杀手锏）</h3>
+<blockquote><p>[!IMPORTANT] 面试华为昇腾 Infra 岗位，<strong>只懂 NVIDIA CUDA/NCCL 是远远不够的</strong>。如果你能清晰说出昇腾的达芬奇分离架构、CANN/Ascend C、HCCL、MindSpeed、MindIE、<code>vllm-ascend</code> 以及 CloudMatrix384 超节点的设计思想，面试辨识度会直接拉满。</p></blockquote>
+<ol><li><p><strong>官方技术文档与开源仓</strong>：</p>
+<ul><li><strong>昇腾社区文档中心</strong>（<a href="https://www.hiascend.com/">hiascend.com</a>）：必看《CANN 架构与基础概念》《Ascend C 算子开发指南》《HCCL 集合通信指南》。</li><li><strong>训练加速库</strong>：<a href="https://github.com/Ascend/MindSpeed"><code>Ascend/MindSpeed</code></a> 与 <code>Ascend/MindSpeed-LLM</code>（昇腾生态的 Megatron-LM 适配与深度优化库）。</li><li><p><strong>推理双引擎</strong>：</p>
+<ul><li><a href="https://github.com/vllm-project/vllm-ascend"><code>vllm-project/vllm-ascend</code></a>（vLLM 官方昇腾硬件插件，开源最活跃、代码最好读）。</li><li><a href="https://github.com/Ascend/MindIE-LLM"><code>Ascend/MindIE-LLM</code></a>（华为自研企业级昇腾推理引擎，C++ 调度内核）。</li></ul></li><li><strong>框架适配层</strong>：<code>Ascend/pytorch</code>（即 <code>torch_npu</code>，理解 PyTorch 如何通过 PrivateUse1 机制对接 NPU）。</li></ul></li><li><p><strong>两篇必读华为官方前沿系统论文（2025 发布，直接反映昇腾当前最新系统架构）</strong>：</p>
+<ul><li><em><strong>Serving Large Language Models on Huawei CloudMatrix384</strong></em>（<a href="https://arxiv.org/abs/2506.12708">arXiv:2506.12708</a>）：详解 384 颗昇腾 910C + 192 颗鲲鹏 CPU 通过 <strong>Unified Bus (UB)</strong> 组成超节点的架构，以及如何在 CloudMatrix-Infer 上做 <strong>PD 分离</strong>、<strong>缓存池化</strong>与 <strong>大规模专家并行（EP320）</strong> 运行 DeepSeek-R1。</li><li><em><strong>xDeepServe: Huawei Cloud MaaS on the CloudMatrix384 SuperPod</strong></em>（<a href="https://arxiv.org/abs/2508.02520">arXiv:2508.02520</a>）：详解 <strong>Transformerless</strong> 解耦执行架构（Attention 与 MoE 分离部署）以及基于 UB 内存语义的 <strong>XCCL</strong> 微秒级通信库。</li></ul></li></ol>
+<h3 id="14-联动你当前本地仓库的已有教程">1.4 联动你当前本地仓库的已有教程</h3>
+<p>你当前工作区 <code>ARIS-in-AI-Offer</code> 里已经沉淀了质量很高的基础理论教程，学习时可以直接互补使用（本地教程侧重公式推导与通用概念，本文档侧重系统工程拆解、vLLM 实现细节与华为昇腾落地）：</p>
+<ul><li>分布式训练公式与面试题：<a href="docs/tutorials/distributed_training_tutorial.html">distributed_training_tutorial.html</a></li><li>推理服务状态机与指标：<a href="docs/tutorials/llm_inference_serving_tutorial.html">llm_inference_serving_tutorial.html</a></li><li>KV Cache 与投机解码推导：<a href="docs/tutorials/kv_cache_speculative_decoding_tutorial.html">kv_cache_speculative_decoding_tutorial.html</a></li><li>Attention 与 FlashAttention：<a href="docs/tutorials/attention_tutorial.html">attention_tutorial.html</a></li><li>MoE 路由与并行：<a href="docs/tutorials/moe_tutorial.html">moe_tutorial.html</a></li><li>量化原理与精度权衡：<a href="docs/tutorials/quantization_tutorial.html">quantization_tutorial.html</a></li></ul>
+<hr />
+<h2 id="二ai-infra-知识体系全景与华为昇腾核心基础">二、AI Infra 知识体系全景与华为昇腾核心基础</h2>
+<h3 id="21-ai-infra-五层技术栈架构图">2.1 AI Infra 五层技术栈架构图</h3>
+<pre><code class="language-mermaid">flowchart TD
+    L5[&quot;L5 推理服务与集群调度层&lt;br/&gt;vLLM / SGLang / MindIE / vLLM-Ascend / CloudMatrix-Infer&quot;]
+    L4[&quot;L4 大规模分布式训练层&lt;br/&gt;Megatron-Core / DeepSpeed / TorchTitan / MindSpeed-LLM&quot;]
+    L3[&quot;L3 深度学习框架与图执行层&lt;br/&gt;PyTorch + torch.compile / torch_npu / MindSpore / GE&quot;]
+    L2[&quot;L2 异构计算运行时、算子与通信层&lt;br/&gt;CUDA + Triton + NCCL + CUDA Graph  &lt;--&gt;  CANN + Ascend C + HCCL + ACLGraph&quot;]
+    L1[&quot;L1 芯片微架构与互联硬件层&lt;br/&gt;GPU SM + TensorCore + NVLink + IB  &lt;--&gt;  Ascend 910B/910C + AIC/AIV + HCCS + RoCE/UB&quot;]
+
+    L5 --&gt; L4
+    L4 --&gt; L3
+    L3 --&gt; L2
+    L2 --&gt; L1</code></pre>
+<h3 id="22-nvidia-vs-华为昇腾全栈精确对照表面试必背">2.2 NVIDIA vs 华为昇腾全栈精确对照表（面试必背）</h3>
+<div class="table-wrap"><table><thead><tr><th>技术层级</th><th>NVIDIA 生态</th><th>华为昇腾生态</th><th>关键工程差异（面试官爱问）</th></tr></thead><tbody><tr><td><strong>加速芯片</strong></td><td>A100 / H100 / B200 (NVL72)</td><td>昇腾 910B（单 Die）/ 910C（双 Die 合封）/ CloudMatrix384</td><td>GPU 是 SIMT 统一 SM；910B/910C 是 <strong>AIC（Cube）与 AIV（Vector）物理分离（1:2 比例）</strong></td></tr><tr><td><strong>机内高速互联</strong></td><td>NVLink / NVSwitch</td><td><strong>HCCS</strong>（昇腾高速总线）/ <strong>UB（Unified Bus，超节点）</strong></td><td>节点内带宽远高于跨机；CloudMatrix384 用 UB 将 384 卡拉平为超大 Scale-up 域</td></tr><tr><td><strong>跨机高速网络</strong></td><td>InfiniBand (IB) / RoCEv2</td><td><strong>RoCEv2</strong>（200G/400G 参数面网络）</td><td>RoCE 需重点关注无损以太网配置（PFC/ECN 拥塞控制）与尾延迟</td></tr><tr><td><strong>驱动与异构平台</strong></td><td>CUDA Toolkit / Driver</td><td><strong>CANN</strong>（Compute Architecture for Neural Networks）</td><td>CANN 向下管硬件，向上暴露 AscendCL (<code>aclrt</code> / <code>aclnn</code>) 与图编译器 GE</td></tr><tr><td><strong>自定义算子编程</strong></td><td>CUDA C++ / Triton / CUTLASS</td><td><strong>Ascend C</strong> / BiSheng 编译器 / TileLang-Ascend</td><td>Ascend C 是显式 DMA 搬运 + <strong>多级软件可控片上缓存（L1/L0A/L0B/L0C/UB）</strong> + <strong>Queue 流水编程</strong></td></tr><tr><td><strong>集合通信库</strong></td><td>NCCL</td><td><strong>HCCL</strong>（及超节点内存语义通信 <strong>XCCL</strong>）</td><td>HCCL 针对 HCCS + RoCE 分层拓扑做 Ring / Mesh / Halving-Doubling 路由</td></tr><tr><td><strong>图捕获降开销</strong></td><td>CUDA Graph</td><td><strong>ACLGraph</strong> / GE 静态图下沉</td><td>昇腾小算子单次下发（Dispatch）开销敏感，极度依赖大算子融合 + 图模式</td></tr><tr><td><strong>PyTorch 适配</strong></td><td>原生 CUDA 后端</td><td><strong><code>torch_npu</code></strong>（基于 PyTorch <code>PrivateUse1</code> 扩展）</td><td>注意避免隐式 CPU-NPU 同步（如 <code>.item()</code>、动态切片触发 host sync）</td></tr><tr><td><strong>分布式训练框架</strong></td><td>Megatron-LM / Core、DeepSpeed</td><td><strong>MindSpeed / MindSpeed-LLM</strong>（Monkey-Patch Megatron）、MindSpore</td><td>MindSpeed 以无侵入 Patch 方式适配 Megatron，集成 MC2 通信计算融合算子</td></tr><tr><td><strong>LLM 推理引擎</strong></td><td>vLLM / SGLang / TensorRT-LLM</td><td><strong><code>vllm-ascend</code></strong>（vLLM 插件）、<strong>MindIE</strong>、xDeepServe</td><td>开放生态靠 <code>vllm-ascend</code>，极致软硬协同定制靠 MindIE / CloudMatrix-Infer</td></tr></tbody></table></div>
+<hr />
+<h3 id="23-三大底层硬核基础不懂这三条infra-优化都是猜盲盒">2.3 三大底层硬核基础（不懂这三条，Infra 优化都是猜盲盒）</h3>
+<h4 id="基础-1roofline-模型与算术强度arithmetic-intensity">基础 1：Roofline 模型与算术强度（Arithmetic Intensity）</h4>
+<p>任何算子跑在芯片上，耗时都由两个物理上限决定：</p>
+<p>$$T_{\text{compute}} = \frac{\text{FLOPs}}{\text{Peak Compute (FLOP/s)}}, \quad T_{\text{memory}} = \frac{\text{Bytes Transferred}}{\text{HBM Bandwidth (Byte/s)}}$$</p>
+<p>实际耗时近似满足 $T \ge \max(T_{\text{compute}}, T_{\text{memory}})$。定义<strong>算术强度（AI）</strong>为每搬运 1 字节 HBM 数据能执行的浮点运算次数：</p>
+<p>$$\text{AI} = \frac{\text{FLOPs}}{\text{Bytes}}, \qquad \text{硬件拐点 (Ridge Point)} = \frac{\text{Peak Compute}}{\text{HBM Bandwidth}}$$</p>
+<ul><li><strong>举个直觉例子</strong>：假设某张加速卡 FP16/BF16 算力为 <code>320 TFLOPS</code>（$3.2 \times 10^{14}$），HBM 带宽为 <code>1.6 TB/s</code>（$1.6 \times 10^{12}$），那么硬件拐点就是： $$\text{Ridge Point} = \frac{320 \times 10^{12}}{1.6 \times 10^{12}} = 200\ \text{FLOPs/Byte}$$</li><li><p><strong>工程含义</strong>（直接解释 LLM 推理的核心矛盾）：</p>
+<ul><li>矩阵乘法 <code>[B, K] × [K, N]</code>（FP16，每元素 2 字节）：计算量 $2BKN$，当 $B \ll K, N$ 时主要搬运权重 $2KN$ 字节，因此 $\text{AI} \approx \frac{2BKN}{2KN} = B$！</li><li><strong>Decode 阶段（$B=1$ 或很小）</strong>：$\text{AI} \approx B \ll 200$ → <strong>严重 Memory-Bound（显存带宽墙）</strong>！GPU/NPU 95% 的算力都在空等权重和 KV Cache 从 HBM 搬进片上。</li><li><strong>Prefill 阶段（一次喂入 $S=2048$ 个 token，等效 $B=2048$）</strong>：$\text{AI} \gg 200$ → <strong>Compute-Bound（算力墙）</strong>！算力被打满。</li><li><strong>Element-wise 算子（RMSNorm / SiLU / Softmax / RoPE）</strong>：每读 1 个数只做几次加乘，$\text{AI} \approx 1 \sim 5$ → <strong>极度 Memory-Bound</strong>，因此必须做 <strong>算子融合（Kernel Fusion）</strong>，把中间结果留在片上缓存（SRAM / UB），不写回 HBM！</li></ul></li></ul>
+<h4 id="基础-2华为昇腾达芬奇分离架构aic-vs-aiv为什么特别">基础 2：华为昇腾达芬奇分离架构（AIC vs AIV）为什么特别？</h4>
+<pre><code class="language-mermaid">flowchart LR
+    HBM[&quot;HBM 全局显存 (GM)&quot;] &lt;--&gt; L2[&quot;L2 Cache (片上共享缓存)&quot;]
+    subgraph AIC[&quot;AIC (AI Cube 核心, 如 24 核)&quot;]
+        L1[&quot;L1 Buffer&quot;] --&gt; L0A[&quot;L0A / L0B&quot;]
+        L0A --&gt; CUBE[&quot;3D Cube 矩阵计算单元&quot;]
+        CUBE --&gt; L0C[&quot;L0C 累加器&quot;]
+    end
+    subgraph AIV[&quot;AIV (AI Vector 核心, 如 48 核, 1:2)&quot;]
+        UB[&quot;UB (Unified Buffer)&quot;] &lt;--&gt; VEC[&quot;Vector SIMD 计算单元&quot;]
+    end
+    L2 &lt;--&gt; L1
+    L0C --&gt; L2
+    L2 &lt;--&gt; UB</code></pre>
+<ul><li><strong>核心差异</strong>：NVIDIA GPU 的 Tensor Core（矩阵）和 CUDA Core（向量）在同一个 SM 里共享 Shared Memory / Register File；而昇腾 910B/910C 将 <strong>AIC（专精矩阵乘）</strong> 和 <strong>AIV（专精向量/激活/规约）</strong> 以 <strong>1:2</strong> 的比例物理拆分为独立核心！</li><li><p><strong>对写算子（如 FlashAttention）的直接冲击</strong>：</p>
+<ul><li>Attention 里 <code>S = Q @ K^T</code> 在 <strong>AIC</strong> 算，<code>P = Softmax(S)</code> 在 <strong>AIV</strong> 算，<code>O = P @ V</code> 又回到 <strong>AIC</strong> 算。</li><li>两者无法直接通过寄存器传数，必须通过 <strong>L2/GM 中转</strong>，并用 <code>CrossCoreSetFlag</code> / <code>CrossCoreWaitFlag</code> 做显式核间同步。</li><li><strong>极致优化手法（CV 流水线 + Double Buffer）</strong>：当 AIC 在算 Tile <code>i+1</code> 的 <code>Q@K^T</code> 时，AIV 并行在算 Tile <code>i</code> 的 <code>Softmax</code>，AIC 同时还在写回或算 Tile <code>i-1</code> 的 <code>P@V</code>，且数据搬运（MTE2/MTE3）和计算通过 Ping-Pong 双缓冲完全重叠！——面试时讲出这一套，昇腾算子/框架面试官会立刻眼前一亮。</li></ul></li></ul>
+<h4 id="基础-3集合通信原语与-ring-算法耗时建模">基础 3：集合通信原语与 Ring 算法耗时建模</h4>
+<p>设 $N$ 张卡，每张卡数据量 $S$ 字节，单向互联带宽为 $B$（如单卡 HCCS 聚合带宽或 RoCE 带宽）：</p>
+<div class="table-wrap"><table><thead><tr><th>原语</th><th>语义</th><th>Ring 算法单卡流量</th><th>通信时间（带宽主导时）</th><th>典型使用场景</th></tr></thead><tbody><tr><td><strong>AllReduce</strong></td><td>所有卡求和，结果每卡一份</td><td>$\frac{2(N-1)}{N} S \approx 2S$</td><td>$\approx \frac{2S}{B}$</td><td>DDP 梯度同步、TP 每层输出聚合</td></tr><tr><td><strong>ReduceScatter</strong></td><td>求和后按卡均分切片</td><td>$\frac{N-1}{N} S \approx S$</td><td>$\approx \frac{S}{B}$</td><td>ZeRO-2/3 梯度归约、TP+SP 前向/反向切换</td></tr><tr><td><strong>AllGather</strong></td><td>拼接每卡切片成完整张量</td><td>$\frac{N-1}{N} S \approx S$</td><td>$\approx \frac{S}{B}$</td><td>ZeRO-3/FSDP 参数拉取、TP+SP 汇聚序列</td></tr><tr><td><strong>All-to-All</strong></td><td>每卡向其他每卡发不同块</td><td>$\frac{N-1}{N} S \approx S$</td><td>$\approx \frac{S}{B}$</td><td>MoE 专家并行（EP）Token Dispatch &amp; Combine</td></tr><tr><td><strong>P2P (Send/Recv)</strong></td><td>点对点发送</td><td>$S$</td><td>$\frac{S}{B}$</td><td>PP 流水线相邻 Stage 传 Activation / 梯度</td></tr></tbody></table></div>
+<blockquote><p>[!TIP] <strong>一条价值百万的恒等式</strong>：$\text{AllReduce} = \text{ReduceScatter} + \text{AllGather}$。它既是 Ring AllReduce 的算法本质，也是 <strong>ZeRO-2/3 拆通信</strong> 和 <strong>Megatron SP（序列并行）</strong> 的全部数学根基！</p></blockquote>
+<hr />
+<h2 id="三实战案例一大规模分布式训练逐步拆解">三、实战案例一：大规模分布式训练逐步拆解</h2>
+<p>不要死背并行名词！我们用一个<strong>真实工业场景</strong>从零推演：</p>
+<blockquote><p><strong>实战任务</strong>：从头预训练一个 <strong>Llama-3-70B 级别模型</strong>（参数量 $\Phi = 70\text{B}$，层数 $L=80$，隐藏维度 $h=8192$，序列长度 $s=4096$，BF16 混合精度 + AdamW），硬件是 <strong>华为昇腾 Atlas 800T A2（每机 8 张 910B，单卡 64GB HBM，机内 HCCS 互联，机间 RoCE 互联）</strong>。</p></blockquote>
+<h3 id="step-1先算显存账本为什么单卡绝对装不下">Step 1：先算显存账本——为什么单卡绝对装不下？</h3>
+<p>BF16 混合精度 + AdamW 下，每个参数需要 <strong>16 字节</strong> 静态状态（Model States）：</p>
+<ul><li>BF16 权重：$2\Phi$</li><li>BF16 梯度：$2\Phi$</li><li>FP32 Optimizer States：FP32 Master Weight ($4\Phi$) + 一阶动量 $m$ ($4\Phi$) + 二阶动量 $v$ ($4\Phi$) = $12\Phi$</li></ul>
+<p>$$\text{70B 模型静态显存} = 16 \times 70\text{ GB} = \mathbf{1120\text{ GB}}$$</p>
+<p>哪怕算上最保守的激活值（Activations，开启 Selective Recompute 后每卡仍需十几 GB）和通信/算子 Workspace，单张 64GB NPU 差了 <strong>20 倍</strong>！怎么切？记住核心原则：<strong>显存沿着“静态状态 + 激活值”切，通信沿着“机内快、机间慢”摆！</strong></p>
+<hr />
+<h3 id="step-2数据并行ddp-zero-123fsdp先切掉静态显存冗余">Step 2：数据并行（DDP）→ ZeRO-1/2/3（FSDP）——先切掉静态显存冗余</h3>
+<ol><li><strong>朴素 DDP</strong>：每张卡存完整的 $1120\text{ GB}$ 静态状态 → <strong>直接 OOM</strong>。反向时用 <code>AllReduce</code> 同步梯度，每卡流量 $2\Phi$。</li><li><p><strong>ZeRO 逐级切分</strong>（设数据并行度为 $N_d$）：</p>
+<ul><li><strong>ZeRO-1</strong>：切 <strong>Optimizer States</strong>（$12\Phi / N_d$）。单卡显存：$4\Phi + \frac{12\Phi}{N_d}$。通信量仍是 $2\Phi$（几乎零额外开销，<strong>生产环境必开</strong>）。</li><li><strong>ZeRO-2</strong>：再切 <strong>Gradients</strong>（$2\Phi / N_d$）。反向用 <code>ReduceScatter</code> 同步梯度，优化器更新本地切片后用 <code>AllGather</code> 广播更新后的权重。单卡显存：$2\Phi + \frac{14\Phi}{N_d}$，总通信量仍是 <strong>$2\Phi$</strong>（免费午餐！）。</li><li><strong>ZeRO-3 / FSDP</strong>：连 <strong>Parameters</strong> 也切掉！单卡静态显存降到 $\frac{16\Phi}{N_d}$。代价是前向算每一层前都要 <code>AllGather</code> 拉取该层完整权重（$+\Phi$），反向算梯度前再 <code>AllGather</code> 一次（$+\Phi$），算完立即释放，梯度用 <code>ReduceScatter</code> 归约（$+\Phi$），总通信量变为 <strong>$3\Phi$</strong>（比 DDP 多 50%）。</li></ul></li><li><p><strong>工程灵魂：通信计算掩盖（Overlap）</strong></p>
+<ul><li>FSDP / ZeRO-3 并不是傻傻等第 $k$ 层权重拉完再算，而是 <strong>Prefetch</strong>：在 NPU/GPU 计算第 $k$ 层的同时，在独立通信流（Stream）里提前 <code>AllGather</code> 第 $k+1$ 层的权重！只要每层计算时间 &gt; <code>AllGather</code> 时间，这 50% 的额外通信就被彻底隐藏了。</li></ul></li><li><p><strong>为什么光靠 ZeRO-3 不够？</strong></p>
+<ul><li>当 $N_d$ 很大（例如跨 128 台机器、1024 张卡）时，跨机 RoCE 网络上跑全量 <code>AllGather</code> 带宽吃紧，且全局 batch size 有上限（过大会伤害收敛性），单卡还要存单个样本完整的激活值（长序列时仍会 OOM）。所以必须引入 <strong>模型并行（TP + PP）</strong>！</li></ul></li></ol>
+<hr />
+<h3 id="step-3机内切宽度tp张量并行-sp序列并行">Step 3：机内切宽度——TP（张量并行）+ SP（序列并行）</h3>
+<p>把单机内的 <strong>8 张卡</strong>组成一个 TP 组（<code>TP = 8</code>），全部走超高速机内 <strong>HCCS / NVLink</strong>！</p>
+<h4 id="31-megatron-lm-的神来之笔列切分--行切分">3.1 Megatron-LM 的神来之笔：列切分 → 行切分</h4>
+<p>看 Transformer 的 MLP 层：$Y = \text{GeLU}(X A) B$。如果按普通想法切矩阵，每层矩阵乘完都要通信一次；但 Megatron 巧妙配对：</p>
+<ol><li><strong>第一层线性层 $A$ 按列切分（Column Parallel）</strong>：$A = [A_1, A_2]$，每张卡输入完整 $X$，各自算 $Y_i = \text{GeLU}(X A_i)$。因为 $\text{GeLU}$ 是逐元素操作，$\text{GeLU}([XA_1, XA_2]) = [\text{GeLU}(XA_1), \text{GeLU}(XA_2)]$，<strong>这里完全不需要通信！</strong></li><li><strong>第二层线性层 $B$ 按行切分（Row Parallel）</strong>：$B = \begin{bmatrix} B_1 \\ B_2 \end{bmatrix}$，每张卡算局部乘积 $Z_i = Y_i B_i$，此时 $Z = Z_1 + Z_2$，只需做 <strong>1 次 <code>AllReduce</code></strong> 即可拼出完整输出 $Z$！</li><li><strong>Attention 层同理</strong>：按注意力头（Head）切分 $W_Q, W_K, W_V$（列并行），各个头独立算完 Attention 后，$W_O$ 按行切分，最后做 <strong>1 次 <code>AllReduce</code></strong>！</li></ol>
+<blockquote><p><strong>算通信账</strong>：每层 Transformer 前向 2 次 <code>AllReduce</code>（Attention 后 + MLP 后），反向也是 2 次 <code>AllReduce</code>。每次通信量是单卡激活值大小 $2 \cdot b \cdot s \cdot h$ 字节（BF16）。因为每层都要同步、频率极高，<strong>TP 必须锁在单节点内部（TP ≤ 8）</strong>！</p></blockquote>
+<h4 id="32-sequence-parallelismsp零额外通信再砍激活显存">3.2 Sequence Parallelism（SP）：零额外通信再砍激活显存</h4>
+<p>细心看 TP 的遗留问题：LayerNorm、Dropout、残差相加不在矩阵乘里，所以每张 TP 卡都存了<strong>完整重复的输入激活 $X \in \mathbb{R}^{b \times s \times h}$</strong>。</p>
+<p><strong>SP 的改造（利用那条百万恒等式！）</strong>：</p>
+<ul><li><p>把 TP 里的 <code>AllReduce</code> 拆成两半：</p>
+<ul><li>Row Parallel 输出后只做 <strong><code>ReduceScatter</code></strong>（沿序列维度 $s$ 切开，每张卡只拿 $s / \text{TP}$ 长度的序列！）→ 在这 $s/\text{TP}$ 上独立做 Dropout + 残差 + 下一层的 LayerNorm（它们都是逐 Token 独立的，不需要看别的 Token！）。</li><li>进入下一个 Column Parallel 前，再做一次 <strong><code>AllGather</code></strong> 拼回完整序列 $s$。</li></ul></li><li><strong>结果</strong>：<code>ReduceScatter</code> ($S$) + <code>AllGather</code> ($S$) = 原来 <code>AllReduce</code> ($2S$)，<strong>总通信量一字节没多</strong>，但把 LayerNorm/Dropout 的激活显存白白砍成原来的 $1/\text{TP}$！而且在昇腾 MindSpeed 中，还支持 <strong>MC2（Matmul + AllGather / ReduceScatter 融合算子）</strong>，把切片通信和矩阵分块计算打成流水线直接重叠！</li></ul>
+<hr />
+<h3 id="step-4跨机切深度pp流水线并行与气泡消除演进史">Step 4：跨机切深度——PP（流水线并行）与气泡消除演进史</h3>
+<p>假设我们有 64 张卡（8 台 8 卡机），已经用了 <code>TP = 8</code>（单机内），现在还剩 8 台机器。70B 模型有 80 层，我们把 <strong>80 层均分到 4 台机器上（<code>PP = 4</code>，每台机器一个 Stage，负责 20 层）</strong>，剩下 2 份副本做 <code>DP = 2</code>（配 ZeRO-1）。</p>
+<ul><li><strong>为什么 PP 适合跨机？</strong> 因为相邻 Stage 之间每过 20 层才传一次激活值（P2P <code>Send/Recv</code>），数据量小且通信频率比 TP 低 20 倍！</li><li><strong>核心敌人：流水线气泡（Bubble）与激活显存</strong>。假设一个 Global Batch 切成 $M$ 个 Micro-batch，流水线有 $P$ 个 Stage：</li></ul>
+<pre><code class="language-text">[1] GPipe（先做完所有 F，再做所有 B）：
+Stage 0: F0 F1 F2 F3  .  .  .  .  .  . B3 B2 B1 B0
+Stage 1:  . F0 F1 F2 F3  .  .  .  . B3 B2 B1 B0  .
+Stage 2:  .  . F0 F1 F2 F3  .  . B3 B2 B1 B0  .  .
+Stage 3:  .  .  . F0 F1 F2 F3 B3 B2 B1 B0  .  .  .
+-&gt; 气泡率 = (P-1)/(M+P-1)；致命伤：Stage 0 必须同时缓存全部 M 个 micro-batch 的激活值！
+
+[2] 1F1B（稳态一前一后）：
+Stage 0: F0 F1 F2 F3 B0 F4 B1 F5 B2 ... B4 B5
+Stage 1:  . F0 F1 F2 B0 F3 B1 F4 B2 ... B5  .
+Stage 2:  .  . F0 F1 B0 F2 B1 F3 B2 ...  .  .
+Stage 3:  .  .  . F0 B0 F1 B1 F2 B2 ...  .  .
+-&gt; 气泡率不变，但 Stage 0 算完 B0 就释放 F0 激活，峰值激活显存从 O(M) 骤降到 O(P)！</code></pre>
+<ul><li><p><strong>进阶杀招（面试高频追问）</strong>：</p>
+<ol><li><strong>Interleaved 1F1B（虚拟流水线 VPP）</strong>：每个物理 Stage 不再连续拿 20 层，而是拿 $V$ 个不连续块（如 $V=2$ 时，Stage 0 拿第 1–10 层和第 41–50 层）。气泡率再除以 $V$：$\text{Bubble} \approx \frac{P-1}{V \cdot M}$，代价是跨机 P2P 通信次数变为 $V$ 倍。</li><li><strong>Zero-Bubble PP (ZB-H1 / ZB-V)</strong>：反向传播其实由两步组成——对激活求导 <strong>$B$（Backward for input，上游 Stage 等着它）</strong> 和对权重求导 <strong>$W$（Backward for weight，没人等它，只要 optimizer step 前算完就行！）</strong>。把 $W$ 拆出来专门去填满流水线尾部气泡，理论上可逼近 <strong>0 气泡</strong>！</li><li><strong>DeepSeek-V3 DualPipe（双向流水线，昇腾 MindSpeed 已原生支持）</strong>：从流水线两端同时双向注入 Micro-batch，让一个方向的 Forward 计算与反方向的 Backward 通信（尤其是 MoE 的 <code>All-to-All</code>）在同一个时间片里<strong>完美 Overlap</strong>，既把气泡压半，又彻底隐藏了跨机 MoE 通信！</li></ol></li></ul>
+<hr />
+<h3 id="step-5面向前沿模型cp长上下文并行与-ep专家并行">Step 5：面向前沿模型——CP（长上下文并行）与 EP（专家并行）</h3>
+<ol><li><p><strong>Context Parallelism (CP / Ring Attention)</strong>：</p>
+<ul><li>当训练序列拉到 <strong>128K / 1M</strong> 时，即便开了 SP，Attention 的 KV 和中间状态在单卡依然爆炸。</li><li><strong>做法</strong>：把序列沿 $s$ 切成 $C$ 份，每个 CP Rank 持有自己那段 $Q_i, K_i, V_i$。计算 Attention 时，各卡一边用当前的 $K, V$ 算局部 FlashAttention，一边以环形接力（Ring P2P）把 $K, V$ 传给下一张卡，传完一圈用 Online Softmax 汇总结果。计算量是 $O(s^2)$、通信量是 $O(s)$，所以序列越长、通信越容易被完全盖住！（注：Causal Mask 下为防负载不均，会采用 <strong>Zig-Zag 切分</strong>，把首尾短块和长块配对分给同一张卡）。</li></ul></li><li><p><strong>Expert Parallelism (EP，MoE 大模型核心)</strong>：</p>
+<ul><li>如 DeepSeek-V3（671B 总参，256 路由专家，每 token 仅激活 8 个），把不同专家分散放到不同卡上。</li><li>前向流：<code>Router 决定去向</code> → <strong><code>All-to-All</code> Dispatch</strong>（把 token 发到对应专家所在卡）→ <code>Grouped GEMM</code>（本地算专家 FFN）→ <strong><code>All-to-All</code> Combine</strong>（把结果发回原卡）。</li><li><p><strong>三大工程痛点</strong>：</p>
+<ol><li>跨机 <code>All-to-All</code> 带宽极其吃紧（需要限制每 token 最多发往的节点数，如 DeepSeek 的 Node-Limited Routing，并用通信计算重叠如 DualPipe）。</li><li>负载不均（热门专家过载，引发全集群等慢卡 Straggler；靠 Auxiliary-Loss-Free 动态偏置平衡）。</li><li>稀疏动态 Shape 导致传统 GEMM 效率低（需要 <strong>Grouped Matmul / GMM</strong> 融合算子）。</li></ol></li></ul></li></ol>
+<hr />
+<h3 id="step-6昇腾-mindspeed-集群训练的实战诊断与调优清单">Step 6：昇腾 MindSpeed 集群训练的实战诊断与调优清单</h3>
+<p>面试时问你“给你一个千卡昇腾集群跑 70B/MoE 训练，MFU（Model FLOPs Utilization）只有 25%，你怎么排查和提到 45%+？”——按这 5 步答：</p>
+<ol><li><strong>先算理论 MFU</strong>：单步模型有效计算量（Dense 模型经典近似）为 $6 \cdot \Phi \cdot B_{\text{global}} \cdot s$（前向 $2\Phi$，反向 $4\Phi$；开重计算则硬件多算约 $2\Phi$，但分母仍是理论有效计算量 $6\Phi$）：  $$\text{MFU} = \frac{6 \cdot \Phi \cdot B_{\text{global}} \cdot s}{\text{Step Time} \times N_{\text{NPU}} \times \text{Peak FLOPS}_{\text{NPU}}}$$</li><li><p><strong>拉 Profiling（昇腾 <code>msprof</code> / <code>torch_npu.profiler</code> + MindStudio Insight）看 Timeline 三大占比</strong>：</p>
+<ul><li><strong>Cube/Vector 计算占比低？</strong> 检查是否小算子太多、算子下发（Host Dispatch）出现大量空隙（Gap）→ 开启融合算子（Fused RMSNorm / RoPE / FlashAttention / SwiGLU）、检查 Dataloader/CPU 瓶颈。</li><li><strong>Communication（HCCL）暴露时间长、没被盖住？</strong> 检查并行策略是否违背拓扑（如 TP 跨机了！）、检查是否开启 <code>overlap_grad_reduce</code> / <code>overlap_param_gather</code> / 昇腾 <strong>MC2 融合算子</strong>、检查 RoCE 网卡是否有丢包重传（PFC 死锁/降速）。</li><li><strong>Bubble（空闲等待）占比高？</strong> 调大 Micro-batch 数 $M$、开 VPP（Interleaved 1F1B）或 DualPipe；若是 MoE，查是不是某些 Rank 出现严重负载不均或某张慢卡（降频/网络抖动）拖慢全集群（木桶效应）。</li></ul></li><li><strong>显存还剩很多？</strong> 说明你过度切分或过度重计算了！优先关掉全量 Recompute 改成 <strong>Selective Recompute（只重算便宜的 Attention/Norm，保留贵的 GEMM 输出）</strong>，或调大 Micro-batch size 提升算术强度。</li></ol>
+<hr />
+<h2 id="四实战案例二vllm-推理引擎技术全景深度拆解">四、实战案例二：vLLM 推理引擎技术全景深度拆解</h2>
+<p>如果说训练比的是<strong>吞吐（MFU）与稳定性</strong>，那么大模型推理比的就是 <strong>SLO 约束下的 Goodput（吞吐）与延迟（TTFT / TPOT）极限压榨</strong>。vLLM 是当前工业界最具代表性的开源 LLM Serving 引擎，并且已从经典 <strong>V0</strong> 全面演进到重构后的 <strong>V1 架构</strong>，同时通过 <strong><code>vllm-ascend</code></strong> 深度落地华为昇腾。</p>
+<h3 id="41-宏观全景vllm-v1-多进程执行架构">4.1 宏观全景：vLLM V1 多进程执行架构</h3>
+<blockquote><p>[!NOTE] <strong>为什么 vLLM 要从 V0 重构到 V1？</strong> V0 时代，调度器、Tokenizer、HTTP 处理和部分模型逻辑耦合严重，随着 Prefix Caching、Chunked Prefill、多模态、投机解码层层打补丁，<strong>Python CPU 调度开销竟然超过了 GPU 执行时间</strong>（尤其小模型/高并发 Decode 时，GPU 频繁空等 CPU）。<strong>V1 彻底推倒重来，做成“零额外开销、极简统一调度、进程彻底隔离”的现代引擎。</strong></p></blockquote>
+<pre><code class="language-mermaid">flowchart LR
+    Client[&quot;客户端请求 (OpenAI API)&quot;] --&gt; API[&quot;API Server 进程&lt;br/&gt;HTTP / Tokenize / Detokenize / Stream&quot;]
+    API &lt;--&gt;|&quot;ZeroMQ IPC (异步非阻塞)&quot;| EC[&quot;EngineCore 进程 (核心大脑)&lt;br/&gt;Unified Scheduler + KV Cache Manager (BlockPool)&quot;]
+    EC --&gt;|&quot;调度指令 (SHM / Broadcast)&quot;| W0[&quot;Worker 0 (GPU/NPU 0)&lt;br/&gt;ModelRunner + Piecewise Graph&quot;]
+    EC --&gt;|&quot;调度指令 (SHM / Broadcast)&quot;| W1[&quot;Worker 1 (GPU/NPU 1)&lt;br/&gt;ModelRunner + Piecewise Graph&quot;]
+    W0 &lt;--&gt;|&quot;NCCL / HCCL (TP AllReduce)&quot;| W1
+    W0 --&gt;|&quot;采样后的 Token IDs&quot;| EC</code></pre>
+<p><strong>一条请求在 vLLM V1 里的完整生命闭环</strong>：</p>
+<ol><li><strong>API Server 进程</strong>：接收 HTTP 请求 → Tokenize 成 <code>token_ids</code> → 通过 ZMQ 发给 <code>EngineCore</code>（完全不抢占 <code>EngineCore</code> 的 Python GIL！）。</li><li><p><strong><code>EngineCore</code> 进程（tight loop）</strong>：</p>
+<ul><li><code>Prefix Lookup</code>：查 Hash 表，看前缀 KV Block 是否已在显存池里命中。</li><li><code>Schedule</code>：按统一的 <strong>Token Budget</strong> 决定本轮 Step 要跑哪些请求、每个请求跑多少个 Token，分配物理 KV Block。</li><li><code>Execute</code>：把极简的 <code>SchedulerOutput</code>（仅发送增量 diff，减少跨进程序列化开销！）发给各个 Worker；并且 <strong>Async Scheduling</strong> 允许 CPU 在等 GPU/NPU 算第 $t$ 步时，就已经提前排好第 $t+1$ 步的调度计划！</li></ul></li><li><p><strong>Worker 进程（ModelRunner）</strong>：</p>
+<ul><li>将本轮所有请求的输入 token <strong>拍平成 1D 张量</strong>，构造 Attention Metadata（<code>slot_mapping</code>、<code>block_tables</code>、<code>seq_lens</code>）。</li><li>跑前向（Piecewise CUDA Graph / 昇腾 ACLGraph + PagedAttention / FlashAttention）。</li><li>执行采样（Top-k / Top-p / Temperature），把新生成的 Token ID 传回 <code>EngineCore</code> → ZMQ 推回 API Server 增量 Detokenize 并 SSE 流式返回用户。</li></ul></li></ol>
+<hr />
+<h3 id="42-核心技术-1pagedattention-与-blocktable彻底消灭-kv-显存碎片">4.2 核心技术 1：PagedAttention 与 BlockTable（彻底消灭 KV 显存碎片）</h3>
+<h4 id="为什么传统框架显存利用率不到-40">为什么传统框架显存利用率不到 40%？</h4>
+<p>假设模型最大上下文 <code>max_model_len = 4096</code>，请求 A 实际只生成了 200 token，传统系统必须提前按 4096 连续预分配 KV Cache：</p>
+<ol><li><strong>内部碎片</strong>：给未来的 token 提前占了坑（3896 个坑白占着，别人不能用）。</li><li><strong>外部碎片</strong>：不同请求释放后留下东一块西一块的空洞，凑不出大块连续显存。</li></ol>
+<h4 id="pagedattention-的精妙设计类比-os-虚拟内存分页">PagedAttention 的精妙设计（类比 OS 虚拟内存分页）</h4>
+<p>vLLM 启动时先用一次 Dummy Run 探测峰值激活显存，把剩余的 <strong>90% 空闲显存（<code>gpu_memory_utilization=0.9</code>）一次性预分配成一个巨大的全局连续显存池（KV Cache Pool）</strong>，切成成千上万个固定大小的 <strong>Physical Block</strong>（默认 <code>block_size = 16</code> tokens）。</p>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph ReqA[&quot;请求 A 的逻辑视图 (Logical Blocks)&quot;]
+        LA0[&quot;Block 0: tokens 0..15&quot;]
+        LA1[&quot;Block 1: tokens 16..31&quot;]
+        LA2[&quot;Block 2: tokens 32..36 (已用5/16)&quot;]
+    end
+    subgraph BT[&quot;Block Table (页表)&quot;]
+        M0[&quot;0 -&gt; Phys #7&quot;]
+        M1[&quot;1 -&gt; Phys #1&quot;]
+        M2[&quot;2 -&gt; Phys #14&quot;]
+    end
+    subgraph Pool[&quot;全局物理显存池 (Physical KV Blocks)&quot;]
+        P1[&quot;Phys #1 (Req A-1)&quot;]
+        P7[&quot;Phys #7 (Req A-0, 共享前缀 Ref=2)&quot;]
+        P14[&quot;Phys #14 (Req A-2)&quot;]
+    end
+    LA0 --&gt; M0 --&gt; P7
+    LA1 --&gt; M1 --&gt; P1
+    LA2 --&gt; M2 --&gt; P14</code></pre>
+<ul><li><p><strong>单 Block 显存精确手算（面试高频考题！）</strong>： 以 <strong>Llama-3-70B</strong> 为例（$L=80$ 层，GQA $n_{\text{kv}} = 8$ 个 KV Head，每个 Head 维度 $d = 128$，BF16 每元素 2 字节）：</p>
+<ul><li><strong>单个 Token 的 KV Cache 大小</strong>： $$2\text{ (K和V)} \times L \times n_{\text{kv}} \times d \times 2\text{ Bytes} = 2 \times 80 \times 8 \times 128 \times 2 = 327{,}680\text{ Bytes} = \mathbf{320\text{ KB/token}}$$</li><li><strong>1 个 Physical Block（16 tokens）</strong>：$16 \times 320\text{ KB} = \mathbf{5\text{ MB}}$。</li><li><strong>对比无 GQA（MHA, $n_{\text{kv}}=64$）</strong>：会大 8 倍（2.5 MB/token）！这就是为什么 GQA 和 DeepSeek <strong>MLA（低秩压缩潜向量，KV 压到原来的 ~1/10~1/20）</strong> 是推理大吞吐的命脉！</li></ul></li><li><p><strong>内核怎么算非连续内存上的 Attention？</strong></p>
+<ul><li>写 KV 时：通过 <code>slot_mapping</code> 数组（长度等于当前 batch 的 token 总数），直接把第 $i$ 个 token 的 K/V 写到对应物理块内的槽位 <code>phys_block_id * block_size + block_offset</code>。</li><li>读 KV 做 Attention 时：PagedAttention / FlashAttention-Paged Kernel 根据该请求的 <code>block_tables[req_id][logical_blk]</code> 查表拿到物理块地址，<strong>以 Block 为粒度循环搬进 SRAM/UB 做 Tiling + Online Softmax</strong>！</li></ul></li><li><p><strong>免费衍生能力：Copy-on-Write (CoW)</strong></p>
+<ul><li>当做 Beam Search 或 Parallel Sampling（同一条 Prompt 生成 $N$ 条回答）时，所有候选分支的逻辑块直接指向<strong>同一个物理块</strong>（<code>ref_count += 1</code>），只有当某分支要往最后一个未满的共享块里追加新 token 时，才触发一次单块拷贝并修改页表。</li></ul></li><li><strong>碎片率</strong>：每条序列最多只浪费最后一个未填满的 Block，理论显存浪费压到 <strong>&lt; 4%</strong>！</li></ul>
+<hr />
+<h3 id="43-核心技术-2continuous-batching-与-1d-ragged-tensor-拍平">4.3 核心技术 2：Continuous Batching 与 1D Ragged Tensor 拍平</h3>
+<ul><li><strong>Static Batching 的痛点</strong>：一个 Batch 里 4 条请求，3 条生成 20 个字就结束了，第 4 条要写 2000 字长文，前面 3 个槽位只能干等，算力和显存白白闲置。</li><li><strong>Continuous Batching（Iteration-Level Scheduling）</strong>：调度粒度从“请求级”细化到 <strong>“单步 Forward（Iteration）级”</strong>。第 20 步结束时那 3 条请求立刻退出并释放 KV 物理块，第 21 步立刻塞入 3 条新请求！</li><li><p><strong>面试官最爱追问的工程细节：“不同请求长度不一样（有的 Prefill 512 token，有的 Decode 1 token），怎么拼成一个 Batch 喂进模型而不靠 Padding 浪费算力？”</strong></p>
+<ul><li><strong>答案：1D Ragged Tensor（变长拍平）</strong>！</li><li>假设本轮有 Req1（Prefill 512 tokens）、Req2（Decode 1 token）、Req3（Decode 1 token）。vLLM <strong>不会</strong> Pad 成 <code>[3, 512]</code>！而是直接把它们拼成一个一维 token 序列 <code>input_ids</code> 形状为 <code>[514]</code>，经过 Embedding 后变成 <code>[514, hidden_dim]</code>。</li><li>对于 <strong>RMSNorm、QKV Projection、RoPE、FFN、O Projection</strong> 这些逐 token 独立的层，它们根本不在乎这 514 个 token 属于哪条请求，直接做一次超高效率的大矩阵乘 <code>[514, h] × [h, 4h]</code>！</li><li>只有到了 <strong>Attention 层</strong>，才通过元数据 <code>cu_seqlens</code>（前缀和边界 <code>[0, 512, 513, 514]</code>）和 <code>block_tables</code> 告诉 Attention Kernel 哪些 token 彼此可见，各算各的互不干扰！</li></ul></li></ul>
+<hr />
+<h3 id="44-核心技术-3chunked-prefill--v1-统一-token-budget-调度器">4.4 核心技术 3：Chunked Prefill + V1 统一 Token-Budget 调度器</h3>
+<h4 id="为什么光有-continuous-batching-还会出事故">为什么光有 Continuous Batching 还会出事故？</h4>
+<p>假设此时有 50 个用户正在流畅地看打字机输出（Decode，每步只需 15ms），突然闯进来一个用户扔了一篇 16K 字的 PDF（Prefill 需要 800ms）。</p>
+<ul><li>如果 <strong>Prefill 优先</strong>：50 个用户的屏幕会突然卡死 800ms（<strong>ITL/TPOT 剧烈抖动，违背延迟 SLO</strong>）。</li><li>如果 <strong>Decode 优先</strong>：新来的长文本请求要等半天才能吐出第一个字（<strong>TTFT 爆炸 / 饥饿</strong>）。</li></ul>
+<h4 id="解法chunked-prefill分块预填充-混批搭便车piggybacking">解法：Chunked Prefill（分块预填充）+ 混批搭便车（Piggybacking）</h4>
+<p>设定每步最大计算 Token 预算（例如 <code>max_num_batched_tokens = 2048</code>）：</p>
+<ol><li>正在 Decode 的 50 个请求每人拿 1 个 token 预算（共占 50 个）。</li><li>剩下的 <code>2048 - 50 = 1998</code> 个预算，分给那个 16K 的长 Prefill 请求，把它切成 <strong>Chunk 1（0..1997）</strong>，和 50 个 Decode token <strong>拼在同一次 Forward 里一起算</strong>！</li><li><p><strong>双赢的物理本质（回到 Roofline！）</strong>：</p>
+<ul><li>原本 50 个 Decode token 的线性层算术强度只有 50，属于严重的 Memory-bound，权重从 HBM 读出来一次只算了 50 行，<strong>算力大部分浪费了</strong>。</li><li>现在顺手“搭便车”把 1998 个 Prefill token 拼进来，权重同样只从 HBM 读一次，却一口气算了 2048 行，<strong>几乎不怎么增加单步延迟就白嫖出了巨量 Prefill 算力</strong>，同时稳住了 50 个用户的 ITL！</li></ul></li></ol>
+<h4 id="vllm-v1-调度器的神级简化">vLLM V1 调度器的神级简化</h4>
+<p>在 V1 中，引擎彻底不再区分“这是一轮 Prefill 还是 Decode”！调度器对每个请求只维护两个整数：<code>num_computed_tokens</code> 和 <code>num_prompt_tokens + num_output_tokens</code>，每轮调度只输出一个极简字典：</p>
+<pre><code class="language-python">num_scheduled_tokens = {
+    &quot;req_1&quot;: 1,     # 正在 Decode，本轮算 1 个 token
+    &quot;req_2&quot;: 1,     # 正在 Decode，本轮算 1 个 token
+    &quot;req_3&quot;: 512,   # 新来长 Prompt 的一个 Chunk，本轮算 512 个 token
+}</code></pre>
+<p><strong>如果显存耗尽触发抢占（Preemption）怎么办？</strong></p>
+<ul><li>V0 支持两种抢占：<code>Swap</code>（把 KV 通过 PCIe 拷到 CPU 内存）和 <code>Recompute</code>（直接丢弃 KV，以后重算）。</li><li><strong>V1 默认采用 Recompute</strong>：因为在现代高算力卡 + Chunked Prefill 下，PCIe 带宽往往成了瓶颈且代码极其复杂；直接释放物理块、等有空间再按 Chunk 重算不仅更简单，综合吞吐往往更高！</li></ul>
+<hr />
+<h3 id="45-核心技术-4automatic-prefix-cachingapc-自动前缀缓存">4.5 核心技术 4：Automatic Prefix Caching（APC 自动前缀缓存）</h3>
+<p>多轮对话、System Prompt、RAG 共同文档、Agent 循环调用中，大量请求共享极长前缀。如果每次重算 Prefill，TTFT 和算力都极其浪费。</p>
+<ul><li><p><strong>如何保证匹配绝对准确？—— 链式哈希（Hash Chaining）</strong> 每个填满的 KV Block（如 16 tokens）的 Key 不是单块哈希，而是把前一个块的哈希拼进来： $$\text{hash}(B_k) = \text{Hash}\Big(\text{hash}(B_{k-1}),\; \text{tokens}[16k : 16(k+1)],\; \text{LoRA\_id / MM\_hash}\Big)$$</p>
+<blockquote><p>为什么必须链式？因为因果注意力下，第 $k$ 个块的 K/V 取决于<strong>前面所有 0..$k-1$ 块的上下文</strong>！哪怕第 10 块文字一样，只要第 1 块不同，它的 KV 值就完全不同。</p></blockquote></li><li><p><strong>零拷贝淘汰机制（RefCount + LRU + Lazy Eviction）</strong>：</p>
+<ul><li>请求结束释放物理块时，<strong>并不擦除显存内容</strong>，只把该物理块的 <code>ref_count</code> 减到 <code>0</code>，然后挂到全局 <strong>Free Queue（按 LRU 排序的双向链表）</strong> 尾部，同时保留哈希表里的映射！</li><li>如果新请求在它被覆盖前到来且命中了哈希，只需 <code>ref_count += 1</code> 并从 Free Queue 摘出来——<strong>0ms 瞬间复活，直接跳过 Prefill</strong>！</li><li>如果显存紧缺需要分配新块，就从 Free Queue 头部摘下最久未用的块，顺手删掉它旧的哈希表项（Lazy Eviction）。</li></ul></li><li><strong>V1 的“零开销”工程细节</strong>：所有查找和 LRU 维护都是 $O(1)$ 数据结构，因此即便命中率为 0%，CPU 开销也几乎可忽略，V1 默认全局开启。</li></ul>
+<hr />
+<h3 id="46-核心技术-5消灭-pythonlaunch-瓶颈torchcompile--piecewise-cuda-graph昇腾-aclgraph">4.6 核心技术 5：消灭 Python/Launch 瓶颈——<code>torch.compile</code> + Piecewise CUDA Graph（昇腾 ACLGraph）</h3>
+<ul><li><strong>问题根源</strong>：Decode 阶段（尤其小 Batch + 小/中等模型）单次 GPU Kernel 实际运行可能只有 <strong>10~30 微秒</strong>，但 Python 逐行调用 PyTorch 算子下发（Kernel Launch）一次就要 <strong>10~20 微秒</strong>！结果就是 <strong>CPU Bound</strong>，GPU 跑一会歇一会。</li><li><p><strong>传统 CUDA Graph 的死穴</strong>：CUDA Graph 要求把整段算子流提前“录”成一个静态执行图，之后 CPU 只需 1 次 Launch 就能回放整张图。但大模型推理里：</p>
+<ol><li>每次 Batch 的 <code>num_tokens</code> 在变（可通过分桶 Padding 到预设尺寸如 <code>[1, 2, 4, 8, 16, ..., 512]</code> 解决）。</li><li><strong>Attention 算子极其动态</strong>（每条请求的上下文长度、Block Table 都在变，很多 FlashAttention / Chunked Prefill 变体无法直接完整录进静态 Graph）。</li></ol></li><li><p><strong>vLLM V1 的终极方案：<code>torch.compile</code> + Piecewise CUDA Graph</strong>：</p>
+<ol><li>先用 <code>torch.compile</code>（TorchDynamo + Inductor）把相邻小算子（如 RMSNorm + Residual Add + Quantization）自动融合成大算子。</li><li><p><strong>按 Attention 层把计算图“切段（Piecewise）”</strong>：</p>
+<ul><li>两个 Attention 之间的静态算子块（O_Proj → Residual → RMSNorm → FFN → Residual → RMSNorm → QKV_Proj）完全只依赖 <code>total_num_tokens</code>，<strong>全部录成静态 CUDA Graph</strong>！</li><li>遇到动态的 <strong>Attention 层</strong> 时，跳出静态图，用动态 Eager Kernel 算完，再无缝跳进下一段静态 Graph！</li></ul></li><li><strong>映射到华为昇腾</strong>：在 <code>vllm-ascend</code> 中，这正是通过 <strong>ACLGraph（昇腾静态图捕获回放）</strong> 配合 CANN 自定义融合大算子（如 <code>npu_fused_infer_attention_score</code> / <code>npu_add_rms_norm</code>）来实现的！因为 NPU 对 Host 侧下发延迟比 GPU 更敏感，<strong>开启 ACLGraph 往往能直接带来 30%~100% 的 Decode 端到端加速</strong>！</li></ol></li></ul>
+<hr />
+<h3 id="47-核心技术-6quantization-与-speculative-decoding硬刚显存带宽墙">4.7 核心技术 6：Quantization 与 Speculative Decoding（硬刚显存带宽墙）</h3>
+<ul><li><strong>量化（Quantization）</strong>：Decode 受限于 HBM 搬权重，把权重从 FP16（16-bit）压到 <strong>W8A8（INT8 / FP8）</strong> 或 <strong>W4A16（AWQ / GPTQ）</strong>，单步搬运字节数直接砍半甚至砍成 1/4，理论上 Decode 速度直接翻倍~4 倍！（详细量化算法见本地 <a href="docs/tutorials/quantization_tutorial.html">quantization_tutorial.html</a>）。</li><li><p><strong>投机解码（Speculative Decoding / EAGLE / DeepSeek MTP）</strong>：</p>
+<ul><li><strong>第一性原理</strong>：Decode 时 <code>batch=1</code>（算 1 个 token）和 <code>batch=5</code>（并行验证 5 个候选 token）搬运的权重字节数<strong>完全一样</strong>，耗时几乎相同！</li><li>用一个极小的 Draft Model（或挂在最后一层 Hidden State 上的轻量级 <strong>EAGLE / MTP Head</strong>）快速草拟 $K$ 个 token，再让大模型 <strong>1 次前向并行验证</strong>这 $K+1$ 个位置，用拒绝采样保证<strong>输出分布数学上严格无损</strong>！平均每次大模型前向能一口气吐出 2~4 个 token，极大降低 TPOT！</li></ul></li></ul>
+<hr />
+<h3 id="48-核心技术-7从单机到超节点pd-分离vllm-ascend-与-cloudmatrix384">4.8 核心技术 7：从单机到超节点——PD 分离、<code>vllm-ascend</code> 与 CloudMatrix384</h3>
+<h4 id="1-为什么超大规模必须做-pd-分离prefill-decode-disaggregation">1. 为什么超大规模必须做 PD 分离（Prefill-Decode Disaggregation）？</h4>
+<p>把 Prefill（算力密集型，追求吞吐与 TTFT）和 Decode（带宽/显存密集型，追求低 TPOT）死绑在同一张卡上，永远存在资源干扰和并行策略冲突（例如 Prefill 喜欢小 TP/高并发，而 MoE 的 Decode 喜欢超大 EP 让每个专家权重独占 HBM 减少搬运！）。</p>
+<ul><li><strong>做法</strong>：物理拆分成 <strong>P 节点集群</strong> 和 <strong>D 节点集群</strong>。P 节点算完 Prompt 生成 KV Cache 后，通过高速网络（RDMA / NIXL / 华为 UB XCCL）<strong>直写（KV Transfer）</strong>到 D 节点的显存池中，D 节点接管后续所有 Decode！</li><li><strong>Break-even 条件（面试加分点！）</strong>：PD 分离并非无条件加速！必须满足 <strong>KV 传输耗时 &lt; 混部干扰省下的时间</strong>，并且靠层间流水（算完第 $l$ 层 KV 立刻异步发走，不等全模型算完）把传输藏在 Prefill 计算后面。</li></ul>
+<h4 id="2-vllm-ascend-是如何让-vllm-跑在华为昇腾上的必看插件机制">2. <code>vllm-ascend</code> 是如何让 vLLM 跑在华为昇腾上的？（必看插件机制）</h4>
+<p>vLLM 社区为了不让主仓被各种芯片的 <code>if npu / if tpu</code> 污染，设计了 <strong>Hardware Pluggable Architecture（RFC 硬件插件机制）</strong>：</p>
+<ul><li><p><code>vllm-ascend</code> 作为独立包安装，通过 Python <code>entry_points</code> 注册 <code>AscendPlatform</code>：</p>
+<ol><li><strong>Platform 层</strong>：拦截设备探测、内存查询、分布式后端选择（把 <code>nccl</code> 切换为 <code>hccl</code>）。</li><li><strong>Worker &amp; ModelRunner 层</strong>：接管 <code>torch_npu</code> 初始化、KV Cache 显存布局适配（NPU 某些算子偏好 <strong>NZ 分形格式</strong> 或特定对齐以打满 Cube/Vector 带宽）、以及 <strong>ACLGraph 分段图捕获</strong>。</li><li><strong>Attention Backend &amp; Custom Ops 层</strong>：把 FlashAttention / PagedAttention 替换为 CANN 高性能融合算子（<code>torch_npu._npu_paged_attention</code> / <code>npu_fused_infer_attention_score</code> / MLA 专用融合算子 / MoE Grouped Matmul），把量化替换为昇腾 W8A8 / W4A8 算子。</li><li><strong>PD 分离与大 EP 扩展</strong>：对接华为 <strong>Mooncake / LLM-DataDist / HCCL / XCCL</strong> 做跨机 KV Cache 传输与大规模专家并行。</li></ol></li></ul>
+<h4 id="3-昇腾面试终极亮点cloudmatrix384--xdeepserve-到底牛在哪">3. 昇腾面试终极亮点：CloudMatrix384 + xDeepServe 到底牛在哪？</h4>
+<p>结合前文提到的两篇 2025 华为官方论文（arXiv:2506.12708 &amp; 2508.02520）：</p>
+<ul><li><strong>硬件破局</strong>：单颗 910C 对比单颗 B200 仍有代差，华为用<strong>系统工程以网强算</strong>——通过 <strong>Unified Bus (UB)</strong> 把 <strong>384 颗 910C + 192 颗鲲鹏 CPU</strong> 拉成一张全对等的高速互联超节点（Scale-up 域比 NVL72 的 72 卡大 5 倍多！）。</li><li><p><strong>推理架构红利</strong>：</p>
+<ul><li>可以给 DeepSeek-R1（256 路由专家）直接开出 <strong>EP320（甚至每个专家独占 1 张 NPU Die！）</strong>，外加动态冗余专家拷贝（热门专家多放几份副本），彻底消除 MoE Decode 时的权重重复读取和负载不均！</li><li>基于 UB 内存语义通信（<strong>XCCL</strong>），PD 分离的 KV 传输以及 Attention-MoE 分离（<strong>xDeepServe / Transformerless</strong>）延迟降到微秒级，跨卡访问全局 DRAM 池做 Prefix Cache 成为现实！</li></ul></li></ul>
+<hr />
+<h2 id="五4-周学习与华为昇腾面试冲刺路线">五、4 周学习与华为昇腾面试冲刺路线</h2>
+<h3 id="周计划理论--源码--手算三线并进">周计划（理论 + 源码 + 手算三线并进）</h3>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>核心目标</th><th>每日实操动作</th></tr></thead><tbody><tr><td><strong>第 1 周：硬件直觉 + 分布式训练底盘</strong></td><td>吃透 Roofline、集合通信、5D 并行</td><td>1. 精读《How to Scale Your Model》前 4 章 + 本地 <a href="docs/tutorials/distributed_training_tutorial.html">distributed_training_tutorial.html</a>&lt;br/&gt;2. 亲手默推 70B Dense 与 MoE 在不同并行配置下的显存/通信量公式</td></tr><tr><td><strong>第 2 周：vLLM 源码与推理引擎闭环</strong></td><td>真正看懂一个生产级引擎怎么写</td><td>1. 结合本地 <a href="docs/tutorials/llm_inference_serving_tutorial.html">llm_inference_serving_tutorial.html</a> 与本文第四章&lt;br/&gt;2. <strong>Clone <code>vllm</code> 源码重点读 4 个文件</strong>：<code>v1/core/sched/scheduler.py</code>、<code>v1/core/kv_cache_manager.py</code>、<code>v1/engine/core.py</code>、<code>v1/worker/gpu_model_runner.py</code></td></tr><tr><td><strong>第 3 周：华为昇腾软硬件栈专项突破</strong></td><td>建立“昇腾原生”视角</td><td>1. 读 <code>vllm-project/vllm-ascend</code> 的设计文档与 <code>NPUModelRunner</code> / <code>AscendAttentionBackend</code> 源码&lt;br/&gt;2. 读昇腾 CANN &amp; Ascend C 架构文档（理解 AIC/AIV 1:2、GM→L1→L0/UB、TQue 流水线）&lt;br/&gt;3. 精读 CloudMatrix384（arXiv:2506.12708）与 <code>MindSpeed</code> 特性文档（MC2、DualPipe）</td></tr><tr><td><strong>第 4 周：模拟拷打 + 手撕算子/算法</strong></td><td>把知识变成面试场上的碾压级表达</td><td>1. 白板演练下面的 8 道高频连环追问&lt;br/&gt;2. 手写简化版代码：Mini PagedAttention BlockAllocator、Online Softmax、Ring AllReduce 逻辑、1D Ragged Batch Scheduler</td></tr></tbody></table></div>
+<hr />
+<h3 id="华为昇腾-ai-infra-高频面试连环追问清单自检验收">华为昇腾 AI Infra 高频面试“连环追问”清单（自检验收）</h3>
+<blockquote><p>[!TIP] 真正掌握的标准不是“听过概念”，而是能按 <strong>“结论 → 第一性原理/公式 → 工程取舍 → 昇腾/vLLM 真实落地”</strong> 四步扛住面试官 3 轮以上深挖：</p></blockquote>
+<ol><li><strong>【显存与并行手算】</strong> 给你 64 张 64GB 昇腾 910B（8 机 × 8 卡），要训练 Llama-3-70B（<code>seq_len=8192</code>），你如何选 DP / TP / PP / SP / ZeRO / Recompute 的组合？请现场算一遍每张卡的静态显存、激活显存和每层通信量。</li><li><strong>【流水线演进】</strong> GPipe、1F1B、Interleaved 1F1B、Zero-Bubble、DualPipe 各自优化了什么指标？付出了什么代价？DualPipe 为什么特别契合 MoE 模型？</li><li><strong>【昇腾硬件微架构】</strong> 昇腾 910B/910C 的达芬奇架构和 NVIDIA GPU SM 最大的区别是什么？AIC 和 AIV 分离（1:2）给写 FlashAttention 这类融合算子带来了什么挑战，怎么用 CV 流水和 Double Buffer 解决？</li><li><strong>【vLLM 内存管理】</strong> PagedAttention 的 BlockTable 是如何工作的？<code>block_size</code> 设太大或太小（比如 4 vs 128）分别有什么坏处？Prefix Caching 为什么要做链式哈希？如果请求全命中 Prefix Cache，第一个输出 token 是怎么生成的？（提示：没有最后一层的 logits，必须重算最后 1 个 token！）</li><li><strong>【vLLM 调度与 V1 重构】</strong> 解释 Chunked Prefill 为什么能在提升吞吐的同时降低 Decode 的 TPOT 抖动？vLLM V1 相比 V0 做了哪些最核心的架构精简？为什么 V1 要用 Piecewise CUDA Graph（昇腾上是 ACLGraph）而不是全图 Graph？</li><li><strong>【MoE 与超节点推理】</strong> 为什么说 MoE 推理（如 DeepSeek-R1 671B）天然适合 <strong>PD 分离 + 超大 EP</strong>？华为 CloudMatrix384 是如何利用 UB 总线把这一点做到极致的？如果某个专家突然成为热点导致长尾延迟，系统层怎么缓解？（提示：动态冗余专家副本 EPLB + 负载均衡调度）</li><li><strong>【性能调优排障】</strong> 线上推理服务突然出现 P99 延迟飙升（TTFT 和 TPOT 都变差），或者千卡训练 MFU 跌了一半，你怎么系统地分层定位？在昇腾上会看哪些工具和指标？（提示：区分排队时间 vs 服务时间；Profiling 看 Host Dispatch Gap、HCCL 暴露、慢卡/降频、KV Preemption 率）</li><li><strong>【跨硬件迁移坑点】</strong> 把一个在 NVIDIA GPU 上跑得很好的训练/推理脚本（如 PyTorch + vLLM）迁移到昇腾 NPU 上，通常会在哪 5 个地方掉性能或踩坑？（提示：隐式 Host-Device 同步、动态 Shape 导致频繁编译/图重捕获、小算子下发瓶颈、算子不支持回退 CPU、FP16/BF16 精度溢出与 HCCL 拓扑未对齐）</li></ol>
+
+<footer class="aris-footer">
+  <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/">ARIS in AI Offer</a> · <a href="https://github.com/wanshuiyin/ARIS-in-AI-Offer"><span class="l-cn">⭐ 点个 Star</span><span class="l-en">⭐ Star on GitHub</span></a><br>
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>ai_infra_ascend_vllm_guide.md</code> ·
+  SHA256 <code>0f744077436b</code> ·
+  generated at 2026-12-22 17:40 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+
+<!-- P0 polish: paper popover host (populated by IIFE below) -->
+<div id="cite-pop" hidden role="dialog" aria-labelledby="cite-pop-title">
+  <button class="cp-close" type="button" aria-label="Close">×</button>
+  <div class="cp-content"></div>
+</div>
+
+<!-- P0 polish: figure lightbox (native <dialog>, graceful fallback) -->
+<dialog class="lightbox" id="figure-lightbox" aria-label="Figure detail">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <figcaption></figcaption>
+  </div>
+</dialog>
+
+<!-- P0 polish: paper registry sidecar, embedded by render_html.py (--papers) -->
+<script>window.PAPER_REGISTRY = {};</script>
+
+<!-- P0 polish: interactive enhancements (TOC scrollspy, code-card auto-collapse,
+     paper popovers, figure lightbox, print-restore for <details>, blog-mode H2). -->
+<script>
+(function () {
+  "use strict";
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  // --- Feature 5: Print degradation fix ---------------------------------
+  // Force every <details> open during print, restore the pre-print state after.
+  var _stashOpen = [];
+  var _printing = false;
+  window.addEventListener("beforeprint", function () {
+    if (_printing) return;  // guard against multi-fire (Chrome print preview)
+    _printing = true;
+    _stashOpen = [];
+    document.querySelectorAll("details:not([open])").forEach(function (d) {
+      _stashOpen.push(d);
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    _stashOpen.forEach(function (d) { if (d.isConnected) d.open = false; });
+    _stashOpen = [];
+    _printing = false;
+  });
+
+  // --- Feature 3: TOC scrollspy -----------------------------------------
+  var tocLinks = [].slice.call(document.querySelectorAll("nav.toc a"));
+  var headings = tocLinks.map(function (a) {
+    var id = a.getAttribute("href").replace(/^#/, "");
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if (headings.length && typeof IntersectionObserver !== "undefined") {
+    var linkById = new Map();
+    headings.forEach(function (h, i) { linkById.set(h.id, tocLinks[i]); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (l) { l.classList.remove("active"); });
+        var lk = linkById.get(en.target.id);
+        if (lk) lk.classList.add("active");
+      });
+    }, { rootMargin: "-15% 0px -75% 0px" });
+    headings.forEach(function (h) { io.observe(h); });
+  }
+
+  // --- Feature 1: Long-code auto-collapse -------------------------------
+  var COLLAPSE_THRESHOLD = 30;
+
+  function wrapCodeCard(pre, openByDefault) {
+    if (!pre || pre.closest("details.code-card")) return;
+    var code = pre.querySelector("code");
+    if (!code) return;
+    var lines = code.textContent.replace(/\n+$/, "").split("\n").length;
+    var det = document.createElement("details");
+    det.className = "code-card";
+    det.open = openByDefault;
+    var sum = document.createElement("summary");
+    function updateSummary() {
+      sum.textContent = (det.open ? "▾ 收起代码 · " : "▸ 展开代码 · ") + lines + " 行";
+    }
+    updateSummary();
+    det.addEventListener("toggle", updateSummary);
+    pre.parentNode.insertBefore(det, pre);
+    det.appendChild(sum);
+    det.appendChild(pre);
+  }
+
+  // Honor explicit per-block flags first.
+  document.querySelectorAll("pre[data-collapse]").forEach(function (pre) {
+    var flag = pre.getAttribute("data-collapse");
+    if (flag === "collapsed") wrapCodeCard(pre, false);
+    // "open" → leave fully expanded, do not wrap.
+  });
+  // Then auto-wrap long unflagged blocks.
+  document.querySelectorAll("pre > code").forEach(function (code) {
+    var pre = code.closest("pre");
+    if (!pre || pre.closest("details") || pre.hasAttribute("data-collapse")) return;
+    var lines = code.textContent.replace(/\n+$/, "").split("\n").length;
+    if (lines >= COLLAPSE_THRESHOLD) wrapCodeCard(pre, false);
+  });
+
+  // --- Feature 10: Figure lightbox --------------------------------------
+  var lightbox = document.getElementById("figure-lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCap = lightbox.querySelector("figcaption");
+    var lbClose = lightbox.querySelector(".lb-close");
+    function openLightbox(srcImg) {
+      lbImg.src = srcImg.src;
+      lbImg.alt = srcImg.alt || "";
+      var cap = srcImg.closest("figure") ? srcImg.closest("figure").querySelector("figcaption") : null;
+      lbCap.textContent = cap ? cap.textContent : "";
+      lbCap.hidden = !cap;
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+      else lightbox.hidden = false;
+    }
+    function closeLightbox() {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.hidden = true;
+    }
+    document.querySelectorAll("main figure img, main > p > img").forEach(function (img) {
+      if (img.closest("dialog")) return;
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", function () { openLightbox(img); });
+    });
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+      // Backdrop click closes; clicks inside .lb-inner do not bubble here.
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  // --- Feature 2: Paper popover -----------------------------------------
+  var PAPERS = window.PAPER_REGISTRY || {};
+  var pop = document.getElementById("cite-pop");
+  var popContent = pop ? pop.querySelector(".cp-content") : null;
+  var popClose = pop ? pop.querySelector(".cp-close") : null;
+  var popTrigger = null;
+
+  function showPopover(el) {
+    var key = el.dataset.ref;
+    var info = PAPERS[key];
+    if (!info || !pop || !popContent) return;
+    popContent.innerHTML =
+      '<div class="cp-title" id="cite-pop-title">' + escapeHtml(info.title || key) + '</div>' +
+      (info.authors
+        ? '<div class="cp-meta">' + escapeHtml(info.authors) +
+            (info.date ? ' · ' + escapeHtml(info.date) : '') +
+            (info.inst ? ' · ' + escapeHtml(info.inst) : '') + '</div>'
+        : '') +
+      (info.key ? '<div class="cp-key">' + escapeHtml(info.key) + '</div>' : '') +
+      (info.arxiv
+        ? '<a class="cp-link" href="https://arxiv.org/abs/' + encodeURIComponent(info.arxiv) +
+          '" target="_blank" rel="noopener">arXiv ' + escapeHtml(info.arxiv) + ' ↗</a>'
+        : '');
+    var r = el.getBoundingClientRect();
+    pop.hidden = false;  // unhide first so offsetHeight is measurable
+    var margin = 16;
+    var popWidth = Math.min(360, Math.max(0, window.innerWidth - margin * 2));
+    var popHeight = Math.min(pop.offsetHeight || 200, Math.max(0, window.innerHeight - margin * 2));
+    pop.style.left = Math.max(margin, Math.min(r.left, window.innerWidth - popWidth - margin)) + "px";
+    pop.style.top = Math.max(margin, Math.min(r.bottom + 8, window.innerHeight - popHeight - margin)) + "px";
+    popTrigger = el;
+    if (popClose) popClose.focus();
+  }
+  function hidePopover() {
+    if (pop) pop.hidden = true;
+    if (popTrigger) popTrigger.focus();
+    popTrigger = null;
+  }
+  document.querySelectorAll("[data-ref]").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("click", function (e) { e.stopPropagation(); showPopover(el); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showPopover(el); }
+    });
+  });
+  if (popClose) popClose.addEventListener("click", hidePopover);
+  document.addEventListener("click", function (e) {
+    if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.matches("[data-ref]")) hidePopover();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && pop && !pop.hidden) hidePopover();
+  });
+
+  // --- Feature 7: Blog-mode active-H2 highlight (opt-in) ----------------
+  if (document.body.classList.contains("aris-blog")) {
+    var h2s = [].slice.call(document.querySelectorAll("main h2"));
+    if (h2s.length && typeof IntersectionObserver !== "undefined") {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            h2s.forEach(function (h) { h.classList.remove("aris-active-h2"); });
+            en.target.classList.add("aris-active-h2");
+          }
+        });
+      }, { rootMargin: "-15% 0px -75% 0px" });
+      h2s.forEach(function (h) { io2.observe(h); });
+    }
+
+    // --- Feature 8: Focus-dim reading mode (B1) + floating toggle (B2) +
+    //     ↑/↓ section nav (B4). Built only inside this .aris-blog guard, so
+    //     non-blog tutorials never construct it. Default OFF. While ON:
+    //     dims non-current sections (h3-granular), keeps the intro bright,
+    //     pauses F7's io2, and binds a scroll listener (removed on OFF — no
+    //     new *persistent* global hook). Restores everything on OFF / print.
+    var mainEl = document.querySelector("main");
+    if (mainEl) {
+      var focusBtn = document.createElement("button");
+      focusBtn.className = "aris-focus-toggle";
+      focusBtn.type = "button";
+      focusBtn.setAttribute("aria-pressed", "false");
+      focusBtn.textContent = "🎯 Focus";
+      document.body.appendChild(focusBtn);
+
+      var focusHint = document.createElement("div");
+      focusHint.className = "aris-focus-hint";
+      document.body.appendChild(focusHint);
+      var hintTimer = null;
+      var showFocusHint = function (msg) {
+        focusHint.textContent = msg;
+        focusHint.classList.add("show");
+        if (hintTimer) clearTimeout(hintTimer);
+        hintTimer = setTimeout(function () { focusHint.classList.remove("show"); }, 1600);
+      };
+
+      var focusKids = function () { return [].slice.call(mainEl.children); };
+      var headerIdxList = function (kids) {
+        var idxs = [];
+        kids.forEach(function (el, i) {
+          if (el.tagName === "H2" || el.tagName === "H3") idxs.push(i);
+        });
+        return idxs;
+      };
+      // Deterministic current-section pick (no IntersectionObserver): the
+      // header whose top is closest to but above the viewport's 40% line;
+      // fallback = first header still below the line; then first header.
+      var activeHeaderIdx = function (kids, headerIdxs) {
+        var best = -1, bestTop = -Infinity, lineY = window.innerHeight * 0.4;
+        headerIdxs.forEach(function (idx) {
+          var top = kids[idx].getBoundingClientRect().top;
+          if (top < lineY && top > bestTop) { bestTop = top; best = idx; }
+        });
+        if (best < 0) {
+          for (var i = 0; i < headerIdxs.length; i++) {
+            if (kids[headerIdxs[i]].getBoundingClientRect().top >= 0) { best = headerIdxs[i]; break; }
+          }
+          if (best < 0) best = headerIdxs[0];
+        }
+        return best;
+      };
+      var updateFocus = function () {
+        var kids = focusKids();
+        var headerIdxs = headerIdxList(kids);
+        if (!headerIdxs.length) {                 // no h2/h3 → keep all bright (never dim a headerless page)
+          kids.forEach(function (el) { el.classList.add("aris-in-focus"); });
+          return;
+        }
+        var best = activeHeaderIdx(kids, headerIdxs);
+        var next = kids.length;
+        for (var j = 0; j < headerIdxs.length; j++) {
+          if (headerIdxs[j] > best) { next = headerIdxs[j]; break; }
+        }
+        var introEnd = headerIdxs[0];  // header.hero + anything before first heading stays bright
+        kids.forEach(function (el, i) {
+          el.classList.toggle("aris-in-focus", (i < introEnd) || (i >= best && i < next));
+        });
+      };
+      var onFocusScroll = function () {
+        if (document.body.classList.contains("aris-focus-dim")) updateFocus();
+      };
+      var onFocusKeydown = function (e) {
+        var tg = e.target;
+        if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.tagName === "SELECT" || tg.isContentEditable)) return;
+        if (e.key === "Escape") {
+          var popEl = document.getElementById("cite-pop");
+          if (popEl && !popEl.hidden) return;     // an open popover handles Esc first
+          setFocus(false);
+          return;
+        }
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        e.preventDefault();
+        var heads = [].slice.call(document.querySelectorAll("main h2, main h3"));
+        if (!heads.length) return;
+        var cur = 0, bestDist = Infinity;
+        heads.forEach(function (h, i) {
+          var d = Math.abs(h.getBoundingClientRect().top - 80);
+          if (d < bestDist) { bestDist = d; cur = i; }
+        });
+        var ni = e.key === "ArrowDown" ? Math.min(cur + 1, heads.length - 1) : Math.max(cur - 1, 0);
+        heads[ni].scrollIntoView({ behavior: "smooth", block: "start" });
+        showFocusHint((ni + 1) + " / " + heads.length + "　" + heads[ni].textContent.trim().slice(0, 24));
+      };
+      var setFocus = function (on) {
+        document.body.classList.toggle("aris-focus-dim", on);
+        focusBtn.classList.toggle("on", on);
+        focusBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        focusBtn.textContent = on ? "🎯 Focus ON" : "🎯 Focus";
+        if (on) {
+          window.addEventListener("scroll", onFocusScroll, { passive: true });
+          document.addEventListener("keydown", onFocusKeydown, true);    // capture phase: see an open popover before its bubble Esc handler (also: bound only while ON, guardrail 2)
+          if (typeof io2 !== "undefined" && io2) io2.disconnect();        // pause F7
+          updateFocus();
+          showFocusHint("Focus 模式：↑ / ↓ 切换小节，Esc 退出");
+        } else {
+          window.removeEventListener("scroll", onFocusScroll);
+          document.removeEventListener("keydown", onFocusKeydown, true);
+          focusKids().forEach(function (el) { el.classList.remove("aris-in-focus"); });
+          if (typeof io2 !== "undefined" && io2) h2s.forEach(function (h) { io2.observe(h); });  // resume F7
+        }
+      };
+      focusBtn.addEventListener("click", function () {
+        setFocus(!document.body.classList.contains("aris-focus-dim"));
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

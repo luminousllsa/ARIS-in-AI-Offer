@@ -1,16 +1,21 @@
 # ARIS AI 秋招学习目录
 
-这份目录按“先打地基，再形成专项能力，最后面试输出”的依赖关系组织。**截至 2026-10-12，本地仓库包含 35 篇中英文成对的专题教程、5 篇中文项目与面试专项资料，以及 18 个教学 Python 脚本。** 专题教程通常包含 TL;DR、公式与直觉、实现或工程细节、对比与易错点，以及分级面试题（L1 / L2 / L3）。同名 `_en` 文件是英文版，`.review.json` 是审阅记录，不需要重复学习。本目录中的教程链接统一指向 `.html` 渲染版（点开即为网页），同名 `.md` 为 Markdown 源文件。
+这份目录按“先打地基，再形成专项能力，最后面试输出”的依赖关系组织。**截至 2026-12-23，本地仓库包含 35 篇中英文成对的专题教程、6 篇中文项目与面试专项资料、18 个教学 Python 脚本、4 篇长文专题博客（含 RSI 12 篇双语精读库与 6 个专题讨论），以及 5 份个人求职/申博资料。** 专题教程通常包含 TL;DR、公式与直觉、实现或工程细节、对比与易错点，以及分级面试题（L1 / L2 / L3）。同名 `_en` 文件是英文版，`.review.json` 是审阅记录，不需要重复学习。本目录中的教程、博客与代码链接统一指向 `.html` 渲染版（点开即为网页），同名 `.md` / `.py` 为源文件。
 
-本次同步新增的重点是 **Modern Diffusion Post-Training** 和 **World Models**，分别接在 Flow Matching / 传统扩散后训练，以及 VLM / Agent / RL 基础之后。量化、3D 生成和图像生成教程也有更新，已学过时可优先回看 QAT、前馈重建与经典 DiT 的实现部分。
+本次同步（2026-12-23）新增两块重点内容：
+1. **RSI（递归自我改进）作为基础建设** — 上游重磅双语长文 [RSI 为什么应当被视作基础建设？](docs/blogs/rsi_as_infrastructure.html)（28 页交互图表演示）与配套的 [12 篇论文/项目双语精读库](docs/blogs/rsi/index.html)，沿 **Harness → AutoData → AutoTraining → AutoInfra** 拆解 AI 如何参与下一代模型的数据、训练与推理内核研发。
+2. **AI Infra 系统学习路线（华为昇腾 / vLLM 专项）** — 新增本地指南 [AI Infra 系统学习路线与实战拆解指南](ai_infra_ascend_vllm_guide.html)，系统衔接 Roofline 硬件直觉、NVIDIA vs 昇腾全栈对照、5D 并行与 MindSpeed、vLLM V1 / `vllm-ascend` / CloudMatrix384 拆解及 4 周面试冲刺清单。
+
+> 💡 **快速检索卡片页**：如果想按关键词搜索、中/EN 切换或在本机勾选“已读”，也可以直接打开仓库内置总览页 [全部教程卡片索引（docs/index.html）](docs/index.html)。
 
 ## 专项资料入口
 
 1. [DouyinVL 项目指南](docs/tutorials/douyinvl_tutorial.html) — 从开源基座到抖音域 VLM，覆盖数据、CPT、后训练、Caption、稳定性排障与面试表达。
 2. [CPT 数据自动配比与课程学习](docs/tutorials/cpt_auto_mixing_curriculum_tutorial.html) — 基于 278 个多模态数据源，拆解 L0–L5 分桶、桶间重配、逐 token 调度、消融实验与质量门禁。
-3. [鞠少波秋招简历知识地图](docs/tutorials/resume_interview_knowledge_map.html) — 按“是什么、为什么、怎么做、如何验证、局限、个人贡献”系统拆解简历技术点。
-4. [最新开源 LLM 技术报告教程](docs/tutorials/open_llm_tech_reports_tutorial.html) — 跟踪近期代表性开源模型的架构、训练与工程要点。
+3. [鞠少波秋招简历知识地图](docs/tutorials/resume_interview_knowledge_map.html) — 按“是什么、为什么、怎么做、如何验证、局限、个人贡献”系统拆解简历技术点与 90 道追问。
+4. [最新开源 LLM 技术报告教程](docs/tutorials/open_llm_tech_reports_tutorial.html) — 跟踪近期代表性开源模型（Kimi-K3 / DeepSeek-V4 / Qwen3.5–3.6 / LongCat-2.0）的架构、训练与工程要点。
 5. [LeetCode HOT 100 一天速记](docs/tutorials/leetcode_hot_100_tutorial.html) — 15 个母模板、100 题思路与 Python 代码、常用公式，以及最后一小时的 24 题默写清单。
+6. [AI Infra 系统学习路线与实战拆解指南（昇腾 / vLLM）](ai_infra_ascend_vllm_guide.html) — 覆盖全球 AI Infra 权威资料、NVIDIA vs 昇腾软硬件栈对照、5D 分布式训练与 MindSpeed、vLLM V1 / `vllm-ascend` / CloudMatrix384 深度拆解及高频连环追问。
 
 ## 0. 怎么使用这套资料
 
@@ -47,7 +52,7 @@
 5. [Reasoning Models](docs/tutorials/reasoning_models_tutorial.html) — o1/R1、test-time compute、PRM、推理训练与验证。
 6. [LLM On-Policy Distillation](docs/tutorials/llm_opd_tutorial.html) — MiniLLM、GKD、on-policy 数据分布与蒸馏。
 
-核心面试链路：`SFT → reward/preference data → RM 或直接偏好目标 → policy update → KL/稳定性约束 → offline/online evaluation`。
+核心面试链路：`SFT → reward/preference data → RM 或直接偏好目标 → policy update → KL/稳定性约束 → offline/online evaluation`。进阶可接第 9 节的 **AutoSFT / AutoRL / AutoData** 精读笔记。
 
 ## 3. LLM 架构、长上下文与训练系统方向
 
@@ -63,6 +68,7 @@
 2. [Quantization](docs/tutorials/quantization_tutorial.html) — PTQ / QAT、GPTQ、AWQ、SmoothQuant、PACT / LSQ、FP8/NVFP4 与精度、训练成本的权衡。
 3. [KV Cache + Speculative Decoding](docs/tutorials/kv_cache_speculative_decoding_tutorial.html) — KV 显存、MQA/GQA/MLA、Medusa/EAGLE。
 4. [LLM Inference & Serving Stack](docs/tutorials/llm_inference_serving_tutorial.html) — 请求状态机、PagedAttention、continuous batching、chunked prefill、PD 分离。
+5. [AI Infra 系统学习路线与实战拆解指南（昇腾 / vLLM）](ai_infra_ascend_vllm_guide.html) — Roofline、达芬奇 AIC/AIV、5D 并行与 MindSpeed、vLLM V1 / `vllm-ascend` / CloudMatrix384 端到端系统实战。
 
 这一方向要能做两类计算：训练显存/通信量估算，以及推理阶段 KV cache、prefill/decode 吞吐和延迟估算。
 
@@ -106,7 +112,7 @@
 4. [Multi-Agent & Long-Horizon](docs/tutorials/multi_agent_long_horizon_tutorial.html) — 协作、debate、memory、长程规划与信用分配。
 5. [Self-Evolving Agents](docs/tutorials/self_evolving_agents_tutorial.html) — skill/memory 演化、反思、自动课程与安全边界。
 
-面试时应把“模型能力”和“系统能力”分开：模型负责决策与生成，agent runtime 负责状态、工具、权限、重试、预算、观测和评估。
+面试时应把“模型能力”和“系统能力”分开：模型负责决策与生成，agent runtime 负责状态、工具、权限、重试、预算、观测和评估。想了解 2026 下半年最新的 **Harness 自动优化与递归自我改进（RSI）**，继续读第 9 节的 RSI 专题与精读库。
 
 ## 7. 世界模型与具身智能
 
@@ -147,25 +153,61 @@
 
 代码练习的验收顺序：先写出输入 / 输出 shape，再预测断言或数值结果，最后运行并解释差异。Toy 脚本验证机制，不等同于完整模型的训练效果。
 
-## 9. 专题博客：拓展阅读，不作为第一轮必修
+## 9. 专题博客与 RSI 精读库：前沿拓展阅读
 
-1. [NVIDIA Cosmos 3：MoT 架构深度导读](docs/blogs/cosmos3_mot_guide.html) — omnimodal world model 与 Mixture-of-Transformers。
-2. [Continuous DLM：表征视角](docs/blogs/continuous_dlm_representation_perspective.html) — 连续扩散语言模型与 Flow-Matching 家族。
-3. [扩散 × 表征 × 流形](docs/blogs/diffusion_representation_manifold.html) — SSL、REPA、RAE、JiT、V-JEPA2 等表征路线。
+不作为第一轮必修，但非常适合用来拉齐 2026 前沿研究视野与研究岗深挖：
 
-## 10. 推荐学习路线
+1. [RSI 为什么应当被视作基础建设？](docs/blogs/rsi_as_infrastructure.html)（**2026-12 新增 · 中英双语**）— 28 页交互图表演示，从 Harness、AutoData、AutoTraining 到 AutoInfra 系统拆解递归自我改进与 AI4AI 基础设施；配套 [RSI 精读库总目录](docs/blogs/rsi/index.html)。
+2. [NVIDIA Cosmos 3：MoT 架构深度导读](docs/blogs/cosmos3_mot_guide.html) — omnimodal world model 与 Mixture-of-Transformers，138 页技术报告精读。
+3. [Continuous DLM：表征视角](docs/blogs/continuous_dlm_representation_perspective.html) — 连续扩散语言模型与 Flow-Matching 家族（ELF / Cola-DLM）。
+4. [扩散 × 表征 × 流形](docs/blogs/diffusion_representation_manifold.html) — SSL、Consistency、REPA、RAE、JiT、V-JEPA2 等图像/视频扩散表征路线。
+
+### 9.1 RSI 精读库（12 篇双语精读 + 6 个专题讨论）
+
+全部收录于 [docs/blogs/rsi/index.html](docs/blogs/rsi/index.html)，每篇均含双语完整精读、侧读卡（`brief/`）与原始图表分析：
+
+| 分组 | 编号 | 论文 / 项目 | 核心问题 |
+|---|---:|---|---|
+| **Harness（运行程序）** | 01 | [Meta-Harness](docs/blogs/rsi/MetaHarness_Reading_Note.html) | 研究者回查历代代码与失败轨迹时，哪些搜索策略能迁移到新任务 |
+| **Harness（运行程序）** | 02 | [Harness²](docs/blogs/rsi/Harness2_Reading_Note.html) | 没有外部标准答案时如何比较候选、哪些修改经验能复用给下一题 |
+| **Harness（运行程序）** | 03 | [AIDE²](docs/blogs/rsi/AIDE2_Reading_Note.html) | 改进后的研究 Agent 接管外层搜索后，能否继续递归改进自己 |
+| **Data（自动数据）** | 04 | [AutoData · 网页采集](docs/blogs/rsi/AutoDataWeb_Reading_Note.html) | 从自然语言需求生成结构化采集程序与定向缓存通信（OHCache） |
+| **Data（自动数据）** | 05 | [AutoData · 预训练选数](docs/blogs/rsi/AutoDataSelect_Reading_Note.html) | 用 125M 小代理模型搜索选数程序，跨尺度迁到大模型时的收益边界 |
+| **Data（自动数据）** | 06 | [Autodata · 合成数据（Meta）](docs/blogs/rsi/AutoDataSynth_Reading_Note.html) | 强弱模型试答后动态改题，区分造题通过率与真实下游训练收益 |
+| **Training（后训练与评测）** | 07 | [AutoSFT](docs/blogs/rsi/AutoSFT_Reading_Note.html) | 从调类别权重升级为按失败样例清洗、重写指令与补题的数据干预 |
+| **Training（后训练与评测）** | 08 | [AutoRL](docs/blogs/rsi/AutoRL_Reading_Note.html) | 持续 RL 训练中如何在线识别判分错、撤销干预并从故障恢复 |
+| **Training（后训练与评测）** | 09 | [TinkerBench](docs/blogs/rsi/TinkerBench_Reading_Note.html) | 用公开计分器重算 Pareto lift，拆解模型质量与成本的关系 |
+| **Infra（训练与推理内核）** | 10 | [SFR-AutoInfra](docs/blogs/rsi/AutoInfra_Reading_Note.html) | 共享 GPU 集群与 MoP 并行如何支撑多路并发研究实验 |
+| **Infra（训练与推理内核）** | 11 | [OpenAI × Etched](docs/blogs/rsi/Etched_Reading_Note.html) | AI 为新芯片从零写内核与优化专家内核的基准分母与真实加速换算 |
+| **Infra（训练与推理内核）** | 12 | [Ultrafast-Bench](docs/blogs/rsi/UltraFast_Reading_Note.html) | 固定 8 小时内哪些工具把 Agent 尝试方案数从 15 个拉到 105 个 |
+
+配套 6 个横向专题讨论：[01 从自动化实验到递归改进](docs/blogs/rsi/brief/Topic1.html) · [02 三种 Harness 预算对齐](docs/blogs/rsi/brief/Topic2.html) · [03 造题分差与训练信号](docs/blogs/rsi/brief/Topic3.html) · [04 三种比法三个结论](docs/blogs/rsi/brief/Topic4.html) · [05 内核加速与研究周转](docs/blogs/rsi/brief/Topic5.html) · [06 重筛补采改写归因](docs/blogs/rsi/brief/Topic6.html)。
+
+## 10. 个人求职、面试与申博资料（Markdown 归档）
+
+位于 `docs/career/`（个人私有资料，未渲染为公开网页，直接以 Markdown / Python 维护）：
+
+| 文件 | 内容说明 |
+|---|---|
+| [多模态后训练简历核对稿](docs/career/2026-09-05_多模态后训练_简历核对稿.md) | 2027 届多模态后训练/视频理解简历内容核对版 |
+| [投递与内推行动稿](docs/career/2026-09-05_投递与内推行动稿.md) | 简历口径边界、内推话术、重点岗位入口与面试复盘表 |
+| [TraceRoot 实习准备方案](docs/career/2026-09-08_TraceRoot_实习准备方案.md) | Agent 可观测性与评测切入方案（配套 [traceroot_eval_counterexamples.py](docs/career/traceroot_eval_counterexamples.py)） |
+| [Pine AI 面试速成](docs/career/2026-09-16_Pine_AI_面试速成.md) | Completion Agent、快慢思考、语音/Computer-use、GRPO 迁移与项目故事 |
+| [2027 秋季博士申请计划](docs/career/2026-09-20_2027秋季博士申请计划.md) | 申请定位、港新与 MBZUAI 截止日期、资助覆盖比较与导师调研清单 |
+
+## 11. 推荐学习路线
 
 ### 路线 A：LLM 算法 / Post-Training
 
-主干 1–7 → CPT 数据自动配比与课程学习 → LoRA → RLHF/DPO/GRPO/PPO → KL → Reasoning → OPD → 评估复盘。
+主干 1–7 → CPT 数据自动配比与课程学习 → LoRA → RLHF/DPO/GRPO/PPO → KL → Reasoning → OPD → 评估复盘 → RSI 专题（AutoData / AutoSFT / AutoRL）。
 
 ### 路线 B：LLM 系统 / Infra
 
-主干 1–6 → CPT 数据自动配比与课程学习 → MoE → Distributed Training → Long Context → Quantization → KV Cache/Speculative Decoding → Inference Serving。
+主干 1–6 → CPT 数据自动配比与课程学习 → MoE → Distributed Training → Long Context → Quantization → KV Cache/Speculative Decoding → Inference Serving → **AI Infra 系统学习路线（昇腾 / vLLM）** → RSI Infra 精读（SFR-AutoInfra / OpenAI × Etched / Ultrafast-Bench）。
 
 ### 路线 C：多模态 / VLM
 
-主干中的 Tokenization、Attention、Transformer、评估 → VLM → RAG → VAE/VQ → Diffusion Foundations → Image/Video Systems。
+主干中的 Tokenization、Attention、Transformer、评估 → VLM → DouyinVL 项目指南 → RAG → VAE/VQ → Diffusion Foundations → Image/Video Systems。
 
 ### 路线 D：生成模型
 
@@ -173,7 +215,7 @@
 
 ### 路线 E：Agent
 
-主干中的 Transformer、评估 → RAG → Agent Foundations → RLHF/GRPO → Agentic RL → Multi-Agent → Self-Evolving Agents。
+主干中的 Transformer、评估 → RAG → Agent Foundations → RLHF/GRPO → Agentic RL → Multi-Agent → Self-Evolving Agents → **RSI 主文与 Harness / AutoRL 精读**。
 
 ### 路线 F：世界模型 / 具身智能
 
@@ -183,7 +225,7 @@
 
 每天并行保留一段算法练习：先复述 LeetCode 母模板，再选对应题型默写；临近面试时用最后 24 题验收。技术主线完成后，用“简历知识地图”把原理接到自己的项目、实验口径和贡献边界上，避免只记方法名。
 
-## 11. 后续我们如何一起学
+## 12. 后续我们如何一起学
 
 你可以直接用下面几种指令让我进入不同学习模式：
 

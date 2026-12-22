@@ -49,12 +49,12 @@
 
 你当前工作区 `ARIS-in-AI-Offer` 里已经沉淀了质量很高的基础理论教程，学习时可以直接互补使用（本地教程侧重公式推导与通用概念，本文档侧重系统工程拆解、vLLM 实现细节与华为昇腾落地）：
 
-- 分布式训练公式与面试题：[distributed_training_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/distributed_training_tutorial.md)
-- 推理服务状态机与指标：[llm_inference_serving_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/llm_inference_serving_tutorial.md)
-- KV Cache 与投机解码推导：[kv_cache_speculative_decoding_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/kv_cache_speculative_decoding_tutorial.md)
-- Attention 与 FlashAttention：[attention_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/attention_tutorial.md)
-- MoE 路由与并行：[moe_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/moe_tutorial.md)
-- 量化原理与精度权衡：[quantization_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/quantization_tutorial.md)
+- 分布式训练公式与面试题：[distributed_training_tutorial.html](docs/tutorials/distributed_training_tutorial.html)
+- 推理服务状态机与指标：[llm_inference_serving_tutorial.html](docs/tutorials/llm_inference_serving_tutorial.html)
+- KV Cache 与投机解码推导：[kv_cache_speculative_decoding_tutorial.html](docs/tutorials/kv_cache_speculative_decoding_tutorial.html)
+- Attention 与 FlashAttention：[attention_tutorial.html](docs/tutorials/attention_tutorial.html)
+- MoE 路由与并行：[moe_tutorial.html](docs/tutorials/moe_tutorial.html)
+- 量化原理与精度权衡：[quantization_tutorial.html](docs/tutorials/quantization_tutorial.html)
 
 ---
 
@@ -426,7 +426,7 @@ num_scheduled_tokens = {
 
 ### 4.7 核心技术 6：Quantization 与 Speculative Decoding（硬刚显存带宽墙）
 
-- **量化（Quantization）**：Decode 受限于 HBM 搬权重，把权重从 FP16（16-bit）压到 **W8A8（INT8 / FP8）** 或 **W4A16（AWQ / GPTQ）**，单步搬运字节数直接砍半甚至砍成 1/4，理论上 Decode 速度直接翻倍~4 倍！（详细量化算法见你本地 [quantization_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/quantization_tutorial.md)）。
+- **量化（Quantization）**：Decode 受限于 HBM 搬权重，把权重从 FP16（16-bit）压到 **W8A8（INT8 / FP8）** 或 **W4A16（AWQ / GPTQ）**，单步搬运字节数直接砍半甚至砍成 1/4，理论上 Decode 速度直接翻倍~4 倍！（详细量化算法见本地 [quantization_tutorial.html](docs/tutorials/quantization_tutorial.html)）。
 - **投机解码（Speculative Decoding / EAGLE / DeepSeek MTP）**：
   - **第一性原理**：Decode 时 `batch=1`（算 1 个 token）和 `batch=5`（并行验证 5 个候选 token）搬运的权重字节数**完全一样**，耗时几乎相同！
   - 用一个极小的 Draft Model（或挂在最后一层 Hidden State 上的轻量级 **EAGLE / MTP Head**）快速草拟 $K$ 个 token，再让大模型 **1 次前向并行验证**这 $K+1$ 个位置，用拒绝采样保证**输出分布数学上严格无损**！平均每次大模型前向能一口气吐出 2~4 个 token，极大降低 TPOT！
@@ -463,8 +463,8 @@ vLLM 社区为了不让主仓被各种芯片的 `if npu / if tpu` 污染，设�
 
 | 阶段 | 核心目标 | 每日实操动作 |
 |---|---|:--|
-| **第 1 周：硬件直觉 + 分布式训练底盘** | 吃透 Roofline、集合通信、5D 并行 | 1. 精读《How to Scale Your Model》前 4 章 + 本地 [distributed_training_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/distributed_training_tutorial.md)<br/>2. 亲手默推 70B Dense 与 MoE 在不同并行配置下的显存/通信量公式 |
-| **第 2 周：vLLM 源码与推理引擎闭环** | 真正看懂一个生产级引擎怎么写 | 1. 结合本地 [llm_inference_serving_tutorial.md](file:///Users/jushaobo/Desktop/面试/ARIS-in-AI-Offer/docs/tutorials/llm_inference_serving_tutorial.md) 与本文第四章<br/>2. **Clone `vllm` 源码重点读 4 个文件**：`v1/core/sched/scheduler.py`、`v1/core/kv_cache_manager.py`、`v1/engine/core.py`、`v1/worker/gpu_model_runner.py` |
+| **第 1 周：硬件直觉 + 分布式训练底盘** | 吃透 Roofline、集合通信、5D 并行 | 1. 精读《How to Scale Your Model》前 4 章 + 本地 [distributed_training_tutorial.html](docs/tutorials/distributed_training_tutorial.html)<br/>2. 亲手默推 70B Dense 与 MoE 在不同并行配置下的显存/通信量公式 |
+| **第 2 周：vLLM 源码与推理引擎闭环** | 真正看懂一个生产级引擎怎么写 | 1. 结合本地 [llm_inference_serving_tutorial.html](docs/tutorials/llm_inference_serving_tutorial.html) 与本文第四章<br/>2. **Clone `vllm` 源码重点读 4 个文件**：`v1/core/sched/scheduler.py`、`v1/core/kv_cache_manager.py`、`v1/engine/core.py`、`v1/worker/gpu_model_runner.py` |
 | **第 3 周：华为昇腾软硬件栈专项突破** | 建立“昇腾原生”视角 | 1. 读 `vllm-project/vllm-ascend` 的设计文档与 `NPUModelRunner` / `AscendAttentionBackend` 源码<br/>2. 读昇腾 CANN & Ascend C 架构文档（理解 AIC/AIV 1:2、GM→L1→L0/UB、TQue 流水线）<br/>3. 精读 CloudMatrix384（arXiv:2506.12708）与 `MindSpeed` 特性文档（MC2、DualPipe） |
 | **第 4 周：模拟拷打 + 手撕算子/算法** | 把知识变成面试场上的碾压级表达 | 1. 白板演练下面的 8 道高频连环追问<br/>2. 手写简化版代码：Mini PagedAttention BlockAllocator、Online Softmax、Ring AllReduce 逻辑、1D Ragged Batch Scheduler |
 

@@ -505,8 +505,15 @@
     "eyebrow": "Study Roadmap · ARIS in AI Offer",
     "lang": "zh-CN",
     "md": "STUDY_DIRECTORY_CN.md",
-    "subtitle": "35 篇双语专题、5 篇项目与面试专项资料、18 个代码练习的学习路线",
+    "subtitle": "35 篇双语专题 · 6 篇项目与面试专项 · 18 个代码练习 · 4 篇专题博客与 RSI 12 篇精读库（2026-12-23 更新）",
     "title": "ARIS AI 秋招学习目录"
+  },
+  "ai_infra_ascend_vllm_guide.html": {
+    "eyebrow": "Interview Prep · AI Infra & Ascend / vLLM",
+    "lang": "zh-CN",
+    "md": "ai_infra_ascend_vllm_guide.md",
+    "subtitle": "Roofline · NVIDIA vs 昇腾全栈对照 · 5D 分布式训练与 MindSpeed · vLLM V1 / vllm-ascend / CloudMatrix384 拆解与 4 周冲刺",
+    "title": "AI Infra 系统学习路线与实战拆解指南（面向华为昇腾 Infra 面试）"
   },
   "docs/tutorials/douyinvl_tutorial.html": {
     "eyebrow": "Project Guide · DouyinVL",
